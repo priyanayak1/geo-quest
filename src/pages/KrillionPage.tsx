@@ -211,7 +211,7 @@ function KrillionRound({ game, onDone, onQuit }: { game: Game; onDone: (r: KRoun
             {game.prompts.map((_, i) => <i key={i} className={i < idx || (i === idx && reveal) ? 'done' : i === idx ? 'cur' : ''} />)}
           </div>
           <span className="spacer" />
-          <b style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem' }}>{score} pts</b>
+          <b style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem' }}>{score} {score === 1 ? 'pt' : 'pts'}</b>
           {!reveal && <Timer left={left} />}
         </div>
         <div style={{ marginTop: 18 }}>
