@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { CONTINENTS, CONTINENT_META, countriesIn, type Continent } from '../data/countries';
 import { capitalQuestion, type CapitalDirection } from '../engine/quizBuilder';
-import { isMastered } from '../engine/srs';
+import { isLearned, isMastered } from '../engine/srs';
 import { useProgress } from '../store/progressStore';
 import { useSession } from '../lib/session';
 import QuizRunner from '../components/QuizRunner';
@@ -24,6 +24,7 @@ export default function CapitalsPage() {
   const list = countriesIn(scope);
   const prefix = dir === 'country-to-capital' ? 'capital:' : 'capitalrev:';
   const mastered = list.filter((c) => isMastered(cards[prefix + c.id])).length;
+  const learned = list.filter((c) => isLearned(cards[prefix + c.id])).length;
   const due = list.filter((c) => cards[prefix + c.id] && cards[prefix + c.id].due <= Date.now()).length;
 
   if (session) {
@@ -59,7 +60,7 @@ export default function CapitalsPage() {
         <div className="card soft" style={{ textAlign: 'center' }}>
           <Globe size={300} autoRotate focusId={scope === 'World' ? undefined : list[Math.floor(list.length / 2)]?.id} />
           <h3 style={{ marginTop: 12 }}>{list.length} capitals in {scope}</h3>
-          <p className="muted" style={{ margin: 0 }}>⭐ {mastered} mastered · ⏰ {due} due for review</p>
+          <p className="muted" style={{ margin: 0 }}>✅ {learned} learned · ⭐ {mastered} mastered · ⏰ {due} due for review</p>
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { useProgress } from '../store/progressStore';
-import { isMastered, strength, shuffle } from '../engine/srs';
+import { isLearned, isMastered, strength, shuffle } from '../engine/srs';
 import { labelForKey, questionFromKey } from '../engine/quizBuilder';
 import { COUNTRIES, CONTINENTS, CONTINENT_META } from '../data/countries';
 import { SUBDIVISIONS, REGIONS, type RegionKey } from '../data/subdivisions';
@@ -80,19 +80,22 @@ export default function ProgressPage() {
   }, [s.cards, mapView]);
 
   const bars = useMemo(() => {
-    const count = (prefix: string, total: number) => {
-      const n = Object.entries(s.cards).filter(([k, c]) => k.startsWith(prefix) && isMastered(c)).length;
-      return Math.round((n / total) * 100);
-    };
+    // Each bar: % learned (got it right last time) and % mastered (solid across ~3 weeks of reviews)
+    // An item counts if any of its quiz formats (e.g. country→capital or capital→country) qualifies
+    const pcts = (items: string[][]) => ({
+      learned: Math.round((items.filter((ks) => ks.some((k) => isLearned(s.cards[k]))).length / items.length) * 100),
+      pct: Math.round((items.filter((ks) => ks.some((k) => isMastered(s.cards[k]))).length / items.length) * 100),
+    });
+    const ids = (prefix: string, list: { id: string }[]) => list.map((x) => prefix.split('|').map((p) => p + x.id));
     return [
-      { label: '🏛️ Capitals', pct: count('capital:', COUNTRIES.length), color: 'var(--sun)' },
-      { label: '🗺️ World map', pct: count('map:world:', COUNTRIES.length), color: 'var(--leaf)' },
-      { label: '🚩 Flags', pct: count('flag:', COUNTRIES.length), color: 'var(--coral)' },
-      { label: '🌊 Rivers', pct: count('river:', RIVERS.length), color: 'var(--ocean)' },
-      ...(Object.keys(REGIONS) as RegionKey[]).map((k) => ({ label: `${REGIONS[k].emoji} ${REGIONS[k].name}`, pct: count(`map:${k}:`, SUBDIVISIONS[k].length), color: REGIONS[k].color })),
+      { label: '🏛️ Capitals', ...pcts(ids('capital:|capitalrev:', COUNTRIES)), color: 'var(--sun)' },
+      { label: '🗺️ World map', ...pcts(ids('map:world:|mapname:world:', COUNTRIES)), color: 'var(--leaf)' },
+      { label: '🚩 Flags', ...pcts(ids('flag:|flagrev:', COUNTRIES)), color: 'var(--coral)' },
+      { label: '🌊 Rivers', ...pcts(ids('river:', RIVERS)), color: 'var(--ocean)' },
+      ...(Object.keys(REGIONS) as RegionKey[]).map((k) => ({ label: `${REGIONS[k].emoji} ${REGIONS[k].name}`, ...pcts(ids(`map:${k}:|mapname:${k}:`, SUBDIVISIONS[k])), color: REGIONS[k].color })),
       ...CONTINENTS.map((c) => ({
         label: `${CONTINENT_META[c].emoji} ${c} capitals`,
-        pct: Math.round((COUNTRIES.filter((x) => x.continent === c && isMastered(s.cards[`capital:${x.id}`])).length / COUNTRIES.filter((x) => x.continent === c).length) * 100),
+        ...pcts(ids('capital:|capitalrev:', COUNTRIES.filter((x) => x.continent === c))),
         color: CONTINENT_META[c].color,
       })),
     ];
@@ -104,6 +107,7 @@ export default function ProgressPage() {
   );
 
   const mastered = Object.values(s.cards).filter((c) => isMastered(c)).length;
+  const learned = Object.values(s.cards).filter((c) => isLearned(c)).length;
   const accuracy = s.answered ? Math.round((s.correct / s.answered) * 100) : 0;
 
   const doExport = () => {
@@ -125,7 +129,7 @@ export default function ProgressPage() {
       <div className="grid stat-grid" style={{ marginBottom: 22 }}>
         <div className="card big-stat"><b>🔥 {s.streakDays}</b><span className="muted">day streak</span></div>
         <div className="card big-stat"><b>⚡ {s.xp}</b><span className="muted">XP earned</span></div>
-        <div className="card big-stat"><b>⭐ {mastered}</b><span className="muted">facts mastered</span></div>
+        <div className="card big-stat" title="Learned = right the last time it was asked. Mastered = remembered across spaced reviews for about 3 weeks."><b>✅ {learned} · ⭐ {mastered}</b><span className="muted">learned · mastered</span></div>
         <div className="card big-stat"><b>🎯 {accuracy}%</b><span className="muted">accuracy ({s.answered} answers)</span></div>
       </div>
 
@@ -146,12 +150,19 @@ export default function ProgressPage() {
         </div>
         <div className="card">
           <h3>Mastery by quiz</h3>
+          <p className="tiny" style={{ marginTop: -4 }}>
+            <b>✅ Learned</b>: you got it right the last time it was asked (light bar).<br />
+            <b>⭐ Mastered</b>: you kept getting it right as GeoQuest spaced the reviews out (1 day → 3 days → ~1 week → 3+ weeks). It takes a few sessions over a couple of weeks (solid bar).
+          </p>
           <div className="bars">
             {bars.map((b) => (
-              <div className="bar-row" key={b.label}>
+              <div className="bar-row" key={b.label} title={`${b.learned}% learned · ${b.pct}% mastered`}>
                 <span>{b.label}</span>
-                <div className="track"><div style={{ width: `${b.pct}%`, background: b.color }} /></div>
-                <span className="tiny">{b.pct}%</span>
+                <div className="track stacked">
+                  <div className="learned" style={{ width: `${b.learned}%`, background: b.color }} />
+                  <div style={{ width: `${b.pct}%`, background: b.color }} />
+                </div>
+                <span className="tiny">✅{b.learned}% ⭐{b.pct}%</span>
               </div>
             ))}
           </div>

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { CONTINENTS, CONTINENT_META, type Continent } from '../data/countries';
 import { REGIONS, type RegionKey } from '../data/subdivisions';
 import { mapItems, mapQuestion, type AnswerMode, type MapKey } from '../engine/quizBuilder';
-import { isMastered } from '../engine/srs';
+import { isLearned, isMastered } from '../engine/srs';
 import { useProgress } from '../store/progressStore';
 import { useSession } from '../lib/session';
 import QuizRunner from '../components/QuizRunner';
@@ -30,10 +30,15 @@ export default function MapPage() {
   const prefix = mode === 'click' ? `map:${map}:` : `mapname:${map}:`;
   const fills = useMemo(() => {
     const f: Record<string, string> = {};
-    for (const it of items) if (isMastered(cards[prefix + it.id])) f[it.id] = 'color-mix(in srgb, var(--good) 55%, var(--land))';
+    for (const it of items) {
+      const c = cards[prefix + it.id];
+      if (isMastered(c)) f[it.id] = 'color-mix(in srgb, var(--good) 75%, var(--land))';
+      else if (isLearned(c)) f[it.id] = 'color-mix(in srgb, var(--good) 30%, var(--land))';
+    }
     return f;
   }, [items, cards, prefix]);
-  const mastered = Object.keys(fills).length;
+  const mastered = items.filter((it) => isMastered(cards[prefix + it.id])).length;
+  const learned = items.filter((it) => isLearned(cards[prefix + it.id])).length;
   const label = map === 'world' ? (scope === 'World' ? 'World' : scope) : REGIONS[map].name;
   const unit = map === 'world' ? 'countries' : `${REGIONS[map].unitLabel === 'state' ? 'states' : 'states & territories'}`;
 
@@ -76,7 +81,7 @@ export default function MapPage() {
         <div className="card soft visual-card">
           <GeoMap map={map} continent={continent} fills={fills} label={`${label} preview`} />
           <p className="muted" style={{ margin: '12px 8px 4px', textAlign: 'center' }}>
-            <b>{items.length}</b> {unit} · <span style={{ color: 'var(--good)' }}>■</span> {mastered} mastered
+            <b>{items.length}</b> {unit} · <span style={{ color: 'color-mix(in srgb, var(--good) 30%, var(--land))' }}>■</span> {learned} learned · <span style={{ color: 'var(--good)' }}>■</span> {mastered} mastered
           </p>
         </div>
       </div>

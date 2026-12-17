@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Globe from '../components/Globe';
 import { useProgress } from '../store/progressStore';
-import { isMastered } from '../engine/srs';
+import { isLearned, isMastered } from '../engine/srs';
 import { COUNTRIES } from '../data/countries';
 import { easternDateKey } from '../engine/krillionScoring';
 
@@ -17,9 +17,9 @@ interface Tile {
 }
 
 const TILES: Tile[] = [
-  { to: '/capitals', emoji: '🏛️', title: 'Capitals', desc: 'World + every continent. Multiple choice or type it.', bg: 'linear-gradient(135deg, hsl(38 95% 58%), hsl(18 90% 58%))', prefix: ['capital:'], total: COUNTRIES.length },
-  { to: '/map', emoji: '🗺️', title: 'Map Quiz', desc: 'Find countries & states: World, USA, Mexico, Canada, India.', bg: 'linear-gradient(135deg, hsl(152 60% 42%), hsl(176 65% 38%))', prefix: ['map:world:'], total: COUNTRIES.length },
-  { to: '/flags', emoji: '🚩', title: 'Flags', desc: 'Stripes, stars, crescents. Can you name them all?', bg: 'linear-gradient(135deg, hsl(352 80% 60%), hsl(330 70% 55%))', prefix: ['flag:'], total: COUNTRIES.length },
+  { to: '/capitals', emoji: '🏛️', title: 'Capitals', desc: 'World + every continent. Multiple choice or type it.', bg: 'linear-gradient(135deg, hsl(38 95% 58%), hsl(18 90% 58%))', prefix: ['capital:', 'capitalrev:'], total: COUNTRIES.length },
+  { to: '/map', emoji: '🗺️', title: 'Map Quiz', desc: 'Find countries & states: World, USA, Mexico, Canada, India.', bg: 'linear-gradient(135deg, hsl(152 60% 42%), hsl(176 65% 38%))', prefix: ['map:world:', 'mapname:world:'], total: COUNTRIES.length },
+  { to: '/flags', emoji: '🚩', title: 'Flags', desc: 'Stripes, stars, crescents. Can you name them all?', bg: 'linear-gradient(135deg, hsl(352 80% 60%), hsl(330 70% 55%))', prefix: ['flag:', 'flagrev:'], total: COUNTRIES.length },
   { to: '/rivers', emoji: '🌊', title: 'Rivers', desc: 'The world’s great rivers, with fun facts after every answer.', bg: 'linear-gradient(135deg, hsl(200 85% 50%), hsl(222 75% 52%))', prefix: ['river:'], total: 49 },
   { to: '/krillion', emoji: '🦐', title: 'Krillion Geography', desc: 'Daily timed trivia. The rarer your answer, the more points.', bg: 'linear-gradient(135deg, hsl(256 65% 60%), hsl(285 60% 55%))' },
   { to: '/atlas', emoji: '🔤', title: 'Atlas Duel', desc: 'Country word-chain vs a bot. Last letter → first letter!', bg: 'linear-gradient(135deg, hsl(170 60% 40%), hsl(140 55% 42%))' },
@@ -33,15 +33,21 @@ export default function Home() {
   const daily = useProgress((s) => s.krillionDaily);
   const nav = useNavigate();
 
-  const { due, mastered } = useMemo(() => {
+  const { due, mastered, learned } = useMemo(() => {
     const now = Date.now();
     const vals = Object.values(cards);
-    return { due: vals.filter((c) => c.due <= now).length, mastered: vals.filter((c) => isMastered(c)).length };
+    return { due: vals.filter((c) => c.due <= now).length, mastered: vals.filter((c) => isMastered(c)).length, learned: vals.filter((c) => isLearned(c)).length };
   }, [cards]);
 
   const tileProgress = (t: Tile) => {
     if (!t.prefix || !t.total) return null;
-    const n = Object.entries(cards).filter(([k, c]) => t.prefix!.some((p) => k.startsWith(p)) && isMastered(c)).length;
+    // Ring shows % learned (right last time); mastery takes spaced reviews over weeks
+    const items = new Set<string>();
+    for (const [k, c] of Object.entries(cards)) {
+      const p = t.prefix!.find((x) => k.startsWith(x));
+      if (p && isLearned(c)) items.add(k.slice(p.length));
+    }
+    const n = items.size;
     return Math.round((n / t.total) * 100);
   };
 
@@ -61,7 +67,8 @@ export default function Home() {
           </div>
           <div className="hero-stats">
             <div className="hero-stat"><b>🔥 {streak}</b><span>day streak</span></div>
-            <div className="hero-stat"><b>⭐ {mastered}</b><span>mastered</span></div>
+            <div className="hero-stat" title="Got it right the last time it was asked"><b>✅ {learned}</b><span>learned</span></div>
+            <div className="hero-stat" title="Remembered across spaced reviews for about 3 weeks"><b>⭐ {mastered}</b><span>mastered</span></div>
             <div className="hero-stat"><b>⚡ {xp}</b><span>XP</span></div>
           </div>
         </div>
@@ -96,7 +103,7 @@ export default function Home() {
               </div>
               <div className="tile-foot" style={{ position: 'relative' }}>
                 <span>Play →</span>
-                {p !== null && <span className="mini-ring" style={{ '--p': p } as React.CSSProperties} data-label={`${p}%`} />}
+                {p !== null && <span className="mini-ring" style={{ '--p': p } as React.CSSProperties} data-label={`${p}%`} title={`${p}% learned`} />}
               </div>
             </Link>
           );

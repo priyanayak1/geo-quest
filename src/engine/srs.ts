@@ -44,8 +44,14 @@ export function review(card: Card | undefined, grade: 0 | 3 | 4 | 5, now = Date.
   return c;
 }
 
+/** Mastered: remembered correctly across spaced reviews until the next review is 3+ weeks away. */
 export function isMastered(card?: Card): boolean {
   return !!card && card.interval >= MASTERED_DAYS;
+}
+
+/** Learned: answered correctly the last time it was asked (mastered cards count as learned too). */
+export function isLearned(card?: Card): boolean {
+  return !!card && card.reps >= 1;
 }
 
 /** 0..1 strength used for colouring progress maps. */
