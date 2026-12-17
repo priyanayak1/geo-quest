@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { COUNTRY_BY_ID, acceptedCapitals, type Country } from '../data/countries';
+import { COUNTRIES, COUNTRY_BY_ID, acceptedCapitals, type Country } from '../data/countries';
 import { FUN_FACTS } from '../data/funFacts';
 import { matchAnswer } from '../engine/fuzzy';
 import {
-  ALPHABET, ATLAS_CAPITAL_BONUS, ATLAS_MAX_STRIKES, ATLAS_ROUNDS, ATLAS_SECONDS, BOT_PROFILE, COUNTRIES_BY_LETTER,
+  ALPHABET, ATLAS_CAPITAL_BONUS, ATLAS_MAX_STRIKES, ATLAS_SECONDS, BOT_PROFILE, COUNTRIES_BY_LETTER,
   botPick, checkAtlasGuess, hintTarget, requiredLetter, turnPoints, unusedFor, type BotLevel,
 } from '../engine/games';
 import { useProgress } from '../store/progressStore';
@@ -36,7 +36,8 @@ export default function AtlasPage() {
             <li><b>3:00</b> per turn. Faster answers = more points (10–100).</li>
             <li>Name the capital too for <b>+{ATLAS_CAPITAL_BONUS}</b> bonus points.</li>
             <li>Hints (capital, continent or fun fact) give <b>half points</b> for that turn.</li>
-            <li>{ATLAS_ROUNDS} rounds each. {ATLAS_MAX_STRIKES} timeouts and you’re out!</li>
+            <li>If no letter works at all, the next player gets a <b>free pick</b> of any country left.</li>
+            <li>The duel keeps going until <b>all {COUNTRIES.length} countries</b> are named. {ATLAS_MAX_STRIKES} timeouts and you’re out, or hit <b>Finish game</b> any time to bank your score.</li>
           </ul>
           <button id="start-atlas" className="btn coral big" onClick={() => setGameId(Date.now())}>Play vs {bot.name} {bot.emoji}</button>
           {best > 0 && <p className="tiny" style={{ marginTop: 12 }}>🏆 Your best score: {best}</p>}
@@ -91,8 +92,6 @@ function AtlasGame({ level, onExit, onAgain }: { level: BotLevel; onExit: () => 
   const target = useMemo(() => (req ? hintTarget(req.letter, used) : null), [req, used]);
   const youScore = plays.filter((p) => p.who === 'you').reduce((s, p) => s + p.points, 0);
   const botScore = plays.filter((p) => p.who === 'bot').reduce((s, p) => s + p.points, 0);
-  const yourTurns = plays.filter((p) => p.who === 'you').length + (strikes);
-  const botTurns = plays.filter((p) => p.who === 'bot').length;
 
   const endGame = useCallback((reason: string) => {
     setPhase('over');
@@ -103,7 +102,7 @@ function AtlasGame({ level, onExit, onAgain }: { level: BotLevel; onExit: () => 
   useEffect(() => {
     if (phase === 'over') return;
     if (!req) {
-      endGame(`No countries left that use any letter of “${last?.name}”!`);
+      endGame(`Every one of the ${COUNTRIES.length} countries has been named. What a world tour! 🌍`);
       return;
     }
     if (turn === 'you' && phase === 'country') {
@@ -150,15 +149,11 @@ function AtlasGame({ level, onExit, onAgain }: { level: BotLevel; onExit: () => 
       const pts = turnPoints(ATLAS_SECONDS - secs, false, cap);
       setPlays((p) => [...p, { who: 'bot', id: pick.id, points: pts, capital: cap, hinted: false, secs }]);
       setMsg({ text: `${bot.emoji} ${bot.name} played ${pick.name}${cap ? ` (capital: ${pick.capitals[0]})` : ''} · +${pts}`, tone: 'info' });
-      if (botTurns + 1 >= ATLAS_ROUNDS && yourTurns >= ATLAS_ROUNDS) {
-        endGame('All rounds played!');
-        return;
-      }
       setTurn('you');
       setPhase('country');
     }, 1100 + Math.random() * 1200);
     return () => clearTimeout(t);
-  }, [turn, phase, req, used, level, bot, botTurns, yourTurns, endGame]);
+  }, [turn, phase, req, used, level, bot, endGame]);
 
   // Game over effects
   useEffect(() => {
@@ -241,7 +236,7 @@ function AtlasGame({ level, onExit, onAgain }: { level: BotLevel; onExit: () => 
             <div className={`atlas-player ${turn === 'you' && phase !== 'over' ? 'active' : ''}`}>
               <span className="ap-emoji">🧑‍🚀</span><span><b>You</b><br /><span className="ap-score">{youScore}</span></span>
             </div>
-            <div className="tiny" style={{ textAlign: 'center' }}>Round {Math.min(ATLAS_ROUNDS, Math.max(yourTurns, botTurns) + (phase === 'over' ? 0 : 1))} / {ATLAS_ROUNDS}<br />{'❤️'.repeat(ATLAS_MAX_STRIKES - strikes)}{'🖤'.repeat(strikes)}</div>
+            <div className="tiny" style={{ textAlign: 'center' }}>🌍 {used.size} / {COUNTRIES.length} countries<br />{'❤️'.repeat(ATLAS_MAX_STRIKES - strikes)}{'🖤'.repeat(strikes)}</div>
             <div className={`atlas-player ${turn === 'bot' && phase !== 'over' ? 'active' : ''}`} style={{ flexDirection: 'row-reverse', textAlign: 'right' }}>
               <span className="ap-emoji">{bot.emoji}</span><span><b>{bot.name}</b><br /><span className="ap-score">{botScore}</span></span>
             </div>
@@ -264,7 +259,7 @@ function AtlasGame({ level, onExit, onAgain }: { level: BotLevel; onExit: () => 
             {phase === 'bot' ? (
               <div className="row" style={{ minHeight: 120, justifyContent: 'center' }}>
                 <span className="bot-thinking">{bot.emoji}</span>
-                <span className="question-text" style={{ margin: 0 }}>{bot.name} is thinking of a country with <span className="letter-badge">{req?.letter}</span>…</span>
+                <span className="question-text" style={{ margin: 0 }}>{bot.name} is thinking of {req?.free ? 'any country' : <>a country with <span className="letter-badge">{req?.letter}</span></>}…</span>
               </div>
             ) : phase === 'capital' && pending ? (
               <>
@@ -280,12 +275,12 @@ function AtlasGame({ level, onExit, onAgain }: { level: BotLevel; onExit: () => 
                 <div className="row" style={{ alignItems: 'flex-start' }}>
                   <div style={{ flex: 1, minWidth: 220 }}>
                     <div className="question-text" style={{ marginBottom: 6 }}>
-                      {req?.letter === '*' ? 'Start with any country!' : <>Name a country starting with <span className="letter-badge">{req?.letter}</span></>}
+                      {req?.free ? <>Free pick! Name <b>any</b> country left</> : req?.letter === '*' ? 'Start with any country!' : <>Name a country starting with <span className="letter-badge">{req?.letter}</span></>}
                     </div>
                     {last && (
                       <p className="muted" style={{ margin: 0 }}>
                         Last country: <b>{last.name}</b>
-                        {req && req.depth > 0 && <> · all “{last.name.slice(-1).toUpperCase()}” countries are used, so we moved back {req.depth} letter{req.depth > 1 ? 's' : ''}.</>}
+                        {req?.free ? <> · no letter of “{last.name}” has countries left, so it’s a free pick.</> : req && req.depth > 0 && <> · all “{last.name.slice(-1).toUpperCase()}” countries are used, so we moved back {req.depth} letter{req.depth > 1 ? 's' : ''}.</>}
                       </p>
                     )}
                   </div>
@@ -331,7 +326,12 @@ function AtlasGame({ level, onExit, onAgain }: { level: BotLevel; onExit: () => 
             </div>
           )}
         </div>
-        <button className="btn ghost small" style={{ alignSelf: 'flex-start' }} onClick={onExit}>✕ Quit game</button>
+        <div className="row">
+          {phase !== 'over' && plays.length > 0 && (
+            <button id="atlas-finish" className="btn leaf small" onClick={() => endGame(`You stopped after ${used.size} of ${COUNTRIES.length} countries.`)}>🏁 Finish game</button>
+          )}
+          <button className="btn ghost small" onClick={onExit}>✕ Quit game</button>
+        </div>
       </div>
 
       <TallyBoard plays={plays} used={used} current={req?.letter} />

@@ -5,7 +5,6 @@ import { matchAmong, normalize } from './fuzzy';
 
 export const ATLAS_SECONDS = 180;
 export const ATLAS_CAPITAL_BONUS = 30;
-export const ATLAS_ROUNDS = 10;
 export const ATLAS_MAX_STRIKES = 3;
 export const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
@@ -25,9 +24,10 @@ export function unusedFor(letter: string, used: Set<string>): Country[] {
 /**
  * Letter the next player must use: last letter of the previous country, or — if every
  * country with that letter is taken — the second-to-last letter, and so on.
- * Returns null when no letter of the previous name has unused countries.
+ * If no letter of the previous name has unused countries, the next player gets a free
+ * pick of any remaining country (`free: true`). Returns null only when every country is used.
  */
-export function requiredLetter(prev: Country | null, used: Set<string>): { letter: string; depth: number } | null {
+export function requiredLetter(prev: Country | null, used: Set<string>): { letter: string; depth: number; free?: boolean } | null {
   if (!prev) return { letter: '*', depth: 0 };
   const ls = letters(prev.name);
   const tried = new Set<string>();
@@ -39,7 +39,7 @@ export function requiredLetter(prev: Country | null, used: Set<string>): { lette
     if (unusedFor(l, used).length > 0) return { letter: l, depth };
     depth++;
   }
-  return null;
+  return COUNTRIES.some((c) => !used.has(c.id)) ? { letter: '*', depth, free: true } : null;
 }
 
 export function turnPoints(secondsLeft: number, hinted: boolean, capital: boolean): number {
@@ -71,7 +71,8 @@ export function checkAtlasGuess(text: string, letter: string, used: Set<string>)
 function optionsAfter(c: Country, used: Set<string>): number {
   const u = new Set(used).add(c.id);
   const req = requiredLetter(c, u);
-  return req ? unusedFor(req.letter, u).length : 0;
+  if (!req) return 0;
+  return req.free ? COUNTRIES.length - u.size : unusedFor(req.letter, u).length;
 }
 
 export function botPick(letter: string, used: Set<string>, level: BotLevel, rand = Math.random): Country | null {

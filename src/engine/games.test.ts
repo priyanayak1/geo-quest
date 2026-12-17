@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COUNTRY_BY_ID } from '../data/countries';
+import { COUNTRIES, COUNTRY_BY_ID } from '../data/countries';
 import { FUN_FACTS } from '../data/funFacts';
 import {
   ATLAS_SECONDS, COUNTRIES_BY_LETTER, botPick, checkAtlasGuess, requiredLetter, turnPoints,
@@ -18,6 +18,26 @@ describe('atlas', () => {
     const used = new Set(['ITA', ...COUNTRIES_BY_LETTER['Y'].map((c) => c.id)]);
     // Italy ends with Y; Y is exhausted so we move to L
     expect(requiredLetter(C('ITA'), used)).toEqual({ letter: 'L', depth: 1 });
+  });
+  it('gives a free pick when no letter works, and only ends when every country is used', () => {
+    // Everything is used except Kenya: no P/E/R/U countries remain after Peru → free pick
+    const used = new Set(COUNTRIES.filter((c) => c.id !== 'KEN').map((c) => c.id));
+    expect(requiredLetter(C('PER'), used)).toMatchObject({ letter: '*', free: true });
+    expect(checkAtlasGuess('Kenya', '*', used).ok).toBe(true);
+    used.add('KEN');
+    expect(requiredLetter(C('KEN'), used)).toBeNull();
+  });
+  it('a full bot-vs-bot game names every country', () => {
+    const rand = seeded(7);
+    const used = new Set<string>();
+    let prev = null as ReturnType<typeof C> | null;
+    for (let req = requiredLetter(prev, used); req; req = requiredLetter(prev, used)) {
+      const pick = botPick(req.letter, used, used.size % 2 ? 'hard' : 'medium', rand)!;
+      expect(pick).toBeTruthy();
+      used.add(pick.id);
+      prev = pick;
+    }
+    expect(used.size).toBe(COUNTRIES.length);
   });
   it('validates letters, repeats and typos', () => {
     const used = new Set(['PER']);
