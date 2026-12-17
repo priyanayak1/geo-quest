@@ -77,11 +77,14 @@ export default function QuizRunner({ title, quizKey, questions, onExit, onRestar
       } else {
         setOutcome(o);
         setFirst((f) => (q.key in f ? f : { ...f, [q.key]: o.status !== 'wrong' }));
-        if (base.visual?.kind === 'map' && base.mode === 'click') {
-          const target = base.visual.target!;
+        const isMapClick = base.visual?.kind === 'map' && base.mode === 'click';
+        if (isMapClick) {
+          const target = (base.visual as { target?: string }).target!;
           setDoneIds((d) => ({ ...d, [target]: o.status === 'wrong' ? 'miss' : 'done' }));
         }
-        if (o.status === 'wrong' && !queue.slice(pos + 1).includes(queue[pos]) && queue.filter((x) => x === queue[pos]).length < 2) {
+        // Re-ask a missed question once at the end, except on click-the-map rounds,
+        // where the missed area would be the only uncoloured one left (a giveaway).
+        if (!isMapClick && o.status === 'wrong' && !queue.slice(pos + 1).includes(queue[pos]) && queue.filter((x) => x === queue[pos]).length < 2) {
           setQueue((qq) => [...qq, qq[pos]]);
         }
       }
@@ -268,7 +271,7 @@ function Feedback({ q, o }: { q: Question; o: Outcome }) {
     <div className="feedback bad fade-in">
       <span className="big">❌ Not quite</span>
       {o.given ? <>You said <b>{o.given}</b>. </> : null}
-      The answer is <b>{q.answer}</b>.{q.mode === 'click' ? ' It’s flashing on the map.' : ''} We’ll bring this one back soon.
+      The answer is <b>{q.answer}</b>.{q.mode === 'click' ? ' It’s flashing on the map. Added to your practice list.' : ' We’ll bring this one back soon.'}
     </div>
   );
 }

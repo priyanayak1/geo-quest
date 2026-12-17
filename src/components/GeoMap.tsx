@@ -30,6 +30,10 @@ interface Props {
 
 const W = 960;
 const H = 580;
+/** Units smaller than this (projected px²) on country maps get a ring to make them clickable. */
+const RING_MAX_AREA = 160;
+/** Where to put the ring when the largest piece isn't the best-known one ([lon, lat]). */
+const RING_PIN: Record<string, [number, number]> = { 'IN-PY': [79.81, 11.93] };
 
 const CONTINENT_BOX: Record<Continent, { box: [number, number, number, number]; rotate?: number }> = {
   Africa: { box: [-20, -36, 53, 38] },
@@ -120,6 +124,27 @@ export default function GeoMap({ map, continent, marks = {}, fills, onPick, clic
     return out;
   }, [map, proj, features, paths, clickable]);
 
+  // Tiny states / union territories on country maps get a clickable ring around them
+  const rings = useMemo(() => {
+    if (map === 'world' || !features || !path) return [];
+    const out: { id: string; x: number; y: number }[] = [];
+    for (const f of features) {
+      if (clickable && !clickable.has(f.id)) continue;
+      if (path.area(f) >= RING_MAX_AREA) continue;
+      // Centre on the largest piece (Puducherry, Lakshadweep… are scattered)
+      const g = f.geometry as { type: string; coordinates: unknown };
+      let piece: GeoPermissibleObjects = f;
+      if (g.type === 'MultiPolygon') {
+        const polys = (g.coordinates as number[][][][]).map((c) => ({ type: 'Polygon', coordinates: c }) as GeoPermissibleObjects);
+        piece = polys.reduce((a, b) => (path.area(b) > path.area(a) ? b : a));
+      }
+      const pin = RING_PIN[f.id];
+      const [x, y] = pin && proj ? proj(pin) ?? [NaN, NaN] : path.centroid(piece);
+      if (isFinite(x) && isFinite(y)) out.push({ id: f.id, x, y });
+    }
+    return out;
+  }, [map, features, path, proj, clickable]);
+
   // zoom behaviour
   useEffect(() => {
     const svg = svgRef.current;
@@ -204,6 +229,19 @@ export default function GeoMap({ map, continent, marks = {}, fills, onPick, clic
             const d = path(r);
             return d ? <path key={r.id} d={d} className={`river ${r.id === riverId ? 'hl' : ''}`} /> : null;
           })}
+          {rings.map((r) => (
+            <circle
+              key={`ring-${r.id}`}
+              cx={r.x}
+              cy={r.y}
+              r={11 / Math.sqrt(t.k)}
+              strokeWidth={2.2 / Math.sqrt(t.k)}
+              className={`ring ${marks[r.id] ?? ''} ${isClickable(r.id) ? '' : 'static'}`}
+              onClick={isClickable(r.id) ? () => onPick!(r.id) : undefined}
+            >
+              <title>Small region: click inside the circle</title>
+            </circle>
+          ))}
           {dots.map((d) => (
             <circle
               key={d.id}
