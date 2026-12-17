@@ -2,7 +2,8 @@
 
 A colourful geography game that **remembers what you know**. Built-in spaced repetition brings back the places you miss more often, so they stick.
 
-**Play:** https://priyanayak1.github.io/geo-quest/
+**🎮 Play now:** https://priyanayak1.github.io/geo-quest/  
+**📦 Source code:** https://github.com/priyanayak1/geo-quest
 
 ## Games
 | | Mode | What you do |
