@@ -1,0 +1,5745 @@
+[
+ {
+  "id": "AFG",
+  "iso2": "af",
+  "name": "Afghanistan",
+  "aliases": [
+   "Islamic Republic of Afghanistan",
+   "Afġānistān"
+  ],
+  "capitals": [
+   "Kabul"
+  ],
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "latlng": [
+   33,
+   65
+  ],
+  "area": 652230,
+  "borders": [
+   "IRN",
+   "PAK",
+   "TKM",
+   "UZB",
+   "TJK",
+   "CHN"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Dari",
+   "Pashto",
+   "Turkmen"
+  ]
+ },
+ {
+  "id": "ALB",
+  "iso2": "al",
+  "name": "Albania",
+  "aliases": [
+   "Republic of Albania",
+   "Shqipëri",
+   "Shqipëria",
+   "Shqipnia"
+  ],
+  "capitals": [
+   "Tirana"
+  ],
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "latlng": [
+   41,
+   20
+  ],
+  "area": 28748,
+  "borders": [
+   "MNE",
+   "GRC",
+   "MKD",
+   "UNK"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Albanian"
+  ]
+ },
+ {
+  "id": "DZA",
+  "iso2": "dz",
+  "name": "Algeria",
+  "aliases": [
+   "People's Democratic Republic of Algeria",
+   "Dzayer",
+   "Algérie"
+  ],
+  "capitals": [
+   "Algiers"
+  ],
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "latlng": [
+   28,
+   3
+  ],
+  "area": 2381741,
+  "borders": [
+   "TUN",
+   "LBY",
+   "NER",
+   "MRT",
+   "MLI",
+   "MAR"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic"
+  ]
+ },
+ {
+  "id": "AND",
+  "iso2": "ad",
+  "name": "Andorra",
+  "aliases": [
+   "Principality of Andorra",
+   "Principat d'Andorra"
+  ],
+  "capitals": [
+   "Andorra la Vella"
+  ],
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "latlng": [
+   42.5,
+   1.5
+  ],
+  "area": 468,
+  "borders": [
+   "FRA",
+   "ESP"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Catalan"
+  ]
+ },
+ {
+  "id": "AGO",
+  "iso2": "ao",
+  "name": "Angola",
+  "aliases": [
+   "Republic of Angola",
+   "República de Angola",
+   "ʁɛpublika de an'ɡɔla"
+  ],
+  "capitals": [
+   "Luanda"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "latlng": [
+   -12.5,
+   18.5
+  ],
+  "area": 1246700,
+  "borders": [
+   "COG",
+   "COD",
+   "ZMB",
+   "NAM"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Portuguese"
+  ]
+ },
+ {
+  "id": "ATG",
+  "iso2": "ag",
+  "name": "Antigua and Barbuda",
+  "aliases": [],
+  "capitals": [
+   "Saint John's"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "latlng": [
+   17.05,
+   -61.8
+  ],
+  "area": 442,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "ARG",
+  "iso2": "ar",
+  "name": "Argentina",
+  "aliases": [
+   "Argentine Republic",
+   "República Argentina"
+  ],
+  "capitals": [
+   "Buenos Aires"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "latlng": [
+   -34,
+   -64
+  ],
+  "area": 2780400,
+  "borders": [
+   "BOL",
+   "BRA",
+   "CHL",
+   "PRY",
+   "URY"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Guaraní",
+   "Spanish"
+  ]
+ },
+ {
+  "id": "ARM",
+  "iso2": "am",
+  "name": "Armenia",
+  "aliases": [
+   "Republic of Armenia",
+   "Hayastan",
+   "Հայաստանի Հանրապետություն"
+  ],
+  "capitals": [
+   "Yerevan"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "latlng": [
+   40,
+   45
+  ],
+  "area": 29743,
+  "borders": [
+   "AZE",
+   "GEO",
+   "IRN",
+   "TUR"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Armenian"
+  ]
+ },
+ {
+  "id": "AUS",
+  "iso2": "au",
+  "name": "Australia",
+  "aliases": [
+   "Commonwealth of Australia"
+  ],
+  "capitals": [
+   "Canberra"
+  ],
+  "continent": "Oceania",
+  "subregion": "Australia and New Zealand",
+  "latlng": [
+   -27,
+   133
+  ],
+  "area": 7692024,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "AUT",
+  "iso2": "at",
+  "name": "Austria",
+  "aliases": [
+   "Republic of Austria",
+   "Osterreich",
+   "Oesterreich"
+  ],
+  "capitals": [
+   "Vienna"
+  ],
+  "continent": "Europe",
+  "subregion": "Central Europe",
+  "latlng": [
+   47.33333333,
+   13.33333333
+  ],
+  "area": 83871,
+  "borders": [
+   "CZE",
+   "DEU",
+   "HUN",
+   "ITA",
+   "LIE",
+   "SVK",
+   "SVN",
+   "CHE"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Austro-Bavarian German"
+  ]
+ },
+ {
+  "id": "AZE",
+  "iso2": "az",
+  "name": "Azerbaijan",
+  "aliases": [
+   "Republic of Azerbaijan",
+   "Azərbaycan Respublikası"
+  ],
+  "capitals": [
+   "Baku"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "latlng": [
+   40.5,
+   47.5
+  ],
+  "area": 86600,
+  "borders": [
+   "ARM",
+   "GEO",
+   "IRN",
+   "RUS",
+   "TUR"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Azerbaijani",
+   "Russian"
+  ]
+ },
+ {
+  "id": "BHS",
+  "iso2": "bs",
+  "name": "Bahamas",
+  "aliases": [
+   "Commonwealth of the Bahamas"
+  ],
+  "capitals": [
+   "Nassau"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "latlng": [
+   24.25,
+   -76
+  ],
+  "area": 13943,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "BHR",
+  "iso2": "bh",
+  "name": "Bahrain",
+  "aliases": [
+   "Kingdom of Bahrain",
+   "Mamlakat al-Baḥrayn"
+  ],
+  "capitals": [
+   "Manama"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "latlng": [
+   26,
+   50.55
+  ],
+  "area": 765,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "Arabic"
+  ]
+ },
+ {
+  "id": "BGD",
+  "iso2": "bd",
+  "name": "Bangladesh",
+  "aliases": [
+   "People's Republic of Bangladesh",
+   "Gônôprôjatôntri Bangladesh"
+  ],
+  "capitals": [
+   "Dhaka"
+  ],
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "latlng": [
+   24,
+   90
+  ],
+  "area": 147570,
+  "borders": [
+   "MMR",
+   "IND"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Bengali"
+  ]
+ },
+ {
+  "id": "BRB",
+  "iso2": "bb",
+  "name": "Barbados",
+  "aliases": [],
+  "capitals": [
+   "Bridgetown"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "latlng": [
+   13.16666666,
+   -59.53333333
+  ],
+  "area": 430,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "BLR",
+  "iso2": "by",
+  "name": "Belarus",
+  "aliases": [
+   "Republic of Belarus",
+   "Bielaruś",
+   "Белоруссия",
+   "Республика Белоруссия"
+  ],
+  "capitals": [
+   "Minsk"
+  ],
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "latlng": [
+   53,
+   28
+  ],
+  "area": 207600,
+  "borders": [
+   "LVA",
+   "LTU",
+   "POL",
+   "RUS",
+   "UKR"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Belarusian",
+   "Russian"
+  ]
+ },
+ {
+  "id": "BEL",
+  "iso2": "be",
+  "name": "Belgium",
+  "aliases": [
+   "Kingdom of Belgium",
+   "België",
+   "Belgie",
+   "Belgien",
+   "Belgique",
+   "Koninkrijk België",
+   "Royaume de Belgique",
+   "Königreich Belgien"
+  ],
+  "capitals": [
+   "Brussels"
+  ],
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "latlng": [
+   50.83333333,
+   4
+  ],
+  "area": 30528,
+  "borders": [
+   "FRA",
+   "DEU",
+   "LUX",
+   "NLD"
+  ],
+  "landlocked": false,
+  "languages": [
+   "German",
+   "French",
+   "Dutch"
+  ]
+ },
+ {
+  "id": "BLZ",
+  "iso2": "bz",
+  "name": "Belize",
+  "aliases": [],
+  "capitals": [
+   "Belmopan"
+  ],
+  "continent": "North America",
+  "subregion": "Central America",
+  "latlng": [
+   17.25,
+   -88.75
+  ],
+  "area": 22966,
+  "borders": [
+   "GTM",
+   "MEX"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Belizean Creole",
+   "English",
+   "Spanish"
+  ]
+ },
+ {
+  "id": "BEN",
+  "iso2": "bj",
+  "name": "Benin",
+  "aliases": [
+   "Republic of Benin",
+   "République du Bénin"
+  ],
+  "capitals": [
+   "Porto-Novo"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "latlng": [
+   9.5,
+   2.25
+  ],
+  "area": 112622,
+  "borders": [
+   "BFA",
+   "NER",
+   "NGA",
+   "TGO"
+  ],
+  "landlocked": false,
+  "languages": [
+   "French"
+  ]
+ },
+ {
+  "id": "BTN",
+  "iso2": "bt",
+  "name": "Bhutan",
+  "aliases": [
+   "Kingdom of Bhutan"
+  ],
+  "capitals": [
+   "Thimphu"
+  ],
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "latlng": [
+   27.5,
+   90.5
+  ],
+  "area": 38394,
+  "borders": [
+   "CHN",
+   "IND"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Dzongkha"
+  ]
+ },
+ {
+  "id": "BOL",
+  "iso2": "bo",
+  "name": "Bolivia",
+  "aliases": [
+   "Plurinational State of Bolivia",
+   "Buliwya",
+   "Wuliwya",
+   "Bolivia, Plurinational State of",
+   "Estado Plurinacional de Bolivia",
+   "Buliwya Mamallaqta",
+   "Wuliwya Suyu",
+   "Tetã Volívia"
+  ],
+  "capitals": [
+   "Sucre",
+   "La Paz"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "latlng": [
+   -17,
+   -65
+  ],
+  "area": 1098581,
+  "borders": [
+   "ARG",
+   "BRA",
+   "CHL",
+   "PRY",
+   "PER"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Aymara",
+   "Guaraní",
+   "Quechua",
+   "Spanish"
+  ]
+ },
+ {
+  "id": "BIH",
+  "iso2": "ba",
+  "name": "Bosnia and Herzegovina",
+  "aliases": [
+   "Bosnia-Herzegovina",
+   "Босна и Херцеговина"
+  ],
+  "capitals": [
+   "Sarajevo"
+  ],
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "latlng": [
+   44,
+   18
+  ],
+  "area": 51209,
+  "borders": [
+   "HRV",
+   "MNE",
+   "SRB"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Bosnian",
+   "Croatian",
+   "Serbian"
+  ]
+ },
+ {
+  "id": "BWA",
+  "iso2": "bw",
+  "name": "Botswana",
+  "aliases": [
+   "Republic of Botswana",
+   "Lefatshe la Botswana"
+  ],
+  "capitals": [
+   "Gaborone"
+  ],
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "latlng": [
+   -22,
+   24
+  ],
+  "area": 582000,
+  "borders": [
+   "NAM",
+   "ZAF",
+   "ZMB",
+   "ZWE"
+  ],
+  "landlocked": true,
+  "languages": [
+   "English",
+   "Tswana"
+  ]
+ },
+ {
+  "id": "BRA",
+  "iso2": "br",
+  "name": "Brazil",
+  "aliases": [
+   "Federative Republic of Brazil",
+   "Brasil",
+   "República Federativa do Brasil"
+  ],
+  "capitals": [
+   "Brasília"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "latlng": [
+   -10,
+   -55
+  ],
+  "area": 8515767,
+  "borders": [
+   "ARG",
+   "BOL",
+   "COL",
+   "GUY",
+   "PRY",
+   "PER",
+   "SUR",
+   "URY",
+   "VEN"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Portuguese"
+  ]
+ },
+ {
+  "id": "BRN",
+  "iso2": "bn",
+  "name": "Brunei",
+  "aliases": [
+   "Nation of Brunei, Abode of Peace",
+   "Brunei Darussalam",
+   "Nation of Brunei",
+   "the Abode of Peace"
+  ],
+  "capitals": [
+   "Bandar Seri Begawan"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "latlng": [
+   4.5,
+   114.66666666
+  ],
+  "area": 5765,
+  "borders": [
+   "MYS"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Malay"
+  ]
+ },
+ {
+  "id": "BGR",
+  "iso2": "bg",
+  "name": "Bulgaria",
+  "aliases": [
+   "Republic of Bulgaria",
+   "Република България"
+  ],
+  "capitals": [
+   "Sofia"
+  ],
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "latlng": [
+   43,
+   25
+  ],
+  "area": 110879,
+  "borders": [
+   "GRC",
+   "MKD",
+   "ROU",
+   "SRB",
+   "TUR"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Bulgarian"
+  ]
+ },
+ {
+  "id": "BFA",
+  "iso2": "bf",
+  "name": "Burkina Faso",
+  "aliases": [],
+  "capitals": [
+   "Ouagadougou"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "latlng": [
+   13,
+   -2
+  ],
+  "area": 272967,
+  "borders": [
+   "BEN",
+   "CIV",
+   "GHA",
+   "MLI",
+   "NER",
+   "TGO"
+  ],
+  "landlocked": true,
+  "languages": [
+   "French"
+  ]
+ },
+ {
+  "id": "BDI",
+  "iso2": "bi",
+  "name": "Burundi",
+  "aliases": [
+   "Republic of Burundi",
+   "Republika y'Uburundi",
+   "République du Burundi"
+  ],
+  "capitals": [
+   "Gitega"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "latlng": [
+   -3.5,
+   30
+  ],
+  "area": 27834,
+  "borders": [
+   "COD",
+   "RWA",
+   "TZA"
+  ],
+  "landlocked": true,
+  "languages": [
+   "French",
+   "Kirundi"
+  ]
+ },
+ {
+  "id": "KHM",
+  "iso2": "kh",
+  "name": "Cambodia",
+  "aliases": [
+   "Kingdom of Cambodia"
+  ],
+  "capitals": [
+   "Phnom Penh"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "latlng": [
+   13,
+   105
+  ],
+  "area": 181035,
+  "borders": [
+   "LAO",
+   "THA",
+   "VNM"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Khmer"
+  ]
+ },
+ {
+  "id": "CMR",
+  "iso2": "cm",
+  "name": "Cameroon",
+  "aliases": [
+   "Republic of Cameroon",
+   "République du Cameroun"
+  ],
+  "capitals": [
+   "Yaoundé"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "latlng": [
+   6,
+   12
+  ],
+  "area": 475442,
+  "borders": [
+   "CAF",
+   "TCD",
+   "COG",
+   "GNQ",
+   "GAB",
+   "NGA"
+  ],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "French"
+  ]
+ },
+ {
+  "id": "CAN",
+  "iso2": "ca",
+  "name": "Canada",
+  "aliases": [],
+  "capitals": [
+   "Ottawa"
+  ],
+  "continent": "North America",
+  "subregion": "North America",
+  "latlng": [
+   60,
+   -95
+  ],
+  "area": 9984670,
+  "borders": [
+   "USA"
+  ],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "French"
+  ]
+ },
+ {
+  "id": "CPV",
+  "iso2": "cv",
+  "name": "Cape Verde",
+  "aliases": [
+   "Republic of Cabo Verde",
+   "República de Cabo Verde",
+   "Cabo Verde"
+  ],
+  "capitals": [
+   "Praia"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "latlng": [
+   16,
+   -24
+  ],
+  "area": 4033,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "Portuguese"
+  ]
+ },
+ {
+  "id": "CAF",
+  "iso2": "cf",
+  "name": "Central African Republic",
+  "aliases": [
+   "République centrafricaine"
+  ],
+  "capitals": [
+   "Bangui"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "latlng": [
+   7,
+   21
+  ],
+  "area": 622984,
+  "borders": [
+   "CMR",
+   "TCD",
+   "COD",
+   "COG",
+   "SSD",
+   "SDN"
+  ],
+  "landlocked": true,
+  "languages": [
+   "French",
+   "Sango"
+  ]
+ },
+ {
+  "id": "TCD",
+  "iso2": "td",
+  "name": "Chad",
+  "aliases": [
+   "Republic of Chad",
+   "Tchad",
+   "République du Tchad"
+  ],
+  "capitals": [
+   "N'Djamena"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "latlng": [
+   15,
+   19
+  ],
+  "area": 1284000,
+  "borders": [
+   "CMR",
+   "CAF",
+   "LBY",
+   "NER",
+   "NGA",
+   "SDN"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Arabic",
+   "French"
+  ]
+ },
+ {
+  "id": "CHL",
+  "iso2": "cl",
+  "name": "Chile",
+  "aliases": [
+   "Republic of Chile",
+   "República de Chile"
+  ],
+  "capitals": [
+   "Santiago"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "latlng": [
+   -30,
+   -71
+  ],
+  "area": 756102,
+  "borders": [
+   "ARG",
+   "BOL",
+   "PER"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Spanish"
+  ]
+ },
+ {
+  "id": "CHN",
+  "iso2": "cn",
+  "name": "China",
+  "aliases": [
+   "People's Republic of China",
+   "Zhōngguó",
+   "Zhongguo",
+   "Zhonghua",
+   "中华人民共和国",
+   "Zhōnghuá Rénmín Gònghéguó"
+  ],
+  "capitals": [
+   "Beijing"
+  ],
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "latlng": [
+   35,
+   105
+  ],
+  "area": 9706961,
+  "borders": [
+   "AFG",
+   "BTN",
+   "MMR",
+   "IND",
+   "KAZ",
+   "NPL",
+   "PRK",
+   "KGZ",
+   "LAO",
+   "MNG",
+   "PAK",
+   "RUS",
+   "TJK",
+   "VNM"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Chinese"
+  ]
+ },
+ {
+  "id": "COL",
+  "iso2": "co",
+  "name": "Colombia",
+  "aliases": [
+   "Republic of Colombia",
+   "República de Colombia"
+  ],
+  "capitals": [
+   "Bogotá"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "latlng": [
+   4,
+   -72
+  ],
+  "area": 1141748,
+  "borders": [
+   "BRA",
+   "ECU",
+   "PAN",
+   "PER",
+   "VEN"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Spanish"
+  ]
+ },
+ {
+  "id": "COM",
+  "iso2": "km",
+  "name": "Comoros",
+  "aliases": [
+   "Union of the Comoros",
+   "Union des Comores",
+   "Udzima wa Komori",
+   "al-Ittiḥād al-Qumurī"
+  ],
+  "capitals": [
+   "Moroni"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "latlng": [
+   -12.16666666,
+   44.25
+  ],
+  "area": 1862,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "Arabic",
+   "French",
+   "Comorian"
+  ]
+ },
+ {
+  "id": "CRI",
+  "iso2": "cr",
+  "name": "Costa Rica",
+  "aliases": [
+   "Republic of Costa Rica",
+   "República de Costa Rica"
+  ],
+  "capitals": [
+   "San José"
+  ],
+  "continent": "North America",
+  "subregion": "Central America",
+  "latlng": [
+   10,
+   -84
+  ],
+  "area": 51100,
+  "borders": [
+   "NIC",
+   "PAN"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Spanish"
+  ]
+ },
+ {
+  "id": "HRV",
+  "iso2": "hr",
+  "name": "Croatia",
+  "aliases": [
+   "Republic of Croatia",
+   "Hrvatska",
+   "Republika Hrvatska"
+  ],
+  "capitals": [
+   "Zagreb"
+  ],
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "latlng": [
+   45.16666666,
+   15.5
+  ],
+  "area": 56594,
+  "borders": [
+   "BIH",
+   "HUN",
+   "MNE",
+   "SRB",
+   "SVN"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Croatian"
+  ]
+ },
+ {
+  "id": "CUB",
+  "iso2": "cu",
+  "name": "Cuba",
+  "aliases": [
+   "Republic of Cuba",
+   "República de Cuba"
+  ],
+  "capitals": [
+   "Havana"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "latlng": [
+   21.5,
+   -80
+  ],
+  "area": 109884,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "Spanish"
+  ]
+ },
+ {
+  "id": "CYP",
+  "iso2": "cy",
+  "name": "Cyprus",
+  "aliases": [
+   "Republic of Cyprus",
+   "Kýpros",
+   "Kıbrıs",
+   "Κυπριακή Δημοκρατία",
+   "Kıbrıs Cumhuriyeti"
+  ],
+  "capitals": [
+   "Nicosia"
+  ],
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "latlng": [
+   35,
+   33
+  ],
+  "area": 9251,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "Greek",
+   "Turkish"
+  ]
+ },
+ {
+  "id": "CZE",
+  "iso2": "cz",
+  "name": "Czechia",
+  "aliases": [
+   "Czech Republic",
+   "Česká republika",
+   "Česko"
+  ],
+  "capitals": [
+   "Prague"
+  ],
+  "continent": "Europe",
+  "subregion": "Central Europe",
+  "latlng": [
+   49.75,
+   15.5
+  ],
+  "area": 78865,
+  "borders": [
+   "AUT",
+   "DEU",
+   "POL",
+   "SVK"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Czech",
+   "Slovak"
+  ]
+ },
+ {
+  "id": "DNK",
+  "iso2": "dk",
+  "name": "Denmark",
+  "aliases": [
+   "Kingdom of Denmark",
+   "Danmark",
+   "Kongeriget Danmark"
+  ],
+  "capitals": [
+   "Copenhagen"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "latlng": [
+   56,
+   10
+  ],
+  "area": 43094,
+  "borders": [
+   "DEU"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Danish"
+  ]
+ },
+ {
+  "id": "DJI",
+  "iso2": "dj",
+  "name": "Djibouti",
+  "aliases": [
+   "Republic of Djibouti",
+   "Jabuuti",
+   "Gabuuti",
+   "République de Djibouti",
+   "Gabuutih Ummuuno",
+   "Jamhuuriyadda Jabuuti"
+  ],
+  "capitals": [
+   "Djibouti"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "latlng": [
+   11.5,
+   43
+  ],
+  "area": 23200,
+  "borders": [
+   "ERI",
+   "ETH",
+   "SOM"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic",
+   "French"
+  ]
+ },
+ {
+  "id": "DMA",
+  "iso2": "dm",
+  "name": "Dominica",
+  "aliases": [
+   "Commonwealth of Dominica",
+   "Dominique",
+   "Wai‘tu kubuli"
+  ],
+  "capitals": [
+   "Roseau"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "latlng": [
+   15.41666666,
+   -61.33333333
+  ],
+  "area": 751,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "DOM",
+  "iso2": "do",
+  "name": "Dominican Republic",
+  "aliases": [],
+  "capitals": [
+   "Santo Domingo"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "latlng": [
+   19,
+   -70.66666666
+  ],
+  "area": 48671,
+  "borders": [
+   "HTI"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Spanish"
+  ]
+ },
+ {
+  "id": "COD",
+  "iso2": "cd",
+  "name": "DR Congo",
+  "aliases": [
+   "Democratic Republic of the Congo",
+   "Congo-Kinshasa",
+   "Congo, the Democratic Republic of the",
+   "Democratic Republic of Congo",
+   "DRC"
+  ],
+  "capitals": [
+   "Kinshasa"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "latlng": [
+   0,
+   25
+  ],
+  "area": 2344858,
+  "borders": [
+   "AGO",
+   "BDI",
+   "CAF",
+   "COG",
+   "RWA",
+   "SSD",
+   "TZA",
+   "UGA",
+   "ZMB"
+  ],
+  "landlocked": false,
+  "languages": [
+   "French",
+   "Kikongo",
+   "Lingala",
+   "Tshiluba",
+   "Swahili"
+  ]
+ },
+ {
+  "id": "ECU",
+  "iso2": "ec",
+  "name": "Ecuador",
+  "aliases": [
+   "Republic of Ecuador",
+   "República del Ecuador"
+  ],
+  "capitals": [
+   "Quito"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "latlng": [
+   -2,
+   -77.5
+  ],
+  "area": 276841,
+  "borders": [
+   "COL",
+   "PER"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Spanish"
+  ]
+ },
+ {
+  "id": "EGY",
+  "iso2": "eg",
+  "name": "Egypt",
+  "aliases": [
+   "Arab Republic of Egypt"
+  ],
+  "capitals": [
+   "Cairo"
+  ],
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "latlng": [
+   27,
+   30
+  ],
+  "area": 1002450,
+  "borders": [
+   "ISR",
+   "LBY",
+   "PSE",
+   "SDN"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic"
+  ]
+ },
+ {
+  "id": "SLV",
+  "iso2": "sv",
+  "name": "El Salvador",
+  "aliases": [
+   "Republic of El Salvador",
+   "República de El Salvador"
+  ],
+  "capitals": [
+   "San Salvador"
+  ],
+  "continent": "North America",
+  "subregion": "Central America",
+  "latlng": [
+   13.83333333,
+   -88.91666666
+  ],
+  "area": 21041,
+  "borders": [
+   "GTM",
+   "HND"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Spanish"
+  ]
+ },
+ {
+  "id": "GNQ",
+  "iso2": "gq",
+  "name": "Equatorial Guinea",
+  "aliases": [
+   "Republic of Equatorial Guinea",
+   "República de Guinea Ecuatorial",
+   "République de Guinée équatoriale",
+   "República da Guiné Equatorial"
+  ],
+  "capitals": [
+   "Malabo"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "latlng": [
+   2,
+   10
+  ],
+  "area": 28051,
+  "borders": [
+   "CMR",
+   "GAB"
+  ],
+  "landlocked": false,
+  "languages": [
+   "French",
+   "Portuguese",
+   "Spanish"
+  ]
+ },
+ {
+  "id": "ERI",
+  "iso2": "er",
+  "name": "Eritrea",
+  "aliases": [
+   "State of Eritrea",
+   "ሃገረ ኤርትራ",
+   "Dawlat Iritriyá",
+   "ʾErtrā",
+   "Iritriyā"
+  ],
+  "capitals": [
+   "Asmara"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "latlng": [
+   15,
+   39
+  ],
+  "area": 117600,
+  "borders": [
+   "DJI",
+   "ETH",
+   "SDN"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic",
+   "English",
+   "Tigrinya"
+  ]
+ },
+ {
+  "id": "EST",
+  "iso2": "ee",
+  "name": "Estonia",
+  "aliases": [
+   "Republic of Estonia",
+   "Eesti",
+   "Eesti Vabariik"
+  ],
+  "capitals": [
+   "Tallinn"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "latlng": [
+   59,
+   26
+  ],
+  "area": 45227,
+  "borders": [
+   "LVA",
+   "RUS"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Estonian"
+  ]
+ },
+ {
+  "id": "SWZ",
+  "iso2": "sz",
+  "name": "Eswatini",
+  "aliases": [
+   "Kingdom of Eswatini",
+   "Swaziland",
+   "weSwatini",
+   "Swatini",
+   "Ngwane",
+   "Umbuso weSwatini"
+  ],
+  "capitals": [
+   "Mbabane",
+   "Lobamba"
+  ],
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "latlng": [
+   -26.5,
+   31.5
+  ],
+  "area": 17364,
+  "borders": [
+   "MOZ",
+   "ZAF"
+  ],
+  "landlocked": true,
+  "languages": [
+   "English",
+   "Swazi"
+  ]
+ },
+ {
+  "id": "ETH",
+  "iso2": "et",
+  "name": "Ethiopia",
+  "aliases": [
+   "Federal Democratic Republic of Ethiopia",
+   "ʾĪtyōṗṗyā",
+   "የኢትዮጵያ ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ"
+  ],
+  "capitals": [
+   "Addis Ababa"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "latlng": [
+   8,
+   38
+  ],
+  "area": 1104300,
+  "borders": [
+   "DJI",
+   "ERI",
+   "KEN",
+   "SOM",
+   "SSD",
+   "SDN"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Amharic"
+  ]
+ },
+ {
+  "id": "FJI",
+  "iso2": "fj",
+  "name": "Fiji",
+  "aliases": [
+   "Republic of Fiji",
+   "Viti",
+   "Matanitu ko Viti",
+   "Fijī Gaṇarājya"
+  ],
+  "capitals": [
+   "Suva"
+  ],
+  "continent": "Oceania",
+  "subregion": "Melanesia",
+  "latlng": [
+   -18,
+   175
+  ],
+  "area": 18272,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Fijian",
+   "Fiji Hindi"
+  ]
+ },
+ {
+  "id": "FIN",
+  "iso2": "fi",
+  "name": "Finland",
+  "aliases": [
+   "Republic of Finland",
+   "Suomi",
+   "Suomen tasavalta",
+   "Republiken Finland"
+  ],
+  "capitals": [
+   "Helsinki"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "latlng": [
+   64,
+   26
+  ],
+  "area": 338424,
+  "borders": [
+   "NOR",
+   "SWE",
+   "RUS"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Finnish",
+   "Swedish"
+  ]
+ },
+ {
+  "id": "FRA",
+  "iso2": "fr",
+  "name": "France",
+  "aliases": [
+   "French Republic",
+   "République française"
+  ],
+  "capitals": [
+   "Paris"
+  ],
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "latlng": [
+   46,
+   2
+  ],
+  "area": 551695,
+  "borders": [
+   "AND",
+   "BEL",
+   "DEU",
+   "ITA",
+   "LUX",
+   "MCO",
+   "ESP",
+   "CHE"
+  ],
+  "landlocked": false,
+  "languages": [
+   "French"
+  ]
+ },
+ {
+  "id": "GAB",
+  "iso2": "ga",
+  "name": "Gabon",
+  "aliases": [
+   "Gabonese Republic",
+   "République Gabonaise"
+  ],
+  "capitals": [
+   "Libreville"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "latlng": [
+   -1,
+   11.75
+  ],
+  "area": 267668,
+  "borders": [
+   "CMR",
+   "COG",
+   "GNQ"
+  ],
+  "landlocked": false,
+  "languages": [
+   "French"
+  ]
+ },
+ {
+  "id": "GMB",
+  "iso2": "gm",
+  "name": "Gambia",
+  "aliases": [
+   "Republic of the Gambia"
+  ],
+  "capitals": [
+   "Banjul"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "latlng": [
+   13.46666666,
+   -16.56666666
+  ],
+  "area": 10689,
+  "borders": [
+   "SEN"
+  ],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "GEO",
+  "iso2": "ge",
+  "name": "Georgia",
+  "aliases": [
+   "Sakartvelo"
+  ],
+  "capitals": [
+   "Tbilisi"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "latlng": [
+   42,
+   43.5
+  ],
+  "area": 69700,
+  "borders": [
+   "ARM",
+   "AZE",
+   "RUS",
+   "TUR"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Georgian"
+  ]
+ },
+ {
+  "id": "DEU",
+  "iso2": "de",
+  "name": "Germany",
+  "aliases": [
+   "Federal Republic of Germany",
+   "Bundesrepublik Deutschland"
+  ],
+  "capitals": [
+   "Berlin"
+  ],
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "latlng": [
+   51,
+   9
+  ],
+  "area": 357114,
+  "borders": [
+   "AUT",
+   "BEL",
+   "CZE",
+   "DNK",
+   "FRA",
+   "LUX",
+   "NLD",
+   "POL",
+   "CHE"
+  ],
+  "landlocked": false,
+  "languages": [
+   "German"
+  ]
+ },
+ {
+  "id": "GHA",
+  "iso2": "gh",
+  "name": "Ghana",
+  "aliases": [
+   "Republic of Ghana"
+  ],
+  "capitals": [
+   "Accra"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "latlng": [
+   8,
+   -2
+  ],
+  "area": 238533,
+  "borders": [
+   "BFA",
+   "CIV",
+   "TGO"
+  ],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "GRC",
+  "iso2": "gr",
+  "name": "Greece",
+  "aliases": [
+   "Hellenic Republic",
+   "Elláda",
+   "Ελληνική Δημοκρατία"
+  ],
+  "capitals": [
+   "Athens"
+  ],
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "latlng": [
+   39,
+   22
+  ],
+  "area": 131990,
+  "borders": [
+   "ALB",
+   "BGR",
+   "TUR",
+   "MKD"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Greek"
+  ]
+ },
+ {
+  "id": "GRD",
+  "iso2": "gd",
+  "name": "Grenada",
+  "aliases": [],
+  "capitals": [
+   "St. George's"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "latlng": [
+   12.11666666,
+   -61.66666666
+  ],
+  "area": 344,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "GTM",
+  "iso2": "gt",
+  "name": "Guatemala",
+  "aliases": [
+   "Republic of Guatemala"
+  ],
+  "capitals": [
+   "Guatemala City"
+  ],
+  "continent": "North America",
+  "subregion": "Central America",
+  "latlng": [
+   15.5,
+   -90.25
+  ],
+  "area": 108889,
+  "borders": [
+   "BLZ",
+   "SLV",
+   "HND",
+   "MEX"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Spanish"
+  ]
+ },
+ {
+  "id": "GIN",
+  "iso2": "gn",
+  "name": "Guinea",
+  "aliases": [
+   "Republic of Guinea",
+   "République de Guinée"
+  ],
+  "capitals": [
+   "Conakry"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "latlng": [
+   11,
+   -10
+  ],
+  "area": 245857,
+  "borders": [
+   "CIV",
+   "GNB",
+   "LBR",
+   "MLI",
+   "SEN",
+   "SLE"
+  ],
+  "landlocked": false,
+  "languages": [
+   "French"
+  ]
+ },
+ {
+  "id": "GNB",
+  "iso2": "gw",
+  "name": "Guinea-Bissau",
+  "aliases": [
+   "Republic of Guinea-Bissau",
+   "República da Guiné-Bissau"
+  ],
+  "capitals": [
+   "Bissau"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "latlng": [
+   12,
+   -15
+  ],
+  "area": 36125,
+  "borders": [
+   "GIN",
+   "SEN"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Portuguese",
+   "Upper Guinea Creole"
+  ]
+ },
+ {
+  "id": "GUY",
+  "iso2": "gy",
+  "name": "Guyana",
+  "aliases": [
+   "Co-operative Republic of Guyana"
+  ],
+  "capitals": [
+   "Georgetown"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "latlng": [
+   5,
+   -59
+  ],
+  "area": 214969,
+  "borders": [
+   "BRA",
+   "SUR",
+   "VEN"
+  ],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "HTI",
+  "iso2": "ht",
+  "name": "Haiti",
+  "aliases": [
+   "Republic of Haiti",
+   "République d'Haïti",
+   "Repiblik Ayiti"
+  ],
+  "capitals": [
+   "Port-au-Prince"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "latlng": [
+   19,
+   -72.41666666
+  ],
+  "area": 27750,
+  "borders": [
+   "DOM"
+  ],
+  "landlocked": false,
+  "languages": [
+   "French",
+   "Haitian Creole"
+  ]
+ },
+ {
+  "id": "HND",
+  "iso2": "hn",
+  "name": "Honduras",
+  "aliases": [
+   "Republic of Honduras",
+   "República de Honduras"
+  ],
+  "capitals": [
+   "Tegucigalpa"
+  ],
+  "continent": "North America",
+  "subregion": "Central America",
+  "latlng": [
+   15,
+   -86.5
+  ],
+  "area": 112492,
+  "borders": [
+   "GTM",
+   "SLV",
+   "NIC"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Spanish"
+  ]
+ },
+ {
+  "id": "HUN",
+  "iso2": "hu",
+  "name": "Hungary",
+  "aliases": [],
+  "capitals": [
+   "Budapest"
+  ],
+  "continent": "Europe",
+  "subregion": "Central Europe",
+  "latlng": [
+   47,
+   20
+  ],
+  "area": 93028,
+  "borders": [
+   "AUT",
+   "HRV",
+   "ROU",
+   "SRB",
+   "SVK",
+   "SVN",
+   "UKR"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Hungarian"
+  ]
+ },
+ {
+  "id": "ISL",
+  "iso2": "is",
+  "name": "Iceland",
+  "aliases": [
+   "Island",
+   "Republic of Iceland",
+   "Lýðveldið Ísland"
+  ],
+  "capitals": [
+   "Reykjavik"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "latlng": [
+   65,
+   -18
+  ],
+  "area": 103000,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "Icelandic"
+  ]
+ },
+ {
+  "id": "IND",
+  "iso2": "in",
+  "name": "India",
+  "aliases": [
+   "Republic of India",
+   "Bhārat",
+   "Bharat Ganrajya",
+   "இந்தியா"
+  ],
+  "capitals": [
+   "New Delhi"
+  ],
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "latlng": [
+   20,
+   77
+  ],
+  "area": 3287590,
+  "borders": [
+   "BGD",
+   "BTN",
+   "MMR",
+   "CHN",
+   "NPL",
+   "PAK"
+  ],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Hindi",
+   "Tamil"
+  ]
+ },
+ {
+  "id": "IDN",
+  "iso2": "id",
+  "name": "Indonesia",
+  "aliases": [
+   "Republic of Indonesia",
+   "Republik Indonesia"
+  ],
+  "capitals": [
+   "Jakarta"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "latlng": [
+   -5,
+   120
+  ],
+  "area": 1904569,
+  "borders": [
+   "TLS",
+   "MYS",
+   "PNG"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Indonesian"
+  ]
+ },
+ {
+  "id": "IRN",
+  "iso2": "ir",
+  "name": "Iran",
+  "aliases": [
+   "Islamic Republic of Iran",
+   "Iran, Islamic Republic of",
+   "Jomhuri-ye Eslāmi-ye Irān"
+  ],
+  "capitals": [
+   "Tehran"
+  ],
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "latlng": [
+   32,
+   53
+  ],
+  "area": 1648195,
+  "borders": [
+   "AFG",
+   "ARM",
+   "AZE",
+   "IRQ",
+   "PAK",
+   "TUR",
+   "TKM"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Persian (Farsi)"
+  ]
+ },
+ {
+  "id": "IRQ",
+  "iso2": "iq",
+  "name": "Iraq",
+  "aliases": [
+   "Republic of Iraq",
+   "Jumhūriyyat al-‘Irāq"
+  ],
+  "capitals": [
+   "Baghdad"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "latlng": [
+   33,
+   44
+  ],
+  "area": 438317,
+  "borders": [
+   "IRN",
+   "JOR",
+   "KWT",
+   "SAU",
+   "SYR",
+   "TUR"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic",
+   "Aramaic",
+   "Sorani"
+  ]
+ },
+ {
+  "id": "IRL",
+  "iso2": "ie",
+  "name": "Ireland",
+  "aliases": [
+   "Republic of Ireland",
+   "Éire",
+   "Poblacht na hÉireann"
+  ],
+  "capitals": [
+   "Dublin"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "latlng": [
+   53,
+   -8
+  ],
+  "area": 70273,
+  "borders": [
+   "GBR"
+  ],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Irish"
+  ]
+ },
+ {
+  "id": "ISR",
+  "iso2": "il",
+  "name": "Israel",
+  "aliases": [
+   "State of Israel",
+   "Medīnat Yisrā'el"
+  ],
+  "capitals": [
+   "Jerusalem"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "latlng": [
+   31.47,
+   35.13
+  ],
+  "area": 20770,
+  "borders": [
+   "EGY",
+   "JOR",
+   "LBN",
+   "PSE",
+   "SYR"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic",
+   "Hebrew"
+  ]
+ },
+ {
+  "id": "ITA",
+  "iso2": "it",
+  "name": "Italy",
+  "aliases": [
+   "Italian Republic",
+   "Repubblica italiana"
+  ],
+  "capitals": [
+   "Rome"
+  ],
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "latlng": [
+   42.83333333,
+   12.83333333
+  ],
+  "area": 301336,
+  "borders": [
+   "AUT",
+   "FRA",
+   "SMR",
+   "SVN",
+   "CHE",
+   "VAT"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Italian"
+  ]
+ },
+ {
+  "id": "CIV",
+  "iso2": "ci",
+  "name": "Ivory Coast",
+  "aliases": [
+   "Republic of Côte d'Ivoire",
+   "Côte d'Ivoire",
+   "Cote d'Ivoire",
+   "République de Côte d'Ivoire"
+  ],
+  "capitals": [
+   "Yamoussoukro"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "latlng": [
+   8,
+   -5
+  ],
+  "area": 322463,
+  "borders": [
+   "BFA",
+   "GHA",
+   "GIN",
+   "LBR",
+   "MLI"
+  ],
+  "landlocked": false,
+  "languages": [
+   "French"
+  ]
+ },
+ {
+  "id": "JAM",
+  "iso2": "jm",
+  "name": "Jamaica",
+  "aliases": [],
+  "capitals": [
+   "Kingston"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "latlng": [
+   18.25,
+   -77.5
+  ],
+  "area": 10991,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Jamaican Patois"
+  ]
+ },
+ {
+  "id": "JPN",
+  "iso2": "jp",
+  "name": "Japan",
+  "aliases": [
+   "Nippon",
+   "Nihon"
+  ],
+  "capitals": [
+   "Tokyo"
+  ],
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "latlng": [
+   36,
+   138
+  ],
+  "area": 377930,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "Japanese"
+  ]
+ },
+ {
+  "id": "JOR",
+  "iso2": "jo",
+  "name": "Jordan",
+  "aliases": [
+   "Hashemite Kingdom of Jordan",
+   "al-Mamlakah al-Urdunīyah al-Hāshimīyah"
+  ],
+  "capitals": [
+   "Amman"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "latlng": [
+   31,
+   36
+  ],
+  "area": 89342,
+  "borders": [
+   "IRQ",
+   "ISR",
+   "PSE",
+   "SAU",
+   "SYR"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic"
+  ]
+ },
+ {
+  "id": "KAZ",
+  "iso2": "kz",
+  "name": "Kazakhstan",
+  "aliases": [
+   "Republic of Kazakhstan",
+   "Qazaqstan",
+   "Казахстан",
+   "Қазақстан Республикасы",
+   "Qazaqstan Respublïkası",
+   "Республика Казахстан",
+   "Respublika Kazakhstan"
+  ],
+  "capitals": [
+   "Astana"
+  ],
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "latlng": [
+   48,
+   68
+  ],
+  "area": 2724900,
+  "borders": [
+   "CHN",
+   "KGZ",
+   "RUS",
+   "TKM",
+   "UZB"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Kazakh",
+   "Russian"
+  ]
+ },
+ {
+  "id": "KEN",
+  "iso2": "ke",
+  "name": "Kenya",
+  "aliases": [
+   "Republic of Kenya",
+   "Jamhuri ya Kenya"
+  ],
+  "capitals": [
+   "Nairobi"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "latlng": [
+   1,
+   38
+  ],
+  "area": 580367,
+  "borders": [
+   "ETH",
+   "SOM",
+   "SSD",
+   "TZA",
+   "UGA"
+  ],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Swahili"
+  ]
+ },
+ {
+  "id": "KIR",
+  "iso2": "ki",
+  "name": "Kiribati",
+  "aliases": [
+   "Independent and Sovereign Republic of Kiribati",
+   "Republic of Kiribati",
+   "Ribaberiki Kiribati"
+  ],
+  "capitals": [
+   "South Tarawa"
+  ],
+  "continent": "Oceania",
+  "subregion": "Micronesia",
+  "latlng": [
+   1.41666666,
+   173
+  ],
+  "area": 811,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Gilbertese"
+  ]
+ },
+ {
+  "id": "UNK",
+  "iso2": "xk",
+  "name": "Kosovo",
+  "aliases": [
+   "Republic of Kosovo",
+   "Република Косово"
+  ],
+  "capitals": [
+   "Pristina"
+  ],
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "latlng": [
+   42.666667,
+   21.166667
+  ],
+  "area": 10908,
+  "borders": [
+   "ALB",
+   "MKD",
+   "MNE",
+   "SRB"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Albanian",
+   "Serbian"
+  ]
+ },
+ {
+  "id": "KWT",
+  "iso2": "kw",
+  "name": "Kuwait",
+  "aliases": [
+   "State of Kuwait",
+   "Dawlat al-Kuwait"
+  ],
+  "capitals": [
+   "Kuwait City"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "latlng": [
+   29.5,
+   45.75
+  ],
+  "area": 17818,
+  "borders": [
+   "IRQ",
+   "SAU"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic"
+  ]
+ },
+ {
+  "id": "KGZ",
+  "iso2": "kg",
+  "name": "Kyrgyzstan",
+  "aliases": [
+   "Kyrgyz Republic",
+   "Киргизия",
+   "Кыргыз Республикасы",
+   "Kyrgyz Respublikasy"
+  ],
+  "capitals": [
+   "Bishkek"
+  ],
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "latlng": [
+   41,
+   75
+  ],
+  "area": 199951,
+  "borders": [
+   "CHN",
+   "KAZ",
+   "TJK",
+   "UZB"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Kyrgyz",
+   "Russian"
+  ]
+ },
+ {
+  "id": "LAO",
+  "iso2": "la",
+  "name": "Laos",
+  "aliases": [
+   "Lao People's Democratic Republic",
+   "Lao",
+   "Sathalanalat Paxathipatai Paxaxon Lao"
+  ],
+  "capitals": [
+   "Vientiane"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "latlng": [
+   18,
+   105
+  ],
+  "area": 236800,
+  "borders": [
+   "MMR",
+   "KHM",
+   "CHN",
+   "THA",
+   "VNM"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Lao"
+  ]
+ },
+ {
+  "id": "LVA",
+  "iso2": "lv",
+  "name": "Latvia",
+  "aliases": [
+   "Republic of Latvia",
+   "Latvijas Republika"
+  ],
+  "capitals": [
+   "Riga"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "latlng": [
+   57,
+   25
+  ],
+  "area": 64559,
+  "borders": [
+   "BLR",
+   "EST",
+   "LTU",
+   "RUS"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Latvian"
+  ]
+ },
+ {
+  "id": "LBN",
+  "iso2": "lb",
+  "name": "Lebanon",
+  "aliases": [
+   "Lebanese Republic",
+   "Al-Jumhūrīyah Al-Libnānīyah"
+  ],
+  "capitals": [
+   "Beirut"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "latlng": [
+   33.83333333,
+   35.83333333
+  ],
+  "area": 10452,
+  "borders": [
+   "ISR",
+   "SYR"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic",
+   "French"
+  ]
+ },
+ {
+  "id": "LSO",
+  "iso2": "ls",
+  "name": "Lesotho",
+  "aliases": [
+   "Kingdom of Lesotho",
+   "Muso oa Lesotho"
+  ],
+  "capitals": [
+   "Maseru"
+  ],
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "latlng": [
+   -29.5,
+   28.5
+  ],
+  "area": 30355,
+  "borders": [
+   "ZAF"
+  ],
+  "landlocked": true,
+  "languages": [
+   "English",
+   "Sotho"
+  ]
+ },
+ {
+  "id": "LBR",
+  "iso2": "lr",
+  "name": "Liberia",
+  "aliases": [
+   "Republic of Liberia"
+  ],
+  "capitals": [
+   "Monrovia"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "latlng": [
+   6.5,
+   -9.5
+  ],
+  "area": 111369,
+  "borders": [
+   "GIN",
+   "CIV",
+   "SLE"
+  ],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "LBY",
+  "iso2": "ly",
+  "name": "Libya",
+  "aliases": [
+   "State of Libya",
+   "Dawlat Libya"
+  ],
+  "capitals": [
+   "Tripoli"
+  ],
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "latlng": [
+   25,
+   17
+  ],
+  "area": 1759540,
+  "borders": [
+   "DZA",
+   "TCD",
+   "EGY",
+   "NER",
+   "SDN",
+   "TUN"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic"
+  ]
+ },
+ {
+  "id": "LIE",
+  "iso2": "li",
+  "name": "Liechtenstein",
+  "aliases": [
+   "Principality of Liechtenstein",
+   "Fürstentum Liechtenstein"
+  ],
+  "capitals": [
+   "Vaduz"
+  ],
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "latlng": [
+   47.26666666,
+   9.53333333
+  ],
+  "area": 160,
+  "borders": [
+   "AUT",
+   "CHE"
+  ],
+  "landlocked": true,
+  "languages": [
+   "German"
+  ]
+ },
+ {
+  "id": "LTU",
+  "iso2": "lt",
+  "name": "Lithuania",
+  "aliases": [
+   "Republic of Lithuania",
+   "Lietuvos Respublika"
+  ],
+  "capitals": [
+   "Vilnius"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "latlng": [
+   56,
+   24
+  ],
+  "area": 65300,
+  "borders": [
+   "BLR",
+   "LVA",
+   "POL",
+   "RUS"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Lithuanian"
+  ]
+ },
+ {
+  "id": "LUX",
+  "iso2": "lu",
+  "name": "Luxembourg",
+  "aliases": [
+   "Grand Duchy of Luxembourg",
+   "Grand-Duché de Luxembourg",
+   "Großherzogtum Luxemburg",
+   "Groussherzogtum Lëtzebuerg"
+  ],
+  "capitals": [
+   "Luxembourg"
+  ],
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "latlng": [
+   49.75,
+   6.16666666
+  ],
+  "area": 2586,
+  "borders": [
+   "BEL",
+   "FRA",
+   "DEU"
+  ],
+  "landlocked": true,
+  "languages": [
+   "German",
+   "French",
+   "Luxembourgish"
+  ]
+ },
+ {
+  "id": "MDG",
+  "iso2": "mg",
+  "name": "Madagascar",
+  "aliases": [
+   "Republic of Madagascar",
+   "Repoblikan'i Madagasikara",
+   "République de Madagascar"
+  ],
+  "capitals": [
+   "Antananarivo"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "latlng": [
+   -20,
+   47
+  ],
+  "area": 587041,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "French",
+   "Malagasy"
+  ]
+ },
+ {
+  "id": "MWI",
+  "iso2": "mw",
+  "name": "Malawi",
+  "aliases": [
+   "Republic of Malawi"
+  ],
+  "capitals": [
+   "Lilongwe"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "latlng": [
+   -13.5,
+   34
+  ],
+  "area": 118484,
+  "borders": [
+   "MOZ",
+   "TZA",
+   "ZMB"
+  ],
+  "landlocked": true,
+  "languages": [
+   "English",
+   "Chewa"
+  ]
+ },
+ {
+  "id": "MYS",
+  "iso2": "my",
+  "name": "Malaysia",
+  "aliases": [],
+  "capitals": [
+   "Kuala Lumpur"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "latlng": [
+   2.5,
+   112.5
+  ],
+  "area": 330803,
+  "borders": [
+   "BRN",
+   "IDN",
+   "THA"
+  ],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Malay"
+  ]
+ },
+ {
+  "id": "MDV",
+  "iso2": "mv",
+  "name": "Maldives",
+  "aliases": [
+   "Republic of the Maldives",
+   "Maldive Islands",
+   "Dhivehi Raajjeyge Jumhooriyya"
+  ],
+  "capitals": [
+   "Malé"
+  ],
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "latlng": [
+   3.25,
+   73
+  ],
+  "area": 300,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "Maldivian"
+  ]
+ },
+ {
+  "id": "MLI",
+  "iso2": "ml",
+  "name": "Mali",
+  "aliases": [
+   "Republic of Mali",
+   "République du Mali"
+  ],
+  "capitals": [
+   "Bamako"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "latlng": [
+   17,
+   -4
+  ],
+  "area": 1240192,
+  "borders": [
+   "DZA",
+   "BFA",
+   "GIN",
+   "CIV",
+   "MRT",
+   "NER",
+   "SEN"
+  ],
+  "landlocked": true,
+  "languages": [
+   "French"
+  ]
+ },
+ {
+  "id": "MLT",
+  "iso2": "mt",
+  "name": "Malta",
+  "aliases": [
+   "Republic of Malta",
+   "Repubblika ta' Malta"
+  ],
+  "capitals": [
+   "Valletta"
+  ],
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "latlng": [
+   35.83333333,
+   14.58333333
+  ],
+  "area": 316,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Maltese"
+  ]
+ },
+ {
+  "id": "MHL",
+  "iso2": "mh",
+  "name": "Marshall Islands",
+  "aliases": [
+   "Republic of the Marshall Islands",
+   "Aolepān Aorōkin M̧ajeļ"
+  ],
+  "capitals": [
+   "Majuro"
+  ],
+  "continent": "Oceania",
+  "subregion": "Micronesia",
+  "latlng": [
+   9,
+   168
+  ],
+  "area": 181,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Marshallese"
+  ]
+ },
+ {
+  "id": "MRT",
+  "iso2": "mr",
+  "name": "Mauritania",
+  "aliases": [
+   "Islamic Republic of Mauritania",
+   "al-Jumhūriyyah al-ʾIslāmiyyah al-Mūrītāniyyah"
+  ],
+  "capitals": [
+   "Nouakchott"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "latlng": [
+   20,
+   -12
+  ],
+  "area": 1030700,
+  "borders": [
+   "DZA",
+   "MLI",
+   "SEN"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic"
+  ]
+ },
+ {
+  "id": "MUS",
+  "iso2": "mu",
+  "name": "Mauritius",
+  "aliases": [
+   "Republic of Mauritius",
+   "République de Maurice"
+  ],
+  "capitals": [
+   "Port Louis"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "latlng": [
+   -20.28333333,
+   57.55
+  ],
+  "area": 2040,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "French",
+   "Mauritian Creole"
+  ]
+ },
+ {
+  "id": "MEX",
+  "iso2": "mx",
+  "name": "Mexico",
+  "aliases": [
+   "United Mexican States",
+   "Mexicanos",
+   "Estados Unidos Mexicanos"
+  ],
+  "capitals": [
+   "Mexico City"
+  ],
+  "continent": "North America",
+  "subregion": "North America",
+  "latlng": [
+   23,
+   -102
+  ],
+  "area": 1964375,
+  "borders": [
+   "BLZ",
+   "GTM",
+   "USA"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Spanish"
+  ]
+ },
+ {
+  "id": "FSM",
+  "iso2": "fm",
+  "name": "Micronesia",
+  "aliases": [
+   "Federated States of Micronesia",
+   "Micronesia, Federated States of"
+  ],
+  "capitals": [
+   "Palikir"
+  ],
+  "continent": "Oceania",
+  "subregion": "Micronesia",
+  "latlng": [
+   6.91666666,
+   158.25
+  ],
+  "area": 702,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "MDA",
+  "iso2": "md",
+  "name": "Moldova",
+  "aliases": [
+   "Republic of Moldova",
+   "Moldova, Republic of",
+   "Republica Moldova"
+  ],
+  "capitals": [
+   "Chișinău"
+  ],
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "latlng": [
+   47,
+   29
+  ],
+  "area": 33846,
+  "borders": [
+   "ROU",
+   "UKR"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Moldavian"
+  ]
+ },
+ {
+  "id": "MCO",
+  "iso2": "mc",
+  "name": "Monaco",
+  "aliases": [
+   "Principality of Monaco",
+   "Principauté de Monaco"
+  ],
+  "capitals": [
+   "Monaco"
+  ],
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "latlng": [
+   43.73333333,
+   7.4
+  ],
+  "area": 2.02,
+  "borders": [
+   "FRA"
+  ],
+  "landlocked": false,
+  "languages": [
+   "French"
+  ]
+ },
+ {
+  "id": "MNG",
+  "iso2": "mn",
+  "name": "Mongolia",
+  "aliases": [],
+  "capitals": [
+   "Ulan Bator"
+  ],
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "latlng": [
+   46,
+   105
+  ],
+  "area": 1564110,
+  "borders": [
+   "CHN",
+   "RUS"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Mongolian"
+  ]
+ },
+ {
+  "id": "MNE",
+  "iso2": "me",
+  "name": "Montenegro",
+  "aliases": [
+   "Crna Gora"
+  ],
+  "capitals": [
+   "Podgorica"
+  ],
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "latlng": [
+   42.5,
+   19.3
+  ],
+  "area": 13812,
+  "borders": [
+   "ALB",
+   "BIH",
+   "HRV",
+   "UNK",
+   "SRB"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Montenegrin"
+  ]
+ },
+ {
+  "id": "MAR",
+  "iso2": "ma",
+  "name": "Morocco",
+  "aliases": [
+   "Kingdom of Morocco",
+   "Al-Mamlakah al-Maġribiyah"
+  ],
+  "capitals": [
+   "Rabat"
+  ],
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "latlng": [
+   32,
+   -5
+  ],
+  "area": 446550,
+  "borders": [
+   "DZA",
+   "ESP"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic",
+   "Berber"
+  ]
+ },
+ {
+  "id": "MOZ",
+  "iso2": "mz",
+  "name": "Mozambique",
+  "aliases": [
+   "Republic of Mozambique",
+   "República de Moçambique"
+  ],
+  "capitals": [
+   "Maputo"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "latlng": [
+   -18.25,
+   35
+  ],
+  "area": 801590,
+  "borders": [
+   "MWI",
+   "ZAF",
+   "SWZ",
+   "TZA",
+   "ZMB",
+   "ZWE"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Portuguese"
+  ]
+ },
+ {
+  "id": "MMR",
+  "iso2": "mm",
+  "name": "Myanmar",
+  "aliases": [
+   "Republic of the Union of Myanmar",
+   "Burma",
+   "Pyidaunzu Thanmăda Myăma Nainngandaw"
+  ],
+  "capitals": [
+   "Naypyidaw"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "latlng": [
+   22,
+   98
+  ],
+  "area": 676578,
+  "borders": [
+   "BGD",
+   "CHN",
+   "IND",
+   "LAO",
+   "THA"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Burmese"
+  ]
+ },
+ {
+  "id": "NAM",
+  "iso2": "na",
+  "name": "Namibia",
+  "aliases": [
+   "Republic of Namibia",
+   "Namibië"
+  ],
+  "capitals": [
+   "Windhoek"
+  ],
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "latlng": [
+   -22,
+   17
+  ],
+  "area": 825615,
+  "borders": [
+   "AGO",
+   "BWA",
+   "ZAF",
+   "ZMB"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Afrikaans",
+   "German",
+   "English",
+   "Herero",
+   "Khoekhoe",
+   "Kwangali",
+   "Lozi",
+   "Ndonga",
+   "Tswana"
+  ]
+ },
+ {
+  "id": "NRU",
+  "iso2": "nr",
+  "name": "Nauru",
+  "aliases": [
+   "Republic of Nauru",
+   "Naoero",
+   "Pleasant Island",
+   "Ripublik Naoero"
+  ],
+  "capitals": [
+   "Yaren"
+  ],
+  "continent": "Oceania",
+  "subregion": "Micronesia",
+  "latlng": [
+   -0.53333333,
+   166.91666666
+  ],
+  "area": 21,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Nauru"
+  ]
+ },
+ {
+  "id": "NPL",
+  "iso2": "np",
+  "name": "Nepal",
+  "aliases": [
+   "Federal Democratic Republic of Nepal",
+   "Loktāntrik Ganatantra Nepāl"
+  ],
+  "capitals": [
+   "Kathmandu"
+  ],
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "latlng": [
+   28,
+   84
+  ],
+  "area": 147181,
+  "borders": [
+   "CHN",
+   "IND"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Nepali"
+  ]
+ },
+ {
+  "id": "NLD",
+  "iso2": "nl",
+  "name": "Netherlands",
+  "aliases": [
+   "Kingdom of the Netherlands",
+   "Holland",
+   "Nederland",
+   "The Netherlands"
+  ],
+  "capitals": [
+   "Amsterdam"
+  ],
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "latlng": [
+   52.5,
+   5.75
+  ],
+  "area": 41850,
+  "borders": [
+   "BEL",
+   "DEU"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Dutch"
+  ]
+ },
+ {
+  "id": "NZL",
+  "iso2": "nz",
+  "name": "New Zealand",
+  "aliases": [
+   "Aotearoa"
+  ],
+  "capitals": [
+   "Wellington"
+  ],
+  "continent": "Oceania",
+  "subregion": "Australia and New Zealand",
+  "latlng": [
+   -41,
+   174
+  ],
+  "area": 270467,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Māori",
+   "New Zealand Sign Language"
+  ]
+ },
+ {
+  "id": "NIC",
+  "iso2": "ni",
+  "name": "Nicaragua",
+  "aliases": [
+   "Republic of Nicaragua",
+   "República de Nicaragua"
+  ],
+  "capitals": [
+   "Managua"
+  ],
+  "continent": "North America",
+  "subregion": "Central America",
+  "latlng": [
+   13,
+   -85
+  ],
+  "area": 130373,
+  "borders": [
+   "CRI",
+   "HND"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Spanish"
+  ]
+ },
+ {
+  "id": "NER",
+  "iso2": "ne",
+  "name": "Niger",
+  "aliases": [
+   "Republic of Niger",
+   "Nijar"
+  ],
+  "capitals": [
+   "Niamey"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "latlng": [
+   16,
+   8
+  ],
+  "area": 1267000,
+  "borders": [
+   "DZA",
+   "BEN",
+   "BFA",
+   "TCD",
+   "LBY",
+   "MLI",
+   "NGA"
+  ],
+  "landlocked": true,
+  "languages": [
+   "French"
+  ]
+ },
+ {
+  "id": "NGA",
+  "iso2": "ng",
+  "name": "Nigeria",
+  "aliases": [
+   "Federal Republic of Nigeria",
+   "Nijeriya",
+   "Naíjíríà"
+  ],
+  "capitals": [
+   "Abuja"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "latlng": [
+   10,
+   8
+  ],
+  "area": 923768,
+  "borders": [
+   "BEN",
+   "CMR",
+   "TCD",
+   "NER"
+  ],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "PRK",
+  "iso2": "kp",
+  "name": "North Korea",
+  "aliases": [
+   "Democratic People's Republic of Korea",
+   "DPRK",
+   "조선민주주의인민공화국",
+   "Chosŏn Minjujuŭi Inmin Konghwaguk",
+   "Korea, Democratic People's Republic of",
+   "북조선"
+  ],
+  "capitals": [
+   "Pyongyang"
+  ],
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "latlng": [
+   40,
+   127
+  ],
+  "area": 120538,
+  "borders": [
+   "CHN",
+   "KOR",
+   "RUS"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Korean"
+  ]
+ },
+ {
+  "id": "MKD",
+  "iso2": "mk",
+  "name": "North Macedonia",
+  "aliases": [
+   "Republic of North Macedonia",
+   "The former Yugoslav Republic of Macedonia",
+   "Macedonia, The Former Yugoslav Republic of",
+   "Република Северна Македонија",
+   "Macedonia"
+  ],
+  "capitals": [
+   "Skopje"
+  ],
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "latlng": [
+   41.83333333,
+   22
+  ],
+  "area": 25713,
+  "borders": [
+   "ALB",
+   "BGR",
+   "GRC",
+   "UNK",
+   "SRB"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Macedonian"
+  ]
+ },
+ {
+  "id": "NOR",
+  "iso2": "no",
+  "name": "Norway",
+  "aliases": [
+   "Kingdom of Norway",
+   "Norge",
+   "Noreg",
+   "Kongeriket Norge",
+   "Kongeriket Noreg"
+  ],
+  "capitals": [
+   "Oslo"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "latlng": [
+   62,
+   10
+  ],
+  "area": 323802,
+  "borders": [
+   "FIN",
+   "SWE",
+   "RUS"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Norwegian Nynorsk",
+   "Norwegian Bokmål",
+   "Sami"
+  ]
+ },
+ {
+  "id": "OMN",
+  "iso2": "om",
+  "name": "Oman",
+  "aliases": [
+   "Sultanate of Oman",
+   "Salṭanat ʻUmān"
+  ],
+  "capitals": [
+   "Muscat"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "latlng": [
+   21,
+   57
+  ],
+  "area": 309500,
+  "borders": [
+   "SAU",
+   "ARE",
+   "YEM"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic"
+  ]
+ },
+ {
+  "id": "PAK",
+  "iso2": "pk",
+  "name": "Pakistan",
+  "aliases": [
+   "Islamic Republic of Pakistan",
+   "Pākistān",
+   "Islāmī Jumhūriya'eh Pākistān"
+  ],
+  "capitals": [
+   "Islamabad"
+  ],
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "latlng": [
+   30,
+   70
+  ],
+  "area": 881912,
+  "borders": [
+   "AFG",
+   "CHN",
+   "IND",
+   "IRN"
+  ],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Urdu"
+  ]
+ },
+ {
+  "id": "PLW",
+  "iso2": "pw",
+  "name": "Palau",
+  "aliases": [
+   "Republic of Palau",
+   "Beluu er a Belau"
+  ],
+  "capitals": [
+   "Ngerulmud"
+  ],
+  "continent": "Oceania",
+  "subregion": "Micronesia",
+  "latlng": [
+   7.5,
+   134.5
+  ],
+  "area": 459,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Palauan"
+  ]
+ },
+ {
+  "id": "PSE",
+  "iso2": "ps",
+  "name": "Palestine",
+  "aliases": [
+   "State of Palestine",
+   "Palestine, State of",
+   "Dawlat Filasṭin"
+  ],
+  "capitals": [
+   "Ramallah",
+   "East Jerusalem"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "latlng": [
+   31.9,
+   35.2
+  ],
+  "area": 6220,
+  "borders": [
+   "ISR",
+   "EGY",
+   "JOR"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic"
+  ]
+ },
+ {
+  "id": "PAN",
+  "iso2": "pa",
+  "name": "Panama",
+  "aliases": [
+   "Republic of Panama",
+   "República de Panamá"
+  ],
+  "capitals": [
+   "Panama City"
+  ],
+  "continent": "North America",
+  "subregion": "Central America",
+  "latlng": [
+   9,
+   -80
+  ],
+  "area": 75417,
+  "borders": [
+   "COL",
+   "CRI"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Spanish"
+  ]
+ },
+ {
+  "id": "PNG",
+  "iso2": "pg",
+  "name": "Papua New Guinea",
+  "aliases": [
+   "Independent State of Papua New Guinea",
+   "Independen Stet bilong Papua Niugini"
+  ],
+  "capitals": [
+   "Port Moresby"
+  ],
+  "continent": "Oceania",
+  "subregion": "Melanesia",
+  "latlng": [
+   -6,
+   147
+  ],
+  "area": 462840,
+  "borders": [
+   "IDN"
+  ],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Hiri Motu",
+   "Tok Pisin"
+  ]
+ },
+ {
+  "id": "PRY",
+  "iso2": "py",
+  "name": "Paraguay",
+  "aliases": [
+   "Republic of Paraguay",
+   "República del Paraguay",
+   "Tetã Paraguái"
+  ],
+  "capitals": [
+   "Asunción"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "latlng": [
+   -23,
+   -58
+  ],
+  "area": 406752,
+  "borders": [
+   "ARG",
+   "BOL",
+   "BRA"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Guaraní",
+   "Spanish"
+  ]
+ },
+ {
+  "id": "PER",
+  "iso2": "pe",
+  "name": "Peru",
+  "aliases": [
+   "Republic of Peru",
+   "República del Perú"
+  ],
+  "capitals": [
+   "Lima"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "latlng": [
+   -10,
+   -76
+  ],
+  "area": 1285216,
+  "borders": [
+   "BOL",
+   "BRA",
+   "CHL",
+   "COL",
+   "ECU"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Aymara",
+   "Quechua",
+   "Spanish"
+  ]
+ },
+ {
+  "id": "PHL",
+  "iso2": "ph",
+  "name": "Philippines",
+  "aliases": [
+   "Republic of the Philippines",
+   "Repúblika ng Pilipinas"
+  ],
+  "capitals": [
+   "Manila"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "latlng": [
+   13,
+   122
+  ],
+  "area": 342353,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Filipino"
+  ]
+ },
+ {
+  "id": "POL",
+  "iso2": "pl",
+  "name": "Poland",
+  "aliases": [
+   "Republic of Poland",
+   "Rzeczpospolita Polska"
+  ],
+  "capitals": [
+   "Warsaw"
+  ],
+  "continent": "Europe",
+  "subregion": "Central Europe",
+  "latlng": [
+   52,
+   20
+  ],
+  "area": 312679,
+  "borders": [
+   "BLR",
+   "CZE",
+   "DEU",
+   "LTU",
+   "RUS",
+   "SVK",
+   "UKR"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Polish"
+  ]
+ },
+ {
+  "id": "PRT",
+  "iso2": "pt",
+  "name": "Portugal",
+  "aliases": [
+   "Portuguese Republic",
+   "Portuguesa",
+   "República Portuguesa"
+  ],
+  "capitals": [
+   "Lisbon"
+  ],
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "latlng": [
+   39.5,
+   -8
+  ],
+  "area": 92090,
+  "borders": [
+   "ESP"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Portuguese"
+  ]
+ },
+ {
+  "id": "QAT",
+  "iso2": "qa",
+  "name": "Qatar",
+  "aliases": [
+   "State of Qatar",
+   "Dawlat Qaṭar"
+  ],
+  "capitals": [
+   "Doha"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "latlng": [
+   25.5,
+   51.25
+  ],
+  "area": 11586,
+  "borders": [
+   "SAU"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic"
+  ]
+ },
+ {
+  "id": "COG",
+  "iso2": "cg",
+  "name": "Republic of the Congo",
+  "aliases": [
+   "Congo",
+   "Congo-Brazzaville"
+  ],
+  "capitals": [
+   "Brazzaville"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "latlng": [
+   -1,
+   15
+  ],
+  "area": 342000,
+  "borders": [
+   "AGO",
+   "CMR",
+   "CAF",
+   "COD",
+   "GAB"
+  ],
+  "landlocked": false,
+  "languages": [
+   "French",
+   "Kikongo",
+   "Lingala"
+  ]
+ },
+ {
+  "id": "ROU",
+  "iso2": "ro",
+  "name": "Romania",
+  "aliases": [
+   "Rumania",
+   "Roumania",
+   "România"
+  ],
+  "capitals": [
+   "Bucharest"
+  ],
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "latlng": [
+   46,
+   25
+  ],
+  "area": 238391,
+  "borders": [
+   "BGR",
+   "HUN",
+   "MDA",
+   "SRB",
+   "UKR"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Romanian"
+  ]
+ },
+ {
+  "id": "RUS",
+  "iso2": "ru",
+  "name": "Russia",
+  "aliases": [
+   "Russian Federation",
+   "Российская Федерация"
+  ],
+  "capitals": [
+   "Moscow"
+  ],
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "latlng": [
+   60,
+   100
+  ],
+  "area": 17098242,
+  "borders": [
+   "AZE",
+   "BLR",
+   "CHN",
+   "EST",
+   "FIN",
+   "GEO",
+   "KAZ",
+   "PRK",
+   "LVA",
+   "LTU",
+   "MNG",
+   "NOR",
+   "POL",
+   "UKR"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Russian"
+  ]
+ },
+ {
+  "id": "RWA",
+  "iso2": "rw",
+  "name": "Rwanda",
+  "aliases": [
+   "Republic of Rwanda",
+   "Repubulika y'u Rwanda",
+   "République du Rwanda"
+  ],
+  "capitals": [
+   "Kigali"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "latlng": [
+   -2,
+   30
+  ],
+  "area": 26338,
+  "borders": [
+   "BDI",
+   "COD",
+   "TZA",
+   "UGA"
+  ],
+  "landlocked": true,
+  "languages": [
+   "English",
+   "French",
+   "Kinyarwanda"
+  ]
+ },
+ {
+  "id": "KNA",
+  "iso2": "kn",
+  "name": "Saint Kitts and Nevis",
+  "aliases": [
+   "Federation of Saint Christopher and Nevis"
+  ],
+  "capitals": [
+   "Basseterre"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "latlng": [
+   17.33333333,
+   -62.75
+  ],
+  "area": 261,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "LCA",
+  "iso2": "lc",
+  "name": "Saint Lucia",
+  "aliases": [],
+  "capitals": [
+   "Castries"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "latlng": [
+   13.88333333,
+   -60.96666666
+  ],
+  "area": 616,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "VCT",
+  "iso2": "vc",
+  "name": "Saint Vincent and the Grenadines",
+  "aliases": [],
+  "capitals": [
+   "Kingstown"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "latlng": [
+   13.25,
+   -61.2
+  ],
+  "area": 389,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "WSM",
+  "iso2": "ws",
+  "name": "Samoa",
+  "aliases": [
+   "Independent State of Samoa",
+   "Malo Saʻoloto Tutoʻatasi o Sāmoa"
+  ],
+  "capitals": [
+   "Apia"
+  ],
+  "continent": "Oceania",
+  "subregion": "Polynesia",
+  "latlng": [
+   -13.58333333,
+   -172.33333333
+  ],
+  "area": 2842,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Samoan"
+  ]
+ },
+ {
+  "id": "SMR",
+  "iso2": "sm",
+  "name": "San Marino",
+  "aliases": [
+   "Most Serene Republic of San Marino",
+   "Republic of San Marino",
+   "Repubblica di San Marino"
+  ],
+  "capitals": [
+   "City of San Marino"
+  ],
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "latlng": [
+   43.76666666,
+   12.41666666
+  ],
+  "area": 61,
+  "borders": [
+   "ITA"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Italian"
+  ]
+ },
+ {
+  "id": "STP",
+  "iso2": "st",
+  "name": "São Tomé and Príncipe",
+  "aliases": [
+   "Democratic Republic of São Tomé and Príncipe",
+   "Sao Tome and Principe",
+   "República Democrática de São Tomé e Príncipe"
+  ],
+  "capitals": [
+   "São Tomé"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "latlng": [
+   1,
+   7
+  ],
+  "area": 964,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "Portuguese"
+  ]
+ },
+ {
+  "id": "SAU",
+  "iso2": "sa",
+  "name": "Saudi Arabia",
+  "aliases": [
+   "Kingdom of Saudi Arabia",
+   "Saudi",
+   "Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah"
+  ],
+  "capitals": [
+   "Riyadh"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "latlng": [
+   25,
+   45
+  ],
+  "area": 2149690,
+  "borders": [
+   "IRQ",
+   "JOR",
+   "KWT",
+   "OMN",
+   "QAT",
+   "ARE",
+   "YEM"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic"
+  ]
+ },
+ {
+  "id": "SEN",
+  "iso2": "sn",
+  "name": "Senegal",
+  "aliases": [
+   "Republic of Senegal",
+   "République du Sénégal"
+  ],
+  "capitals": [
+   "Dakar"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "latlng": [
+   14,
+   -14
+  ],
+  "area": 196722,
+  "borders": [
+   "GMB",
+   "GIN",
+   "GNB",
+   "MLI",
+   "MRT"
+  ],
+  "landlocked": false,
+  "languages": [
+   "French"
+  ]
+ },
+ {
+  "id": "SRB",
+  "iso2": "rs",
+  "name": "Serbia",
+  "aliases": [
+   "Republic of Serbia",
+   "Srbija",
+   "Republika Srbija",
+   "Србија",
+   "Република Србија"
+  ],
+  "capitals": [
+   "Belgrade"
+  ],
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "latlng": [
+   44,
+   21
+  ],
+  "area": 88361,
+  "borders": [
+   "BIH",
+   "BGR",
+   "HRV",
+   "HUN",
+   "UNK",
+   "MKD",
+   "MNE",
+   "ROU"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Serbian"
+  ]
+ },
+ {
+  "id": "SYC",
+  "iso2": "sc",
+  "name": "Seychelles",
+  "aliases": [
+   "Republic of Seychelles",
+   "Repiblik Sesel",
+   "République des Seychelles"
+  ],
+  "capitals": [
+   "Victoria"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "latlng": [
+   -4.58333333,
+   55.66666666
+  ],
+  "area": 452,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "Seychellois Creole",
+   "English",
+   "French"
+  ]
+ },
+ {
+  "id": "SLE",
+  "iso2": "sl",
+  "name": "Sierra Leone",
+  "aliases": [
+   "Republic of Sierra Leone"
+  ],
+  "capitals": [
+   "Freetown"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "latlng": [
+   8.5,
+   -11.5
+  ],
+  "area": 71740,
+  "borders": [
+   "GIN",
+   "LBR"
+  ],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "SGP",
+  "iso2": "sg",
+  "name": "Singapore",
+  "aliases": [
+   "Republic of Singapore",
+   "Singapura",
+   "Republik Singapura",
+   "新加坡共和国"
+  ],
+  "capitals": [
+   "Singapore"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "latlng": [
+   1.36666666,
+   103.8
+  ],
+  "area": 710,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Malay",
+   "Tamil",
+   "Chinese"
+  ]
+ },
+ {
+  "id": "SVK",
+  "iso2": "sk",
+  "name": "Slovakia",
+  "aliases": [
+   "Slovak Republic",
+   "Slovenská republika"
+  ],
+  "capitals": [
+   "Bratislava"
+  ],
+  "continent": "Europe",
+  "subregion": "Central Europe",
+  "latlng": [
+   48.66666666,
+   19.5
+  ],
+  "area": 49037,
+  "borders": [
+   "AUT",
+   "CZE",
+   "HUN",
+   "POL",
+   "UKR"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Slovak"
+  ]
+ },
+ {
+  "id": "SVN",
+  "iso2": "si",
+  "name": "Slovenia",
+  "aliases": [
+   "Republic of Slovenia",
+   "Republika Slovenija"
+  ],
+  "capitals": [
+   "Ljubljana"
+  ],
+  "continent": "Europe",
+  "subregion": "Central Europe",
+  "latlng": [
+   46.11666666,
+   14.81666666
+  ],
+  "area": 20273,
+  "borders": [
+   "AUT",
+   "HRV",
+   "ITA",
+   "HUN"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Slovene"
+  ]
+ },
+ {
+  "id": "SLB",
+  "iso2": "sb",
+  "name": "Solomon Islands",
+  "aliases": [],
+  "capitals": [
+   "Honiara"
+  ],
+  "continent": "Oceania",
+  "subregion": "Melanesia",
+  "latlng": [
+   -8,
+   159
+  ],
+  "area": 28896,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "SOM",
+  "iso2": "so",
+  "name": "Somalia",
+  "aliases": [
+   "Federal Republic of Somalia",
+   "aṣ-Ṣūmāl",
+   "Jamhuuriyadda Federaalka Soomaaliya",
+   "Jumhūriyyat aṣ-Ṣūmāl al-Fiderāliyya"
+  ],
+  "capitals": [
+   "Mogadishu"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "latlng": [
+   10,
+   49
+  ],
+  "area": 637657,
+  "borders": [
+   "DJI",
+   "ETH",
+   "KEN"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic",
+   "Somali"
+  ]
+ },
+ {
+  "id": "ZAF",
+  "iso2": "za",
+  "name": "South Africa",
+  "aliases": [
+   "Republic of South Africa",
+   "RSA",
+   "Suid-Afrika"
+  ],
+  "capitals": [
+   "Pretoria",
+   "Bloemfontein",
+   "Cape Town"
+  ],
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "latlng": [
+   -29,
+   24
+  ],
+  "area": 1221037,
+  "borders": [
+   "BWA",
+   "LSO",
+   "MOZ",
+   "NAM",
+   "SWZ",
+   "ZWE"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Afrikaans",
+   "English",
+   "Southern Ndebele",
+   "Northern Sotho",
+   "Southern Sotho",
+   "Swazi",
+   "Tswana",
+   "Tsonga",
+   "Venda",
+   "Xhosa",
+   "Zulu"
+  ]
+ },
+ {
+  "id": "KOR",
+  "iso2": "kr",
+  "name": "South Korea",
+  "aliases": [
+   "Republic of Korea",
+   "Korea, Republic of",
+   "남조선"
+  ],
+  "capitals": [
+   "Seoul"
+  ],
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "latlng": [
+   37,
+   127.5
+  ],
+  "area": 100210,
+  "borders": [
+   "PRK"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Korean"
+  ]
+ },
+ {
+  "id": "SSD",
+  "iso2": "ss",
+  "name": "South Sudan",
+  "aliases": [
+   "Republic of South Sudan"
+  ],
+  "capitals": [
+   "Juba"
+  ],
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "latlng": [
+   7,
+   30
+  ],
+  "area": 619745,
+  "borders": [
+   "CAF",
+   "COD",
+   "ETH",
+   "KEN",
+   "SDN",
+   "UGA"
+  ],
+  "landlocked": true,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "ESP",
+  "iso2": "es",
+  "name": "Spain",
+  "aliases": [
+   "Kingdom of Spain",
+   "Reino de España"
+  ],
+  "capitals": [
+   "Madrid"
+  ],
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "latlng": [
+   40,
+   -4
+  ],
+  "area": 505992,
+  "borders": [
+   "AND",
+   "FRA",
+   "PRT",
+   "MAR"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Spanish"
+  ]
+ },
+ {
+  "id": "LKA",
+  "iso2": "lk",
+  "name": "Sri Lanka",
+  "aliases": [
+   "Democratic Socialist Republic of Sri Lanka",
+   "ilaṅkai"
+  ],
+  "capitals": [
+   "Sri Jayawardenepura Kotte",
+   "Colombo"
+  ],
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "latlng": [
+   7,
+   81
+  ],
+  "area": 65610,
+  "borders": [
+   "IND"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Sinhala",
+   "Tamil"
+  ]
+ },
+ {
+  "id": "SDN",
+  "iso2": "sd",
+  "name": "Sudan",
+  "aliases": [
+   "Republic of the Sudan",
+   "Jumhūrīyat as-Sūdān"
+  ],
+  "capitals": [
+   "Khartoum"
+  ],
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "latlng": [
+   15,
+   30
+  ],
+  "area": 1886068,
+  "borders": [
+   "CAF",
+   "TCD",
+   "EGY",
+   "ERI",
+   "ETH",
+   "LBY",
+   "SSD"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic",
+   "English"
+  ]
+ },
+ {
+  "id": "SUR",
+  "iso2": "sr",
+  "name": "Suriname",
+  "aliases": [
+   "Republic of Suriname",
+   "Sarnam",
+   "Sranangron",
+   "Republiek Suriname"
+  ],
+  "capitals": [
+   "Paramaribo"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "latlng": [
+   4,
+   -56
+  ],
+  "area": 163820,
+  "borders": [
+   "BRA",
+   "GUY"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Dutch"
+  ]
+ },
+ {
+  "id": "SWE",
+  "iso2": "se",
+  "name": "Sweden",
+  "aliases": [
+   "Kingdom of Sweden",
+   "Konungariket Sverige"
+  ],
+  "capitals": [
+   "Stockholm"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "latlng": [
+   62,
+   15
+  ],
+  "area": 450295,
+  "borders": [
+   "FIN",
+   "NOR"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Swedish"
+  ]
+ },
+ {
+  "id": "CHE",
+  "iso2": "ch",
+  "name": "Switzerland",
+  "aliases": [
+   "Swiss Confederation",
+   "Schweiz",
+   "Suisse",
+   "Svizzera",
+   "Svizra"
+  ],
+  "capitals": [
+   "Bern"
+  ],
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "latlng": [
+   47,
+   8
+  ],
+  "area": 41284,
+  "borders": [
+   "AUT",
+   "FRA",
+   "ITA",
+   "LIE",
+   "DEU"
+  ],
+  "landlocked": true,
+  "languages": [
+   "French",
+   "Swiss German",
+   "Italian",
+   "Romansh"
+  ]
+ },
+ {
+  "id": "SYR",
+  "iso2": "sy",
+  "name": "Syria",
+  "aliases": [
+   "Syrian Arab Republic",
+   "Al-Jumhūrīyah Al-ʻArabīyah As-Sūrīyah"
+  ],
+  "capitals": [
+   "Damascus"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "latlng": [
+   35,
+   38
+  ],
+  "area": 185180,
+  "borders": [
+   "IRQ",
+   "ISR",
+   "JOR",
+   "LBN",
+   "TUR"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic"
+  ]
+ },
+ {
+  "id": "TWN",
+  "iso2": "tw",
+  "name": "Taiwan",
+  "aliases": [
+   "Republic of China (Taiwan)",
+   "Táiwān",
+   "Republic of China",
+   "中華民國",
+   "Zhōnghuá Mínguó",
+   "Chinese Taipei"
+  ],
+  "capitals": [
+   "Taipei"
+  ],
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "latlng": [
+   23.5,
+   121
+  ],
+  "area": 36193,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "Chinese"
+  ]
+ },
+ {
+  "id": "TJK",
+  "iso2": "tj",
+  "name": "Tajikistan",
+  "aliases": [
+   "Republic of Tajikistan",
+   "Toçikiston",
+   "Ҷумҳурии Тоҷикистон",
+   "Çumhuriyi Toçikiston"
+  ],
+  "capitals": [
+   "Dushanbe"
+  ],
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "latlng": [
+   39,
+   71
+  ],
+  "area": 143100,
+  "borders": [
+   "AFG",
+   "CHN",
+   "KGZ",
+   "UZB"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Russian",
+   "Tajik"
+  ]
+ },
+ {
+  "id": "TZA",
+  "iso2": "tz",
+  "name": "Tanzania",
+  "aliases": [
+   "United Republic of Tanzania",
+   "Tanzania, United Republic of",
+   "Jamhuri ya Muungano wa Tanzania"
+  ],
+  "capitals": [
+   "Dodoma"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "latlng": [
+   -6,
+   35
+  ],
+  "area": 945087,
+  "borders": [
+   "BDI",
+   "COD",
+   "KEN",
+   "MWI",
+   "MOZ",
+   "RWA",
+   "UGA",
+   "ZMB"
+  ],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Swahili"
+  ]
+ },
+ {
+  "id": "THA",
+  "iso2": "th",
+  "name": "Thailand",
+  "aliases": [
+   "Kingdom of Thailand",
+   "Prathet",
+   "Thai",
+   "ราชอาณาจักรไทย",
+   "Ratcha Anachak Thai"
+  ],
+  "capitals": [
+   "Bangkok"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "latlng": [
+   15,
+   100
+  ],
+  "area": 513120,
+  "borders": [
+   "MMR",
+   "KHM",
+   "LAO",
+   "MYS"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Thai"
+  ]
+ },
+ {
+  "id": "TLS",
+  "iso2": "tl",
+  "name": "Timor-Leste",
+  "aliases": [
+   "Democratic Republic of Timor-Leste",
+   "East Timor",
+   "Timor",
+   "República Democrática de Timor-Leste",
+   "Repúblika Demokrátika Timór-Leste",
+   "Timór Lorosa'e",
+   "Timor Lorosae"
+  ],
+  "capitals": [
+   "Dili"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "latlng": [
+   -8.83333333,
+   125.91666666
+  ],
+  "area": 14874,
+  "borders": [
+   "IDN"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Portuguese",
+   "Tetum"
+  ]
+ },
+ {
+  "id": "TGO",
+  "iso2": "tg",
+  "name": "Togo",
+  "aliases": [
+   "Togolese Republic",
+   "Togolese",
+   "République Togolaise"
+  ],
+  "capitals": [
+   "Lomé"
+  ],
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "latlng": [
+   8,
+   1.16666666
+  ],
+  "area": 56785,
+  "borders": [
+   "BEN",
+   "BFA",
+   "GHA"
+  ],
+  "landlocked": false,
+  "languages": [
+   "French"
+  ]
+ },
+ {
+  "id": "TON",
+  "iso2": "to",
+  "name": "Tonga",
+  "aliases": [
+   "Kingdom of Tonga"
+  ],
+  "capitals": [
+   "Nuku'alofa"
+  ],
+  "continent": "Oceania",
+  "subregion": "Polynesia",
+  "latlng": [
+   -20,
+   -175
+  ],
+  "area": 747,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Tongan"
+  ]
+ },
+ {
+  "id": "TTO",
+  "iso2": "tt",
+  "name": "Trinidad and Tobago",
+  "aliases": [
+   "Republic of Trinidad and Tobago"
+  ],
+  "capitals": [
+   "Port of Spain"
+  ],
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "latlng": [
+   11,
+   -61
+  ],
+  "area": 5130,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "TUN",
+  "iso2": "tn",
+  "name": "Tunisia",
+  "aliases": [
+   "Tunisian Republic",
+   "Republic of Tunisia",
+   "al-Jumhūriyyah at-Tūnisiyyah"
+  ],
+  "capitals": [
+   "Tunis"
+  ],
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "latlng": [
+   34,
+   9
+  ],
+  "area": 163610,
+  "borders": [
+   "DZA",
+   "LBY"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic"
+  ]
+ },
+ {
+  "id": "TUR",
+  "iso2": "tr",
+  "name": "Türkiye",
+  "aliases": [
+   "Republic of Türkiye",
+   "Turkiye",
+   "Republic of Turkey",
+   "Türkiye Cumhuriyeti"
+  ],
+  "capitals": [
+   "Ankara"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "latlng": [
+   39,
+   35
+  ],
+  "area": 783562,
+  "borders": [
+   "ARM",
+   "AZE",
+   "BGR",
+   "GEO",
+   "GRC",
+   "IRN",
+   "IRQ",
+   "SYR"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Turkish"
+  ]
+ },
+ {
+  "id": "TKM",
+  "iso2": "tm",
+  "name": "Turkmenistan",
+  "aliases": [],
+  "capitals": [
+   "Ashgabat"
+  ],
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "latlng": [
+   40,
+   60
+  ],
+  "area": 488100,
+  "borders": [
+   "AFG",
+   "IRN",
+   "KAZ",
+   "UZB"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Russian",
+   "Turkmen"
+  ]
+ },
+ {
+  "id": "TUV",
+  "iso2": "tv",
+  "name": "Tuvalu",
+  "aliases": [],
+  "capitals": [
+   "Funafuti"
+  ],
+  "continent": "Oceania",
+  "subregion": "Polynesia",
+  "latlng": [
+   -8,
+   178
+  ],
+  "area": 26,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "English",
+   "Tuvaluan"
+  ]
+ },
+ {
+  "id": "UGA",
+  "iso2": "ug",
+  "name": "Uganda",
+  "aliases": [
+   "Republic of Uganda",
+   "Jamhuri ya Uganda"
+  ],
+  "capitals": [
+   "Kampala"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "latlng": [
+   1,
+   32
+  ],
+  "area": 241550,
+  "borders": [
+   "COD",
+   "KEN",
+   "RWA",
+   "SSD",
+   "TZA"
+  ],
+  "landlocked": true,
+  "languages": [
+   "English",
+   "Swahili"
+  ]
+ },
+ {
+  "id": "UKR",
+  "iso2": "ua",
+  "name": "Ukraine",
+  "aliases": [
+   "Ukrayina"
+  ],
+  "capitals": [
+   "Kyiv"
+  ],
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "latlng": [
+   49,
+   32
+  ],
+  "area": 603500,
+  "borders": [
+   "BLR",
+   "HUN",
+   "MDA",
+   "POL",
+   "ROU",
+   "RUS",
+   "SVK"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Ukrainian"
+  ]
+ },
+ {
+  "id": "ARE",
+  "iso2": "ae",
+  "name": "United Arab Emirates",
+  "aliases": [
+   "UAE",
+   "Emirates"
+  ],
+  "capitals": [
+   "Abu Dhabi"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "latlng": [
+   24,
+   54
+  ],
+  "area": 83600,
+  "borders": [
+   "OMN",
+   "SAU"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic"
+  ]
+ },
+ {
+  "id": "GBR",
+  "iso2": "gb",
+  "name": "United Kingdom",
+  "aliases": [
+   "United Kingdom of Great Britain and Northern Ireland",
+   "Great Britain",
+   "UK",
+   "Britain"
+  ],
+  "capitals": [
+   "London"
+  ],
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "latlng": [
+   54,
+   -2
+  ],
+  "area": 242900,
+  "borders": [
+   "IRL"
+  ],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "USA",
+  "iso2": "us",
+  "name": "United States",
+  "aliases": [
+   "United States of America",
+   "USA",
+   "US",
+   "America"
+  ],
+  "capitals": [
+   "Washington, D.C."
+  ],
+  "continent": "North America",
+  "subregion": "North America",
+  "latlng": [
+   38,
+   -97
+  ],
+  "area": 9372610,
+  "borders": [
+   "CAN",
+   "MEX"
+  ],
+  "landlocked": false,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "URY",
+  "iso2": "uy",
+  "name": "Uruguay",
+  "aliases": [
+   "Oriental Republic of Uruguay",
+   "República Oriental del Uruguay"
+  ],
+  "capitals": [
+   "Montevideo"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "latlng": [
+   -33,
+   -56
+  ],
+  "area": 181034,
+  "borders": [
+   "ARG",
+   "BRA"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Spanish"
+  ]
+ },
+ {
+  "id": "UZB",
+  "iso2": "uz",
+  "name": "Uzbekistan",
+  "aliases": [
+   "Republic of Uzbekistan",
+   "O‘zbekiston Respublikasi",
+   "Ўзбекистон Республикаси"
+  ],
+  "capitals": [
+   "Tashkent"
+  ],
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "latlng": [
+   41,
+   64
+  ],
+  "area": 447400,
+  "borders": [
+   "AFG",
+   "KAZ",
+   "KGZ",
+   "TJK",
+   "TKM"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Russian",
+   "Uzbek"
+  ]
+ },
+ {
+  "id": "VUT",
+  "iso2": "vu",
+  "name": "Vanuatu",
+  "aliases": [
+   "Republic of Vanuatu",
+   "Ripablik blong Vanuatu",
+   "République de Vanuatu"
+  ],
+  "capitals": [
+   "Port Vila"
+  ],
+  "continent": "Oceania",
+  "subregion": "Melanesia",
+  "latlng": [
+   -16,
+   167
+  ],
+  "area": 12189,
+  "borders": [],
+  "landlocked": false,
+  "languages": [
+   "Bislama",
+   "English",
+   "French"
+  ]
+ },
+ {
+  "id": "VAT",
+  "iso2": "va",
+  "name": "Vatican City",
+  "aliases": [
+   "Vatican City State",
+   "Holy See (Vatican City State)",
+   "Vatican",
+   "Stato della Città del Vaticano",
+   "Holy See"
+  ],
+  "capitals": [
+   "Vatican City"
+  ],
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "latlng": [
+   41.9,
+   12.45
+  ],
+  "area": 0.44,
+  "borders": [
+   "ITA"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Italian",
+   "Latin"
+  ]
+ },
+ {
+  "id": "VEN",
+  "iso2": "ve",
+  "name": "Venezuela",
+  "aliases": [
+   "Bolivarian Republic of Venezuela",
+   "Venezuela, Bolivarian Republic of",
+   "República Bolivariana de Venezuela"
+  ],
+  "capitals": [
+   "Caracas"
+  ],
+  "continent": "South America",
+  "subregion": "South America",
+  "latlng": [
+   8,
+   -66
+  ],
+  "area": 916445,
+  "borders": [
+   "BRA",
+   "COL",
+   "GUY"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Spanish"
+  ]
+ },
+ {
+  "id": "VNM",
+  "iso2": "vn",
+  "name": "Vietnam",
+  "aliases": [
+   "Socialist Republic of Vietnam",
+   "Cộng hòa Xã hội chủ nghĩa Việt Nam",
+   "Viet Nam"
+  ],
+  "capitals": [
+   "Hanoi"
+  ],
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "latlng": [
+   16.16666666,
+   107.83333333
+  ],
+  "area": 331212,
+  "borders": [
+   "KHM",
+   "CHN",
+   "LAO"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Vietnamese"
+  ]
+ },
+ {
+  "id": "YEM",
+  "iso2": "ye",
+  "name": "Yemen",
+  "aliases": [
+   "Republic of Yemen",
+   "Yemeni Republic",
+   "al-Jumhūriyyah al-Yamaniyyah"
+  ],
+  "capitals": [
+   "Sana'a"
+  ],
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "latlng": [
+   15,
+   48
+  ],
+  "area": 527968,
+  "borders": [
+   "OMN",
+   "SAU"
+  ],
+  "landlocked": false,
+  "languages": [
+   "Arabic"
+  ]
+ },
+ {
+  "id": "ZMB",
+  "iso2": "zm",
+  "name": "Zambia",
+  "aliases": [
+   "Republic of Zambia"
+  ],
+  "capitals": [
+   "Lusaka"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "latlng": [
+   -15,
+   30
+  ],
+  "area": 752612,
+  "borders": [
+   "AGO",
+   "BWA",
+   "COD",
+   "MWI",
+   "MOZ",
+   "NAM",
+   "TZA",
+   "ZWE"
+  ],
+  "landlocked": true,
+  "languages": [
+   "English"
+  ]
+ },
+ {
+  "id": "ZWE",
+  "iso2": "zw",
+  "name": "Zimbabwe",
+  "aliases": [
+   "Republic of Zimbabwe"
+  ],
+  "capitals": [
+   "Harare"
+  ],
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "latlng": [
+   -20,
+   30
+  ],
+  "area": 390757,
+  "borders": [
+   "BWA",
+   "MOZ",
+   "ZAF",
+   "ZMB"
+  ],
+  "landlocked": true,
+  "languages": [
+   "Chibarwe",
+   "English",
+   "Kalanga",
+   "Khoisan",
+   "Ndau",
+   "Northern Ndebele",
+   "Chewa",
+   "Shona",
+   "Sotho",
+   "Tonga",
+   "Tswana",
+   "Tsonga",
+   "Venda",
+   "Xhosa",
+   "Zimbabwean Sign Language"
+  ]
+ }
+]

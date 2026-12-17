@@ -1,0 +1,273 @@
+import { COUNTRIES, COUNTRY_BY_ID, acceptedCapitals, acceptedNames, countriesIn, type Continent, type Country } from '../data/countries';
+import { REGIONS, SUBDIVISIONS, type RegionKey, type Subdivision } from '../data/subdivisions';
+import { RIVERS, type River } from '../data/rivers';
+import { shuffle } from './srs';
+
+export type AnswerMode = 'mcq' | 'type' | 'click';
+export type MapKey = 'world' | RegionKey;
+
+export interface Question {
+  key: string; // spaced-repetition card key
+  text: string;
+  answer: string; // display answer
+  accepted: string[];
+  competitors: string[];
+  choices?: string[];
+  choiceFlags?: string[]; // iso2 codes, when choices are flags (parallel to choices)
+  mode: AnswerMode;
+  visual?:
+    | { kind: 'globe'; countryId: string }
+    | { kind: 'flag'; iso2: string }
+    | { kind: 'map'; map: MapKey; highlight?: string; target?: string; continent?: Continent | 'World' }
+    | { kind: 'river'; riverId: string };
+  fact?: string;
+  followUp?: Question;
+  successText?: string;
+}
+
+const ALL_CAPITALS = COUNTRIES.flatMap(acceptedCapitals);
+const ALL_COUNTRY_NAMES = COUNTRIES.flatMap(acceptedNames);
+
+/** Pick n distractors, preferring items from the "near" list (same continent etc.). */
+function distractors(correct: string, near: string[], far: string[], n = 3): string[] {
+  const out: string[] = [];
+  for (const pool of [shuffle(near), shuffle(far)]) {
+    for (const x of pool) {
+      if (out.length >= n) break;
+      if (x !== correct && !out.includes(x)) out.push(x);
+    }
+  }
+  return out;
+}
+
+function mcq(correct: string, near: string[], far: string[]): string[] {
+  return shuffle([correct, ...distractors(correct, near, far)]);
+}
+
+// ---------- Capitals ----------
+export type CapitalDirection = 'country-to-capital' | 'capital-to-country';
+
+export function capitalQuestion(c: Country, dir: CapitalDirection, mode: 'mcq' | 'type'): Question {
+  const sameCont = countriesIn(c.continent);
+  if (dir === 'country-to-capital') {
+    return {
+      key: `capital:${c.id}`,
+      text: `What is the capital of ${c.name}?`,
+      answer: c.capitals[0],
+      accepted: acceptedCapitals(c),
+      competitors: ALL_CAPITALS,
+      choices: mode === 'mcq' ? mcq(c.capitals[0], sameCont.map((x) => x.capitals[0]), COUNTRIES.map((x) => x.capitals[0])) : undefined,
+      mode,
+      visual: { kind: 'globe', countryId: c.id },
+      fact: c.capitals.length > 1 ? `${c.name} has more than one capital: ${c.capitals.join(', ')}.` : undefined,
+    };
+  }
+  return {
+    key: `capitalrev:${c.id}`,
+    text: `${c.capitals[0]} is the capital of which country?`,
+    answer: c.name,
+    accepted: acceptedNames(c),
+    competitors: ALL_COUNTRY_NAMES,
+    choices: mode === 'mcq' ? mcq(c.name, sameCont.map((x) => x.name), COUNTRIES.map((x) => x.name)) : undefined,
+    mode,
+    visual: { kind: 'globe', countryId: c.id },
+  };
+}
+
+// ---------- Flags ----------
+export type FlagDirection = 'flag-to-country' | 'country-to-flag';
+
+export function flagQuestion(c: Country, dir: FlagDirection, mode: 'mcq' | 'type'): Question {
+  const sameCont = countriesIn(c.continent);
+  if (dir === 'flag-to-country') {
+    return {
+      key: `flag:${c.id}`,
+      text: 'Which country does this flag belong to?',
+      answer: c.name,
+      accepted: acceptedNames(c),
+      competitors: ALL_COUNTRY_NAMES,
+      choices: mode === 'mcq' ? mcq(c.name, sameCont.map((x) => x.name), COUNTRIES.map((x) => x.name)) : undefined,
+      mode,
+      visual: { kind: 'flag', iso2: c.iso2 },
+    };
+  }
+  const names = mcq(c.name, sameCont.map((x) => x.name), COUNTRIES.map((x) => x.name));
+  const byName = new Map(COUNTRIES.map((x) => [x.name, x.iso2]));
+  return {
+    key: `flagrev:${c.id}`,
+    text: `Pick the flag of ${c.name}`,
+    answer: c.name,
+    accepted: [c.name],
+    competitors: [],
+    choices: names,
+    choiceFlags: names.map((n) => byName.get(n)!),
+    mode: 'mcq',
+  };
+}
+
+// ---------- Maps ----------
+export interface MapItem {
+  id: string;
+  name: string;
+  accepted: string[];
+  capital?: Subdivision;
+}
+
+export function mapItems(map: MapKey, continent?: Continent | 'World'): MapItem[] {
+  if (map === 'world') {
+    return countriesIn(continent ?? 'World').map((c) => ({ id: c.id, name: c.name, accepted: acceptedNames(c) }));
+  }
+  return SUBDIVISIONS[map].map((s) => ({ id: s.id, name: s.name, accepted: [s.name, ...(s.aliases ?? [])], capital: s }));
+}
+
+export function stateCapitalQuestion(region: RegionKey, s: Subdivision, mode: 'mcq' | 'type'): Question {
+  const all = SUBDIVISIONS[region];
+  const capNames = Array.from(new Set(all.map((x) => x.capital)));
+  return {
+    key: `statecap:${region}:${s.id}`,
+    text: `Great! Now, what's the capital of ${s.name}?`,
+    answer: s.capital,
+    accepted: [s.capital, ...(s.capitalAliases ?? [])],
+    competitors: all.flatMap((x) => [x.capital, ...(x.capitalAliases ?? [])]),
+    choices: mode === 'mcq' ? mcq(s.capital, capNames, []) : undefined,
+    mode,
+    visual: { kind: 'map', map: region, highlight: s.id },
+  };
+}
+
+export function mapQuestion(map: MapKey, item: MapItem, pool: MapItem[], mode: AnswerMode, capitalFollowUp: boolean, continent?: Continent | 'World'): Question {
+  const unit = map === 'world' ? 'country' : REGIONS[map].unitLabel;
+  const followUp = map !== 'world' && capitalFollowUp && item.capital
+    ? stateCapitalQuestion(map, item.capital, mode === 'type' ? 'type' : 'mcq')
+    : undefined;
+  const competitors = pool.flatMap((p) => p.accepted);
+  if (mode === 'click') {
+    return {
+      key: `map:${map}:${item.id}`,
+      text: `Find ${item.name}`,
+      answer: item.name,
+      accepted: item.accepted,
+      competitors,
+      mode: 'click',
+      visual: { kind: 'map', map, target: item.id, continent },
+      followUp,
+    };
+  }
+  return {
+    key: `mapname:${map}:${item.id}`,
+    text: `Which ${unit} is highlighted?`,
+    answer: item.name,
+    accepted: item.accepted,
+    competitors: map === 'world' ? ALL_COUNTRY_NAMES : competitors,
+    choices: mode === 'mcq' ? mcq(item.name, pool.map((p) => p.name), []) : undefined,
+    mode,
+    visual: { kind: 'map', map, highlight: item.id, continent },
+    followUp,
+  };
+}
+
+// ---------- Rivers ----------
+export type RiverQuestionType = 'name' | 'mouth' | 'country';
+
+export interface RiverItem {
+  river: River;
+  type: RiverQuestionType;
+}
+
+export function riverItems(types: RiverQuestionType[]): RiverItem[] {
+  return RIVERS.flatMap((river) => types.map((type) => ({ river, type })));
+}
+
+export function riverQuestion(item: RiverItem, mode: 'mcq' | 'type'): Question {
+  const { river: r, type } = item;
+  const fact = shuffle(r.funFacts)[0];
+  const sameCont = RIVERS.filter((x) => x.continent === r.continent);
+  if (type === 'name') {
+    return {
+      key: `river:${r.id}`,
+      text: 'Which river is highlighted?',
+      answer: r.name,
+      accepted: [r.name, ...(r.aliases ?? [])],
+      competitors: RIVERS.flatMap((x) => [x.name, ...(x.aliases ?? [])]),
+      choices: mode === 'mcq' ? mcq(r.name, sameCont.map((x) => x.name), RIVERS.map((x) => x.name)) : undefined,
+      mode,
+      visual: { kind: 'river', riverId: r.id },
+      fact,
+    };
+  }
+  if (type === 'mouth') {
+    const mouths = Array.from(new Set(RIVERS.map((x) => x.mouth)));
+    return {
+      key: `rivermouth:${r.id}`,
+      text: `Where does the ${r.name} end up (its mouth)?`,
+      answer: r.mouth,
+      accepted: [r.mouth],
+      competitors: [],
+      choices: mcq(r.mouth, sameCont.map((x) => x.mouth), mouths),
+      mode: 'mcq',
+      visual: { kind: 'river', riverId: r.id },
+      fact,
+    };
+  }
+  const correct = COUNTRY_BY_ID.get(shuffle(r.countries)[0])!;
+  const notIn = COUNTRIES.filter((c) => !r.countries.includes(c.id));
+  const near = notIn.filter((c) => c.continent === correct.continent).map((c) => c.name);
+  return {
+    key: `rivercountry:${r.id}`,
+    text: `Which of these countries does the ${r.name} flow through?`,
+    answer: correct.name,
+    accepted: [correct.name],
+    competitors: [],
+    choices: shuffle([correct.name, ...distractors(correct.name, near, notIn.map((c) => c.name))]),
+    mode: 'mcq',
+    visual: { kind: 'river', riverId: r.id },
+    fact: `${fact} (It flows through: ${r.countries.map((id) => COUNTRY_BY_ID.get(id)!.name).join(', ')}.)`,
+  };
+}
+
+// ---------- Mixed review (rebuild a question from its card key) ----------
+export function questionFromKey(key: string): Question | null {
+  const [kind, a, b] = key.split(':');
+  const c = COUNTRY_BY_ID.get(a);
+  switch (kind) {
+    case 'capital': return c ? capitalQuestion(c, 'country-to-capital', 'mcq') : null;
+    case 'capitalrev': return c ? capitalQuestion(c, 'capital-to-country', 'mcq') : null;
+    case 'flag': return c ? flagQuestion(c, 'flag-to-country', 'mcq') : null;
+    case 'flagrev': return c ? flagQuestion(c, 'country-to-flag', 'mcq') : null;
+    case 'map':
+    case 'mapname': {
+      const map = a as MapKey;
+      const items = mapItems(map);
+      const it = items.find((x) => x.id === b);
+      return it ? mapQuestion(map, it, items, kind === 'map' ? 'click' : 'mcq', false) : null;
+    }
+    case 'statecap': {
+      const s = SUBDIVISIONS[a as RegionKey]?.find((x) => x.id === b);
+      return s ? { ...stateCapitalQuestion(a as RegionKey, s, 'mcq'), text: `What's the capital of ${s.name}?` } : null;
+    }
+    case 'river':
+    case 'rivermouth':
+    case 'rivercountry': {
+      const r = RIVERS.find((x) => x.id === a);
+      const type: RiverQuestionType = kind === 'river' ? 'name' : kind === 'rivermouth' ? 'mouth' : 'country';
+      return r ? riverQuestion({ river: r, type }, 'mcq') : null;
+    }
+  }
+  return null;
+}
+
+/** Human label for a card key (progress page). */
+export function labelForKey(key: string): string {
+  const [kind, a, b] = key.split(':');
+  const c = COUNTRY_BY_ID.get(a);
+  switch (kind) {
+    case 'capital': case 'capitalrev': return c ? `Capital of ${c.name}` : key;
+    case 'flag': case 'flagrev': return c ? `Flag of ${c.name}` : key;
+    case 'map': case 'mapname': {
+      if (a === 'world') return `${COUNTRY_BY_ID.get(b)?.name ?? b} on the map`;
+      return `${SUBDIVISIONS[a as RegionKey]?.find((x) => x.id === b)?.name ?? b} on the map`;
+    }
+    case 'statecap': return `Capital of ${SUBDIVISIONS[a as RegionKey]?.find((x) => x.id === b)?.name ?? b}`;
+    default: return `${RIVERS.find((r) => r.id === a)?.name ?? a} River`;
+  }
+}

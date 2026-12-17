@@ -1,0 +1,237 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  geoAlbersUsa, geoConicConformal, geoMercator, geoNaturalEarth1, geoPath, geoGraticule10, geoArea,
+  type GeoProjection, type GeoPermissibleObjects,
+} from 'd3-geo';
+import { select } from 'd3-selection';
+import { zoom as d3zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
+import { useGeo, type GeoFeature, type GeoName } from '../lib/geo';
+import { COUNTRY_BY_ID, type Continent } from '../data/countries';
+import type { MapKey } from '../engine/quizBuilder';
+
+export type MarkState = 'hl' | 'ok' | 'miss' | 'reveal' | 'done';
+
+interface Props {
+  map: MapKey;
+  continent?: Continent | 'World';
+  marks?: Record<string, MarkState>;
+  fills?: Record<string, string>;
+  onPick?: (id: string) => void;
+  /** Restrict clickable units (others drawn as context) */
+  clickable?: Set<string>;
+  riverId?: string;
+  focusId?: string;
+  label?: string;
+  /** Fit the (world) map to these countries */
+  fitIds?: string[];
+  /** Text labels drawn at country centres */
+  labels?: { id: string; text: string; tone?: 'start' | 'end' | 'plain' }[];
+}
+
+const W = 960;
+const H = 580;
+
+const CONTINENT_BOX: Record<Continent, { box: [number, number, number, number]; rotate?: number }> = {
+  Africa: { box: [-20, -36, 53, 38] },
+  Asia: { box: [25, -11, 150, 56] },
+  Europe: { box: [-25, 34, 45, 71] },
+  'North America': { box: [-170, 6, -52, 72] },
+  'South America': { box: [-83, -56, -33, 13] },
+  Oceania: { box: [110, -48, 195, 8], rotate: -160 },
+};
+
+function boxGeo([x0, y0, x1, y1]: [number, number, number, number]): GeoPermissibleObjects {
+  return { type: 'MultiPoint', coordinates: [[x0, y0], [x1, y0], [x0, y1], [x1, y1], [(x0 + x1) / 2, y0], [(x0 + x1) / 2, y1]] };
+}
+
+function makeProjection(map: MapKey, features: GeoFeature[], continent?: Continent | 'World', river?: GeoFeature, fitIds?: string[]): GeoProjection {
+  const pad = 14;
+  const extent: [[number, number], [number, number]] = [[pad, pad], [W - pad, H - pad]];
+  const fc = { type: 'FeatureCollection', features } as GeoPermissibleObjects;
+  switch (map) {
+    case 'us':
+      return geoAlbersUsa().fitExtent(extent, fc) as unknown as GeoProjection;
+    case 'ca':
+      return geoConicConformal().rotate([96, 0]).parallels([49, 77]).fitExtent(extent, fc);
+    case 'mx':
+    case 'in':
+      return geoMercator().fitExtent(extent, fc);
+    default: {
+      if (fitIds && fitIds.length) {
+        const pts = fitIds.map((id) => COUNTRY_BY_ID.get(id)).filter(Boolean).map((c) => [c!.latlng[1], c!.latlng[0]]);
+        const xs = pts.map((p) => p[0]);
+        const ys = pts.map((p) => p[1]);
+        const spanX = Math.max(...xs) - Math.min(...xs);
+        const spanY = Math.max(...ys) - Math.min(...ys);
+        const padX = Math.max(8, spanX * 0.35);
+        const padY = Math.max(6, spanY * 0.35);
+        const box: [number, number, number, number] = [Math.min(...xs) - padX, Math.min(...ys) - padY, Math.max(...xs) + padX, Math.max(...ys) + padY];
+        return geoNaturalEarth1().rotate([-(box[0] + box[2]) / 2, 0]).fitExtent(extent, boxGeo(box));
+      }
+      if (river) return geoNaturalEarth1().fitExtent([[70, 50], [W - 70, H - 50]], river);
+      if (continent && continent !== 'World') {
+        const cb = CONTINENT_BOX[continent];
+        return geoNaturalEarth1().rotate([cb.rotate ?? 0, 0]).fitExtent(extent, boxGeo(cb.box));
+      }
+      const noAnt = { type: 'FeatureCollection', features: features.filter((f) => f.id !== 'x-010') } as GeoPermissibleObjects;
+      return geoNaturalEarth1().fitExtent(extent, noAnt);
+    }
+  }
+}
+
+/** Interactive SVG map with zoom/pan, highlight and click-to-answer. */
+export default function GeoMap({ map, continent, marks = {}, fills, onPick, clickable, riverId, focusId, label, fitIds, labels }: Props) {
+  const geoName: GeoName = map;
+  const features = useGeo(geoName);
+  const rivers = useGeo(riverId || map === 'world' ? 'rivers' : null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
+  const [t, setT] = useState<ZoomTransform>(zoomIdentity);
+
+  const river = riverId ? rivers?.find((r) => r.id === riverId) : undefined;
+  const waitingForRiver = !!riverId && !river;
+  const fitKey = fitIds?.join(',') ?? '';
+
+  const { proj, path } = useMemo(() => {
+    if (!features || waitingForRiver) return { proj: null, path: null };
+    const p = makeProjection(map, features, continent, river, fitIds);
+    return { proj: p, path: geoPath(p) };
+  }, [features, map, continent, river, waitingForRiver, fitKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const paths = useMemo(() => {
+    if (!features || !path) return [];
+    return features
+      .map((f) => ({ id: f.id, d: path(f) ?? '', small: map === 'world' && geoArea(f) < 0.00012 }))
+      .filter((p) => p.d);
+  }, [features, path, map]);
+
+  // Microstates and tiny islands get a clickable dot (world map only)
+  const dots = useMemo(() => {
+    if (map !== 'world' || !proj || !features) return [];
+    const smallIds = new Set(paths.filter((p) => p.small).map((p) => p.id));
+    const shapeIds = new Set(features.map((f) => f.id));
+    const out: { id: string; x: number; y: number }[] = [];
+    for (const c of COUNTRY_BY_ID.values()) {
+      if (!smallIds.has(c.id) && shapeIds.has(c.id)) continue;
+      if (clickable && !clickable.has(c.id)) continue;
+      const xy = proj([c.latlng[1], c.latlng[0]]);
+      if (xy && xy[0] >= -20 && xy[0] <= W + 20 && xy[1] >= -20 && xy[1] <= H + 20) out.push({ id: c.id, x: xy[0], y: xy[1] });
+    }
+    return out;
+  }, [map, proj, features, paths, clickable]);
+
+  // zoom behaviour
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const z = d3zoom<SVGSVGElement, unknown>()
+      .scaleExtent([1, 16])
+      .translateExtent([[-W * 0.25, -H * 0.25], [W * 1.25, H * 1.25]])
+      .clickDistance(6)
+      .on('zoom', (e) => setT(e.transform));
+    select(svg).call(z).on('dblclick.zoom', null);
+    zoomRef.current = z;
+    return () => {
+      select(svg).on('.zoom', null);
+    };
+  }, []);
+
+  // reset / focus zoom when the question changes
+  useEffect(() => {
+    const svg = svgRef.current;
+    const z = zoomRef.current;
+    if (!svg || !z || !path || !features) return;
+    let target = zoomIdentity;
+    if (focusId) {
+      const f = features.find((x) => x.id === focusId);
+      const c = COUNTRY_BY_ID.get(focusId);
+      let bounds: [[number, number], [number, number]] | null = f ? path.bounds(f) : null;
+      if ((!bounds || !isFinite(bounds[0][0])) && c && proj) {
+        const xy = proj([c.latlng[1], c.latlng[0]]);
+        if (xy) bounds = [[xy[0] - 4, xy[1] - 4], [xy[0] + 4, xy[1] + 4]];
+      }
+      if (bounds) {
+        const bw = Math.max(bounds[1][0] - bounds[0][0], 1);
+        const bh = Math.max(bounds[1][1] - bounds[0][1], 1);
+        if (bw < 60 && bh < 60) {
+          const k = Math.max(1, Math.min(8, Math.min((W * 0.12) / bw, (H * 0.12) / bh)));
+          const cx = (bounds[0][0] + bounds[1][0]) / 2;
+          const cy = (bounds[0][1] + bounds[1][1]) / 2;
+          target = zoomIdentity.translate(W / 2 - k * cx, H / 2 - k * cy).scale(k);
+        }
+      }
+    }
+    select(svg).call(z.transform, target);
+  }, [focusId, path, features, proj, map, continent, riverId]);
+
+  const zoomBy = (k: number) => {
+    const svg = svgRef.current;
+    if (svg && zoomRef.current) select(svg).call(zoomRef.current.scaleBy, k);
+  };
+  const reset = () => {
+    const svg = svgRef.current;
+    if (svg && zoomRef.current) select(svg).call(zoomRef.current.transform, zoomIdentity);
+  };
+
+  const grat = useMemo(() => (path && map === 'world' ? path(geoGraticule10()) : null), [path, map]);
+
+  if (!features || !path) {
+    return <div className="geo-map" style={{ aspectRatio: `${W} / ${H}`, display: 'grid', placeItems: 'center' }}><span className="muted">Loading map… 🗺️</span></div>;
+  }
+
+  const isClickable = (id: string) => !!onPick && (!clickable || clickable.has(id));
+
+  return (
+    <div style={{ position: 'relative' }}>
+      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className={`geo-map ${onPick ? 'clickable' : ''}`} role="img" aria-label={label ?? 'Map'}>
+        <g transform={t.toString()}>
+          {grat && <path className="graticule" d={grat} />}
+          {paths.map((p) => {
+            const m = marks[p.id];
+            const inPlay = !clickable || clickable.has(p.id);
+            const cls = ['land', inPlay ? 'unit' : 'context', m ?? ''].join(' ');
+            return (
+              <path
+                key={p.id}
+                d={p.d}
+                className={cls}
+                style={fills?.[p.id] && !m ? { fill: fills[p.id] } : undefined}
+                onClick={isClickable(p.id) ? () => onPick!(p.id) : undefined}
+              />
+            );
+          })}
+          {map === 'world' && rivers && (riverId ? rivers : []).map((r) => {
+            const d = path(r);
+            return d ? <path key={r.id} d={d} className={`river ${r.id === riverId ? 'hl' : ''}`} /> : null;
+          })}
+          {dots.map((d) => (
+            <circle
+              key={d.id}
+              cx={d.x}
+              cy={d.y}
+              r={5.5 / Math.sqrt(t.k)}
+              className={`micro ${marks[d.id] ?? ''}`}
+              style={fills?.[d.id] && !marks[d.id] ? { fill: fills[d.id] } : undefined}
+              onClick={isClickable(d.id) ? () => onPick!(d.id) : undefined}
+            />
+          ))}
+          {proj && labels?.map((l) => {
+            const c = COUNTRY_BY_ID.get(l.id);
+            const xy = c && proj([c.latlng[1], c.latlng[0]]);
+            if (!xy) return null;
+            return (
+              <text key={l.id} x={xy[0]} y={xy[1]} className={`map-text ${l.tone ?? 'plain'}`} style={{ fontSize: 15 / Math.sqrt(t.k) }} textAnchor="middle" dy="0.35em">
+                {l.text}
+              </text>
+            );
+          })}
+        </g>
+      </svg>
+      <div className="map-tools">
+        <button type="button" aria-label="Zoom in" onClick={() => zoomBy(1.6)}>+</button>
+        <button type="button" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.6)}>−</button>
+        <button type="button" aria-label="Reset zoom" onClick={reset}>⟲</button>
+      </div>
+    </div>
+  );
+}
