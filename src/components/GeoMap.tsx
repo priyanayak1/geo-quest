@@ -34,6 +34,17 @@ const H = 580;
 const RING_MAX_AREA = 160;
 /** Where to put the ring when the largest piece isn't the best-known one ([lon, lat]). */
 const RING_PIN: Record<string, [number, number]> = { 'IN-PY': [79.81, 11.93] };
+/** Island territories: every island gets its own small ring (+ a dot, since many are too small for the map data). [lon, lat] */
+const ISLANDS: Record<string, [number, number][]> = {
+  'IN-LD': [
+    [72.64, 10.57], [72.18, 10.86], [73.05, 8.28], [72.73, 11.12], [73.67, 10.81],
+    [72.78, 11.22], [73.0, 11.48], [72.71, 11.69], [72.19, 11.6], [73.64, 10.07],
+  ],
+  'IN-AN': [
+    [92.95, 13.2], [92.85, 12.5], [92.7, 11.7], [93.0, 11.97], [92.55, 10.65],
+    [92.78, 9.17], [93.55, 8.05], [93.4, 7.95], [93.85, 7.0],
+  ],
+};
 
 const CONTINENT_BOX: Record<Continent, { box: [number, number, number, number]; rotate?: number }> = {
   Africa: { box: [-20, -36, 53, 38] },
@@ -127,9 +138,17 @@ export default function GeoMap({ map, continent, marks = {}, fills, onPick, clic
   // Tiny states / union territories on country maps get a clickable ring around them
   const rings = useMemo(() => {
     if (map === 'world' || !features || !path) return [];
-    const out: { id: string; x: number; y: number }[] = [];
+    const out: { id: string; x: number; y: number; isle?: boolean }[] = [];
     for (const f of features) {
       if (clickable && !clickable.has(f.id)) continue;
+      const isles = ISLANDS[f.id];
+      if (isles && proj) {
+        for (const ll of isles) {
+          const xy = proj(ll);
+          if (xy) out.push({ id: f.id, x: xy[0], y: xy[1], isle: true });
+        }
+        continue;
+      }
       if (path.area(f) >= RING_MAX_AREA) continue;
       // Centre on the largest piece (Puducherry, Lakshadweep… are scattered)
       const g = f.geometry as { type: string; coordinates: unknown };
@@ -145,7 +164,8 @@ export default function GeoMap({ map, continent, marks = {}, fills, onPick, clic
     return out;
   }, [map, features, path, proj, clickable]);
 
-  // zoom behaviour
+  // zoom behaviour (attach once the map, and so the <svg>, has rendered)
+  const ready = !!features && !!path;
   useEffect(() => {
     const svg = svgRef.current;
     if (!svg) return;
@@ -159,7 +179,7 @@ export default function GeoMap({ map, continent, marks = {}, fills, onPick, clic
     return () => {
       select(svg).on('.zoom', null);
     };
-  }, []);
+  }, [ready]);
 
   // reset / focus zoom when the question changes
   useEffect(() => {
@@ -229,17 +249,20 @@ export default function GeoMap({ map, continent, marks = {}, fills, onPick, clic
             const d = path(r);
             return d ? <path key={r.id} d={d} className={`river ${r.id === riverId ? 'hl' : ''}`} /> : null;
           })}
-          {rings.map((r) => (
+          {rings.filter((r) => r.isle).map((r, i) => (
+            <circle key={`isle-${r.id}-${i}`} cx={r.x} cy={r.y} r={2 / Math.sqrt(t.k)} className={`isle-dot ${marks[r.id] ?? ''}`} />
+          ))}
+          {rings.map((r, i) => (
             <circle
-              key={`ring-${r.id}`}
+              key={`ring-${r.id}-${i}`}
               cx={r.x}
               cy={r.y}
-              r={11 / Math.sqrt(t.k)}
+              r={(r.isle ? 7 : 11) / Math.sqrt(t.k)}
               strokeWidth={2.2 / Math.sqrt(t.k)}
               className={`ring ${marks[r.id] ?? ''} ${isClickable(r.id) ? '' : 'static'}`}
               onClick={isClickable(r.id) ? () => onPick!(r.id) : undefined}
             >
-              <title>Small region: click inside the circle</title>
+              <title>{r.isle ? 'Island: click inside the circle' : 'Small region: click inside the circle'}</title>
             </circle>
           ))}
           {dots.map((d) => (

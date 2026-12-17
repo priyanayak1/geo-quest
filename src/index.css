@@ -254,6 +254,10 @@ kbd { font-family: inherit; background: var(--surface-2); padding: 1px 7px; bord
 .geo-map circle.ring.hl, .geo-map circle.ring.reveal { fill: hsl(43 96% 56% / 0.45); stroke: var(--sun); stroke-dasharray: none; }
 .geo-map circle.ring.reveal { animation: pulse 0.9s ease-in-out infinite alternate; }
 .geo-map circle.ring.ok, .geo-map circle.ring.done { fill: color-mix(in srgb, var(--good) 35%, transparent); stroke: var(--good); stroke-dasharray: none; }
+.geo-map circle.isle-dot { fill: var(--land); stroke: var(--ink-3); stroke-width: 0.6; vector-effect: non-scaling-stroke; pointer-events: none; }
+.geo-map circle.isle-dot.hl, .geo-map circle.isle-dot.reveal { fill: var(--sun); }
+.geo-map circle.isle-dot.ok, .geo-map circle.isle-dot.done { fill: var(--good); }
+.geo-map circle.isle-dot.miss { fill: var(--bad); }
 .geo-map circle.ring.miss { fill: color-mix(in srgb, var(--bad) 35%, transparent); stroke: var(--bad); stroke-dasharray: none; }
 .geo-map path.river { fill: none; stroke: hsl(205 80% 55% / 0.35); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 .geo-map path.river.hl { stroke: hsl(214 90% 45%); stroke-width: 4; stroke-linecap: round; filter: drop-shadow(0 0 4px hsl(200 100% 70%)); }
