@@ -2,6 +2,32 @@ import { COUNTRIES, COUNTRY_BY_ID, acceptedCapitals, acceptedNames, countriesIn,
 import { REGIONS, SUBDIVISIONS, type RegionKey, type Subdivision } from '../data/subdivisions';
 import { RIVERS, type River } from '../data/rivers';
 import { shuffle } from './srs';
+import { normalize } from './fuzzy';
+import CITIES from '../data/cities.json';
+
+const REGION_COUNTRY: Record<RegionKey, string> = { us: 'USA', mx: 'MEX', ca: 'CAN', in: 'IND' };
+const CITY_DATA = CITIES as { countries: Record<string, string[]>; states: Record<string, string[]> };
+
+/**
+ * Wrong options for a capital question: real non-capital cities from the same country/state,
+ * so you can't rule options out just because they're capitals of somewhere else.
+ * Falls back to the given pools when a place has fewer than 3 notable cities (e.g. Vatican City).
+ */
+function cityChoices(correct: string, accepted: string[], cities: string[], ...fallbacks: string[][]): string[] {
+  const bad = new Set(accepted.map(normalize));
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const pool of [shuffle(cities), ...fallbacks.map((f) => shuffle(f))]) {
+    for (const x of pool) {
+      const k = normalize(x);
+      if (out.length >= 3) break;
+      if (bad.has(k) || seen.has(k)) continue;
+      seen.add(k);
+      out.push(x);
+    }
+  }
+  return shuffle([correct, ...out]);
+}
 
 export type AnswerMode = 'mcq' | 'type' | 'click';
 export type MapKey = 'world' | RegionKey;
@@ -56,7 +82,9 @@ export function capitalQuestion(c: Country, dir: CapitalDirection, mode: 'mcq' |
       answer: c.capitals[0],
       accepted: acceptedCapitals(c),
       competitors: ALL_CAPITALS,
-      choices: mode === 'mcq' ? mcq(c.capitals[0], sameCont.map((x) => x.capitals[0]), COUNTRIES.map((x) => x.capitals[0])) : undefined,
+      choices: mode === 'mcq'
+        ? cityChoices(c.capitals[0], acceptedCapitals(c), CITY_DATA.countries[c.id] ?? [], sameCont.map((x) => x.capitals[0]), COUNTRIES.map((x) => x.capitals[0]))
+        : undefined,
       mode,
       visual: { kind: 'globe', countryId: c.id },
       fact: c.capitals.length > 1 ? `${c.name} has more than one capital: ${c.capitals.join(', ')}.` : undefined,
@@ -129,7 +157,9 @@ export function stateCapitalQuestion(region: RegionKey, s: Subdivision, mode: 'm
     answer: s.capital,
     accepted: [s.capital, ...(s.capitalAliases ?? [])],
     competitors: all.flatMap((x) => [x.capital, ...(x.capitalAliases ?? [])]),
-    choices: mode === 'mcq' ? mcq(s.capital, capNames, []) : undefined,
+    choices: mode === 'mcq'
+      ? cityChoices(s.capital, [s.capital, ...(s.capitalAliases ?? [])], CITY_DATA.states[s.id] ?? [], CITY_DATA.countries[REGION_COUNTRY[region]] ?? [], capNames)
+      : undefined,
     mode,
     visual: { kind: 'map', map: region, highlight: s.id },
   };

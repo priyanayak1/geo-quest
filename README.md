@@ -26,6 +26,6 @@ npm run dev     # http://localhost:5173/geo-quest/
 npm test        # unit + data checks
 npm run build
 ```
-Map data comes from [Natural Earth](https://www.naturalearthdata.com/) (public domain) and `world-atlas`. Country data comes from `world-countries`, and flags from `flag-icons`. The scripts in `scripts/` regenerate `public/geo/*.json` and `src/data/countries.json`.
+Map data comes from [Natural Earth](https://www.naturalearthdata.com/) (public domain) and `world-atlas`. City options for the capitals quizzes come from Natural Earth populated places (`scripts/prep_cities.py`). Country data comes from `world-countries`, and flags from `flag-icons`. The scripts in `scripts/` regenerate `public/geo/*.json` and `src/data/countries.json`.
 
 Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`.
