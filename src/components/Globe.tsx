@@ -47,8 +47,9 @@ export default function Globe({ size = 420, focusId, autoRotate = false, interac
     const path = geoPath(proj, ctx);
     const grat = geoGraticule10();
     const sphere: GeoPermissibleObjects = { type: 'Sphere' };
+    const palette = Array.from({ length: 6 }, (_, i) => cssVar(`--map-${i}`) || (theme === 'dark' ? 'hsl(150 30% 52%)' : 'hsl(140 45% 72%)'));
     const colors = {
-      sea1: cssVar('--ocean'), sea2: cssVar('--ocean-deep'), land: theme === 'dark' ? 'hsl(150 30% 52%)' : 'hsl(140 45% 72%)',
+      sea1: cssVar('--ocean'), sea2: cssVar('--ocean-deep'), land: palette[1],
       stroke: 'rgba(255,255,255,0.75)', hl: cssVar('--sun'), ink: cssVar('--ink'),
     };
     const focusFeature = focusId ? world.find((f) => f.id === focusId) : undefined;
@@ -77,10 +78,17 @@ export default function Globe({ size = 420, focusId, autoRotate = false, interac
       ctx.beginPath(); path(sphere); ctx.fillStyle = g; ctx.fill();
       ctx.beginPath(); path(grat); ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 0.7; ctx.stroke();
 
-      // land
+      // land (batched by palette colour for speed)
+      for (let ci = 0; ci < palette.length; ci++) {
+        ctx.beginPath();
+        for (const f of world) {
+          if (f.id !== focusId && (f.colorIdx ?? 1) === ci) path(f);
+        }
+        ctx.fillStyle = palette[ci];
+        ctx.fill();
+      }
       ctx.beginPath();
       for (const f of world) if (f.id !== focusId) path(f);
-      ctx.fillStyle = colors.land; ctx.fill();
       ctx.strokeStyle = colors.stroke; ctx.lineWidth = 0.5; ctx.stroke();
 
       if (focusFeature) {

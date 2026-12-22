@@ -26,6 +26,8 @@ interface Props {
   fitIds?: string[];
   /** Text labels drawn at country centres */
   labels?: { id: string; text: string; tone?: 'start' | 'end' | 'plain' }[];
+  /** Colour each country/state from a 6-colour atlas palette (default: true when `fills` is omitted) */
+  colorful?: boolean;
 }
 
 const W = 960;
@@ -95,7 +97,8 @@ function makeProjection(map: MapKey, features: GeoFeature[], continent?: Contine
 }
 
 /** Interactive SVG map with zoom/pan, highlight and click-to-answer. */
-export default function GeoMap({ map, continent, marks = {}, fills, onPick, clickable, riverId, focusId, label, fitIds, labels }: Props) {
+export default function GeoMap({ map, continent, marks = {}, fills, onPick, clickable, riverId, focusId, label, fitIds, labels, colorful }: Props) {
+  const useColors = colorful ?? !fills;
   const geoName: GeoName = map;
   const features = useGeo(geoName);
   const rivers = useGeo(riverId || map === 'world' ? 'rivers' : null);
@@ -116,9 +119,15 @@ export default function GeoMap({ map, continent, marks = {}, fills, onPick, clic
   const paths = useMemo(() => {
     if (!features || !path) return [];
     return features
-      .map((f) => ({ id: f.id, d: path(f) ?? '', small: map === 'world' && geoArea(f) < 0.00012 }))
+      .map((f) => ({ id: f.id, d: path(f) ?? '', small: map === 'world' && geoArea(f) < 0.00012, colorIdx: f.colorIdx }))
       .filter((p) => p.d);
   }, [features, path, map]);
+
+  const colorById = useMemo(() => {
+    const m = new Map<string, number>();
+    if (features) for (const f of features) if (f.colorIdx !== undefined) m.set(f.id, f.colorIdx);
+    return m;
+  }, [features]);
 
   // Microstates and tiny islands get a clickable dot (world map only)
   const dots = useMemo(() => {
@@ -234,7 +243,8 @@ export default function GeoMap({ map, continent, marks = {}, fills, onPick, clic
           {paths.map((p) => {
             const m = marks[p.id];
             const inPlay = !clickable || clickable.has(p.id);
-            const cls = ['land', inPlay ? 'unit' : 'context', m ?? ''].join(' ');
+            const c = useColors && inPlay && p.colorIdx !== undefined ? `c${p.colorIdx}` : '';
+            const cls = ['land', inPlay ? 'unit' : 'context', c, m ?? ''].filter(Boolean).join(' ');
             return (
               <path
                 key={p.id}
@@ -249,9 +259,18 @@ export default function GeoMap({ map, continent, marks = {}, fills, onPick, clic
             const d = path(r);
             return d ? <path key={r.id} d={d} className={`river ${r.id === riverId ? 'hl' : ''}`} /> : null;
           })}
-          {rings.filter((r) => r.isle).map((r, i) => (
-            <circle key={`isle-${r.id}-${i}`} cx={r.x} cy={r.y} r={2 / Math.sqrt(t.k)} className={`isle-dot ${marks[r.id] ?? ''}`} />
-          ))}
+          {rings.filter((r) => r.isle).map((r, i) => {
+            const ci = useColors ? colorById.get(r.id) : undefined;
+            return (
+              <circle
+                key={`isle-${r.id}-${i}`}
+                cx={r.x}
+                cy={r.y}
+                r={2 / Math.sqrt(t.k)}
+                className={['isle-dot', ci !== undefined ? `c${ci}` : '', marks[r.id] ?? ''].filter(Boolean).join(' ')}
+              />
+            );
+          })}
           {rings.map((r, i) => (
             <circle
               key={`ring-${r.id}-${i}`}
@@ -265,17 +284,20 @@ export default function GeoMap({ map, continent, marks = {}, fills, onPick, clic
               <title>{r.isle ? 'Island: click inside the circle' : 'Small region: click inside the circle'}</title>
             </circle>
           ))}
-          {dots.map((d) => (
-            <circle
-              key={d.id}
-              cx={d.x}
-              cy={d.y}
-              r={5.5 / Math.sqrt(t.k)}
-              className={`micro ${marks[d.id] ?? ''}`}
-              style={fills?.[d.id] && !marks[d.id] ? { fill: fills[d.id] } : undefined}
-              onClick={isClickable(d.id) ? () => onPick!(d.id) : undefined}
-            />
-          ))}
+          {dots.map((d) => {
+            const ci = useColors ? colorById.get(d.id) : undefined;
+            return (
+              <circle
+                key={d.id}
+                cx={d.x}
+                cy={d.y}
+                r={5.5 / Math.sqrt(t.k)}
+                className={['micro', ci !== undefined ? `c${ci}` : '', marks[d.id] ?? ''].filter(Boolean).join(' ')}
+                style={fills?.[d.id] && !marks[d.id] ? { fill: fills[d.id] } : undefined}
+                onClick={isClickable(d.id) ? () => onPick!(d.id) : undefined}
+              />
+            );
+          })}
           {proj && labels?.map((l) => {
             const c = COUNTRY_BY_ID.get(l.id);
             const xy = c && proj([c.latlng[1], c.latlng[0]]);
