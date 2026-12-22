@@ -182,6 +182,8 @@ export default function ProgressPage() {
             options={[{ value: 'light', label: '☀️ Light' }, { value: 'dark', label: '🌙 Dark' }]} />
           <OptionGroup id="sound" title="Sound effects" value={s.settings.sound ? 'on' : 'off'} onChange={(v) => s.updateSettings({ sound: v === 'on' })}
             options={[{ value: 'on', label: '🔊 On' }, { value: 'off', label: '🔇 Off' }]} />
+          <OptionGroup id="autospeak" title="Auto-pronounce place names" value={s.settings.autoSpeak ? 'on' : 'off'} onChange={(v) => s.updateSettings({ autoSpeak: v === 'on' })}
+            options={[{ value: 'on', label: '🗣️ On' }, { value: 'off', label: '🔈 Tap only' }]} />
           <h4 className="tiny" style={{ textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 800 }}>Backup</h4>
           <p className="tiny">Progress is saved in this browser. Export it to back it up or move it to another device.</p>
           <div className="row">

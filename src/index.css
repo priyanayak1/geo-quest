@@ -202,7 +202,24 @@ main { flex: 1; padding-block: 24px 64px; }
 .quiz.full { grid-template-columns: 1fr; }
 @media (max-width: 960px) { .quiz { grid-template-columns: 1fr; } }
 .visual-card { padding: 12px; overflow: hidden; position: relative; }
-.question-text { font-family: var(--font-display); font-size: clamp(1.35rem, 2.4vw, 1.8rem); font-weight: 600; line-height: 1.25; margin-bottom: 18px; }
+.question-text { font-family: var(--font-display); font-size: clamp(1.35rem, 2.4vw, 1.8rem); font-weight: 600; line-height: 1.25; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.speak-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 0; border-radius: 999px; cursor: pointer; font-family: var(--font-body); font-weight: 800;
+  background: var(--ocean-soft); color: var(--ocean-deep);
+  padding: 5px 10px; font-size: 0.9rem; line-height: 1.1; vertical-align: middle;
+  transition: transform 0.12s, background 0.15s;
+}
+.speak-btn.sm { padding: 3px 7px; font-size: 0.8rem; }
+.speak-btn:hover { transform: scale(1.06); background: color-mix(in srgb, var(--ocean) 22%, var(--ocean-soft)); }
+.speak-btn:active { transform: scale(0.96); }
+.speak-btn.speaking { background: var(--ocean); color: white; }
+.active-toggle { background: var(--ocean-soft); color: var(--ocean-deep); }
+.choice-wrap { position: relative; display: flex; }
+.choice-wrap .choice { flex: 1; padding-right: 44px; }
+.choice-wrap .choice-speak { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: hsl(0 0% 100% / 0.72); color: var(--ink-2); }
+.choice-wrap .choice-speak:hover { transform: translateY(-50%) scale(1.08); background: var(--surface); }
+[data-theme='dark'] .choice-wrap .choice-speak { background: hsl(212 36% 12% / 0.75); color: var(--ink); }
 .progress-bar { height: 10px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
 .progress-bar > div { height: 100%; background: linear-gradient(90deg, var(--ocean), var(--leaf)); border-radius: 99px; transition: width 0.4s ease; }
 .quiz-meta { display: flex; justify-content: space-between; font-weight: 800; color: var(--ink-3); font-size: 0.9rem; margin-bottom: 8px; }

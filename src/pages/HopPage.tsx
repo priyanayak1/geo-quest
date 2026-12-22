@@ -7,6 +7,7 @@ import { useProgress } from '../store/progressStore';
 import { sfx, celebrate } from '../lib/fx';
 import GeoMap, { type MarkState } from '../components/GeoMap';
 import { OptionGroup, PageHead } from '../components/Setup';
+import SpeakButton from '../components/SpeakButton';
 
 const Q_COLOR: Record<HopQuality, string> = {
   perfect: 'var(--good)',
@@ -144,9 +145,9 @@ export default function HopPage() {
         </div>
         <div className="card">
           <div className="hop-route">
-            <span className="hop-end start">🚩 {start.name}</span>
+            <span className="hop-end start">🚩 {start.name} <SpeakButton text={start.name} size="sm" /></span>
             <span className="hop-arrow">→ {minBetween} {minBetween === 1 ? 'country' : 'countries'} in between →</span>
-            <span className="hop-end end">🏁 {end.name}</span>
+            <span className="hop-end end">🏁 {end.name} <SpeakButton text={end.name} size="sm" /></span>
           </div>
 
           {state === 'play' ? (

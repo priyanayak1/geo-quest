@@ -9,6 +9,7 @@ import {
 import { useProgress } from '../store/progressStore';
 import { sfx, celebrate } from '../lib/fx';
 import { OptionGroup, PageHead } from '../components/Setup';
+import SpeakButton from '../components/SpeakButton';
 
 type Who = 'you' | 'bot';
 interface Play { who: Who; id: string; points: number; capital: boolean; hinted: boolean; secs: number }
@@ -263,7 +264,10 @@ function AtlasGame({ level, onExit, onAgain }: { level: BotLevel; onExit: () => 
               </div>
             ) : phase === 'capital' && pending ? (
               <>
-                <div className="question-text">Bonus! What’s the capital of {pending.country.name}? <span className="tiny">(+{ATLAS_CAPITAL_BONUS})</span></div>
+                <div className="question-text">
+                  <span>Bonus! What’s the capital of {pending.country.name}? <span className="tiny">(+{ATLAS_CAPITAL_BONUS})</span></span>
+                  <SpeakButton text={pending.country.name} />
+                </div>
                 <form className="type-box" onSubmit={(e) => { e.preventDefault(); submitCapital(); }}>
                   <input ref={inputRef} id="atlas-capital" className="type-input" value={val} onChange={(e) => setVal(e.target.value)} placeholder="Type the capital…" autoComplete="off" spellCheck={false} />
                   <button className="btn leaf" type="submit">Check</button>
@@ -279,7 +283,7 @@ function AtlasGame({ level, onExit, onAgain }: { level: BotLevel; onExit: () => 
                     </div>
                     {last && (
                       <p className="muted" style={{ margin: 0 }}>
-                        Last country: <b>{last.name}</b>
+                        Last country: <b>{last.name}</b> <SpeakButton text={last.name} size="sm" />
                         {req?.free ? <> · no letter of “{last.name}” has countries left, so it’s a free pick.</> : req && req.depth > 0 && <> · all “{last.name.slice(-1).toUpperCase()}” countries are used, so we moved back {req.depth} letter{req.depth > 1 ? 's' : ''}.</>}
                       </p>
                     )}

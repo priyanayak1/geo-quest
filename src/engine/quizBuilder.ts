@@ -49,6 +49,8 @@ export interface Question {
   fact?: string;
   followUp?: Question;
   successText?: string;
+  /** Place name mentioned in the prompt, for the pronunciation button. */
+  speakPrompt?: string;
 }
 
 const ALL_CAPITALS = COUNTRIES.flatMap(acceptedCapitals);
@@ -79,6 +81,7 @@ export function capitalQuestion(c: Country, dir: CapitalDirection, mode: 'mcq' |
     return {
       key: `capital:${c.id}`,
       text: `What is the capital of ${c.name}?`,
+      speakPrompt: c.name,
       answer: c.capitals[0],
       accepted: acceptedCapitals(c),
       competitors: ALL_CAPITALS,
@@ -93,6 +96,7 @@ export function capitalQuestion(c: Country, dir: CapitalDirection, mode: 'mcq' |
   return {
     key: `capitalrev:${c.id}`,
     text: `${c.capitals[0]} is the capital of which country?`,
+    speakPrompt: c.capitals[0],
     answer: c.name,
     accepted: acceptedNames(c),
     competitors: ALL_COUNTRY_NAMES,
@@ -124,6 +128,7 @@ export function flagQuestion(c: Country, dir: FlagDirection, mode: 'mcq' | 'type
   return {
     key: `flagrev:${c.id}`,
     text: `Pick the flag of ${c.name}`,
+    speakPrompt: c.name,
     answer: c.name,
     accepted: [c.name],
     competitors: [],
@@ -154,6 +159,7 @@ export function stateCapitalQuestion(region: RegionKey, s: Subdivision, mode: 'm
   return {
     key: `statecap:${region}:${s.id}`,
     text: `Great! Now, what's the capital of ${s.name}?`,
+    speakPrompt: s.name,
     answer: s.capital,
     accepted: [s.capital, ...(s.capitalAliases ?? [])],
     competitors: all.flatMap((x) => [x.capital, ...(x.capitalAliases ?? [])]),
@@ -175,6 +181,7 @@ export function mapQuestion(map: MapKey, item: MapItem, pool: MapItem[], mode: A
     return {
       key: `map:${map}:${item.id}`,
       text: `Find ${item.name}`,
+      speakPrompt: item.name,
       answer: item.name,
       accepted: item.accepted,
       competitors,
@@ -230,6 +237,7 @@ export function riverQuestion(item: RiverItem, mode: 'mcq' | 'type'): Question {
     return {
       key: `rivermouth:${r.id}`,
       text: `Where does the ${r.name} end up (its mouth)?`,
+      speakPrompt: r.name,
       answer: r.mouth,
       accepted: [r.mouth],
       competitors: [],
@@ -245,6 +253,7 @@ export function riverQuestion(item: RiverItem, mode: 'mcq' | 'type'): Question {
   return {
     key: `rivercountry:${r.id}`,
     text: `Which of these countries does the ${r.name} flow through?`,
+    speakPrompt: r.name,
     answer: correct.name,
     accepted: [correct.name],
     competitors: [],

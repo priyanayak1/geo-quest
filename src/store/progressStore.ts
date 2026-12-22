@@ -11,6 +11,7 @@ export interface KRoundResult {
 export interface Settings {
   theme: 'light' | 'dark';
   sound: boolean;
+  autoSpeak?: boolean;
   sessionSize: number;
   order: Order;
 }
@@ -57,7 +58,7 @@ const initial = {
   best: {},
   krillionDaily: {},
   krillionPacks: {},
-  settings: { theme: 'light', sound: true, sessionSize: 15, order: 'smart' } as Settings,
+  settings: { theme: 'light', sound: true, autoSpeak: false, sessionSize: 15, order: 'smart' } as Settings,
 };
 
 const PERSISTED_KEYS = Object.keys(initial) as (keyof typeof initial)[];
