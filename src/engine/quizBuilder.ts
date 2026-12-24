@@ -3,10 +3,17 @@ import { REGIONS, SUBDIVISIONS, type RegionKey, type Subdivision } from '../data
 import { RIVERS, type River } from '../data/rivers';
 import { shuffle } from './srs';
 import { normalize } from './fuzzy';
+import { langForCountry, langForSubdivision } from '../lib/speech';
 import CITIES from '../data/cities.json';
 
 const REGION_COUNTRY: Record<RegionKey, string> = { us: 'USA', mx: 'MEX', ca: 'CAN', in: 'IND' };
 const CITY_DATA = CITIES as { countries: Record<string, string[]>; states: Record<string, string[]> };
+const COUNTRY_BY_NAME = new Map(COUNTRIES.map((c) => [c.name, c]));
+
+const countryLangByName = (name: string) => {
+  const c = COUNTRY_BY_NAME.get(name);
+  return c ? langForCountry(c, 'country') : 'en-US';
+};
 
 /**
  * Wrong options for a capital question: real non-capital cities from the same country/state,
@@ -40,6 +47,7 @@ export interface Question {
   competitors: string[];
   choices?: string[];
   choiceFlags?: string[]; // iso2 codes, when choices are flags (parallel to choices)
+  choiceLangs?: string[]; // BCP-47 locales for each choice (parallel to choices)
   mode: AnswerMode;
   visual?:
     | { kind: 'globe'; countryId: string }
@@ -51,6 +59,8 @@ export interface Question {
   successText?: string;
   /** Place name mentioned in the prompt, for the pronunciation button. */
   speakPrompt?: string;
+  speakPromptLang?: string;
+  speakAnswerLang?: string;
 }
 
 const ALL_CAPITALS = COUNTRIES.flatMap(acceptedCapitals);
@@ -77,30 +87,40 @@ export type CapitalDirection = 'country-to-capital' | 'capital-to-country';
 
 export function capitalQuestion(c: Country, dir: CapitalDirection, mode: 'mcq' | 'type'): Question {
   const sameCont = countriesIn(c.continent);
+  const cityLang = langForCountry(c, 'city');
+  const nameLang = langForCountry(c, 'country');
   if (dir === 'country-to-capital') {
+    const choices = mode === 'mcq'
+      ? cityChoices(c.capitals[0], acceptedCapitals(c), CITY_DATA.countries[c.id] ?? [], sameCont.map((x) => x.capitals[0]), COUNTRIES.map((x) => x.capitals[0]))
+      : undefined;
     return {
       key: `capital:${c.id}`,
       text: `What is the capital of ${c.name}?`,
       speakPrompt: c.name,
+      speakPromptLang: nameLang,
+      speakAnswerLang: cityLang,
       answer: c.capitals[0],
       accepted: acceptedCapitals(c),
       competitors: ALL_CAPITALS,
-      choices: mode === 'mcq'
-        ? cityChoices(c.capitals[0], acceptedCapitals(c), CITY_DATA.countries[c.id] ?? [], sameCont.map((x) => x.capitals[0]), COUNTRIES.map((x) => x.capitals[0]))
-        : undefined,
+      choices,
+      choiceLangs: choices?.map(() => cityLang),
       mode,
       visual: { kind: 'globe', countryId: c.id },
       fact: c.capitals.length > 1 ? `${c.name} has more than one capital: ${c.capitals.join(', ')}.` : undefined,
     };
   }
+  const choices = mode === 'mcq' ? mcq(c.name, sameCont.map((x) => x.name), COUNTRIES.map((x) => x.name)) : undefined;
   return {
     key: `capitalrev:${c.id}`,
     text: `${c.capitals[0]} is the capital of which country?`,
     speakPrompt: c.capitals[0],
+    speakPromptLang: cityLang,
+    speakAnswerLang: nameLang,
     answer: c.name,
     accepted: acceptedNames(c),
     competitors: ALL_COUNTRY_NAMES,
-    choices: mode === 'mcq' ? mcq(c.name, sameCont.map((x) => x.name), COUNTRIES.map((x) => x.name)) : undefined,
+    choices,
+    choiceLangs: choices?.map(countryLangByName),
     mode,
     visual: { kind: 'globe', countryId: c.id },
   };
@@ -111,14 +131,18 @@ export type FlagDirection = 'flag-to-country' | 'country-to-flag';
 
 export function flagQuestion(c: Country, dir: FlagDirection, mode: 'mcq' | 'type'): Question {
   const sameCont = countriesIn(c.continent);
+  const nameLang = langForCountry(c, 'country');
   if (dir === 'flag-to-country') {
+    const choices = mode === 'mcq' ? mcq(c.name, sameCont.map((x) => x.name), COUNTRIES.map((x) => x.name)) : undefined;
     return {
       key: `flag:${c.id}`,
       text: 'Which country does this flag belong to?',
+      speakAnswerLang: nameLang,
       answer: c.name,
       accepted: acceptedNames(c),
       competitors: ALL_COUNTRY_NAMES,
-      choices: mode === 'mcq' ? mcq(c.name, sameCont.map((x) => x.name), COUNTRIES.map((x) => x.name)) : undefined,
+      choices,
+      choiceLangs: choices?.map(countryLangByName),
       mode,
       visual: { kind: 'flag', iso2: c.iso2 },
     };
@@ -129,6 +153,8 @@ export function flagQuestion(c: Country, dir: FlagDirection, mode: 'mcq' | 'type
     key: `flagrev:${c.id}`,
     text: `Pick the flag of ${c.name}`,
     speakPrompt: c.name,
+    speakPromptLang: nameLang,
+    speakAnswerLang: nameLang,
     answer: c.name,
     accepted: [c.name],
     competitors: [],
@@ -156,16 +182,21 @@ export function mapItems(map: MapKey, continent?: Continent | 'World'): MapItem[
 export function stateCapitalQuestion(region: RegionKey, s: Subdivision, mode: 'mcq' | 'type'): Question {
   const all = SUBDIVISIONS[region];
   const capNames = Array.from(new Set(all.map((x) => x.capital)));
+  const lang = langForSubdivision(region, s.id);
+  const choices = mode === 'mcq'
+    ? cityChoices(s.capital, [s.capital, ...(s.capitalAliases ?? [])], CITY_DATA.states[s.id] ?? [], CITY_DATA.countries[REGION_COUNTRY[region]] ?? [], capNames)
+    : undefined;
   return {
     key: `statecap:${region}:${s.id}`,
     text: `Great! Now, what's the capital of ${s.name}?`,
     speakPrompt: s.name,
+    speakPromptLang: lang,
+    speakAnswerLang: lang,
     answer: s.capital,
     accepted: [s.capital, ...(s.capitalAliases ?? [])],
     competitors: all.flatMap((x) => [x.capital, ...(x.capitalAliases ?? [])]),
-    choices: mode === 'mcq'
-      ? cityChoices(s.capital, [s.capital, ...(s.capitalAliases ?? [])], CITY_DATA.states[s.id] ?? [], CITY_DATA.countries[REGION_COUNTRY[region]] ?? [], capNames)
-      : undefined,
+    choices,
+    choiceLangs: choices?.map(() => lang),
     mode,
     visual: { kind: 'map', map: region, highlight: s.id },
   };
@@ -177,11 +208,14 @@ export function mapQuestion(map: MapKey, item: MapItem, pool: MapItem[], mode: A
     ? stateCapitalQuestion(map, item.capital, mode === 'type' ? 'type' : 'mcq')
     : undefined;
   const competitors = pool.flatMap((p) => p.accepted);
+  const itemLang = map === 'world' ? countryLangByName(item.name) : langForSubdivision(map, item.id);
   if (mode === 'click') {
     return {
       key: `map:${map}:${item.id}`,
       text: `Find ${item.name}`,
       speakPrompt: item.name,
+      speakPromptLang: itemLang,
+      speakAnswerLang: itemLang,
       answer: item.name,
       accepted: item.accepted,
       competitors,
@@ -190,13 +224,17 @@ export function mapQuestion(map: MapKey, item: MapItem, pool: MapItem[], mode: A
       followUp,
     };
   }
+  const choices = mode === 'mcq' ? mcq(item.name, pool.map((p) => p.name), []) : undefined;
+  const subByName = map !== 'world' ? new Map(pool.map((p) => [p.name, p.id])) : null;
   return {
     key: `mapname:${map}:${item.id}`,
     text: `Which ${unit} is highlighted?`,
+    speakAnswerLang: itemLang,
     answer: item.name,
     accepted: item.accepted,
     competitors: map === 'world' ? ALL_COUNTRY_NAMES : competitors,
-    choices: mode === 'mcq' ? mcq(item.name, pool.map((p) => p.name), []) : undefined,
+    choices,
+    choiceLangs: choices?.map((n) => (map === 'world' ? countryLangByName(n) : langForSubdivision(map, subByName?.get(n)))),
     mode,
     visual: { kind: 'map', map, highlight: item.id, continent },
     followUp,
@@ -250,14 +288,17 @@ export function riverQuestion(item: RiverItem, mode: 'mcq' | 'type'): Question {
   const correct = COUNTRY_BY_ID.get(shuffle(r.countries)[0])!;
   const notIn = COUNTRIES.filter((c) => !r.countries.includes(c.id));
   const near = notIn.filter((c) => c.continent === correct.continent).map((c) => c.name);
+  const choices = shuffle([correct.name, ...distractors(correct.name, near, notIn.map((c) => c.name))]);
   return {
     key: `rivercountry:${r.id}`,
     text: `Which of these countries does the ${r.name} flow through?`,
     speakPrompt: r.name,
+    speakAnswerLang: langForCountry(correct, 'country'),
     answer: correct.name,
     accepted: [correct.name],
     competitors: [],
-    choices: shuffle([correct.name, ...distractors(correct.name, near, notIn.map((c) => c.name))]),
+    choices,
+    choiceLangs: choices.map(countryLangByName),
     mode: 'mcq',
     visual: { kind: 'river', riverId: r.id },
     fact: `${fact} (It flows through: ${r.countries.map((id) => COUNTRY_BY_ID.get(id)!.name).join(', ')}.)`,

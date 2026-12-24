@@ -1,8 +1,10 @@
 import { useEffect, useState, type MouseEvent } from 'react';
-import { canSpeak, speak } from '../lib/speech';
+import { canSpeak, langLabel, speak } from '../lib/speech';
 
 interface Props {
   text: string;
+  /** Optional BCP-47 locale (e.g. 'es-MX', 'en-IN', 'fr-CA') for regional pronunciation */
+  lang?: string;
   /** Optional visible text next to the speaker icon */
   label?: string;
   size?: 'sm' | 'md';
@@ -10,12 +12,12 @@ interface Props {
 }
 
 /** Tap-to-pronounce speaker button using the browser's built-in speech synthesis. */
-export default function SpeakButton({ text, label, size = 'md', className = '' }: Props) {
+export default function SpeakButton({ text, lang, label, size = 'md', className = '' }: Props) {
   const [active, setActive] = useState(false);
 
   useEffect(() => {
     setActive(false);
-  }, [text]);
+  }, [text, lang]);
 
   if (!canSpeak() || !text.trim()) return null;
 
@@ -23,16 +25,18 @@ export default function SpeakButton({ text, label, size = 'md', className = '' }
     e.preventDefault();
     e.stopPropagation();
     setActive(true);
-    speak(text, () => setActive(false));
+    speak(text, { lang, onEnd: () => setActive(false) });
   };
+
+  const accent = langLabel(lang);
 
   return (
     <button
       type="button"
       className={`speak-btn ${size} ${active ? 'speaking' : ''} ${className}`.trim()}
       onClick={onClick}
-      aria-label={`Pronounce ${text}`}
-      title={`Hear pronunciation: ${text}`}
+      aria-label={`Pronounce ${text}${accent ? ` (${accent})` : ''}`}
+      title={`Hear pronunciation: ${text}${accent ? ` · ${accent}` : ''}`}
     >
       <span aria-hidden="true">🔊</span>
       {label && <span>{label}</span>}

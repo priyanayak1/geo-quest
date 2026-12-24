@@ -58,14 +58,14 @@ export default function QuizRunner({ title, quizKey, questions, onExit, onRestar
   useEffect(() => {
     startedAt.current = Date.now();
     stopSpeaking();
-    if (autoSpeak && q?.speakPrompt) speak(q.speakPrompt);
-  }, [pos, inFollowUp, autoSpeak, q?.speakPrompt]);
+    if (autoSpeak && q?.speakPrompt) speak(q.speakPrompt, { lang: q.speakPromptLang });
+  }, [pos, inFollowUp, autoSpeak, q?.speakPrompt, q?.speakPromptLang]);
 
   useEffect(() => {
     if (autoSpeak && activeOutcome && q?.answer && q.answer !== q.speakPrompt) {
-      speak(q.answer);
+      speak(q.answer, { lang: q.speakAnswerLang });
     }
-  }, [autoSpeak, activeOutcome, q?.answer, q?.speakPrompt]);
+  }, [autoSpeak, activeOutcome, q?.answer, q?.speakPrompt, q?.speakAnswerLang]);
 
   useEffect(() => () => stopSpeaking(), []);
 
@@ -237,7 +237,7 @@ export default function QuizRunner({ title, quizKey, questions, onExit, onRestar
 
         <div className="question-text" id="question-text">
           <span>{q.text}</span>
-          {q.speakPrompt && <SpeakButton text={q.speakPrompt} />}
+          {q.speakPrompt && <SpeakButton text={q.speakPrompt} lang={q.speakPromptLang} />}
         </div>
 
         {q.mode === 'mcq' && <Choices key={q.key} q={q} outcome={activeOutcome} onPick={(c) => submit({ status: c === q.answer ? 'exact' : 'wrong', given: c })} />}
@@ -294,7 +294,7 @@ function Feedback({ q, o }: { q: Question; o: Outcome }) {
       <div className="feedback good fade-in">
         <span className="big">✅ Correct!</span>
         {q.mode === 'click' && (o.tries ?? 1) > 1 ? `Found it on try ${o.tries}. ` : 'Nice one. '}
-        <SpeakButton text={q.answer} label={q.answer} size="sm" />
+        <SpeakButton text={q.answer} lang={q.speakAnswerLang} label={q.answer} size="sm" />
       </div>
     );
   }
@@ -302,7 +302,7 @@ function Feedback({ q, o }: { q: Question; o: Outcome }) {
     return (
       <div className="feedback close fade-in">
         <span className="big">✅ Accepted!</span>
-        Close enough. It’s spelled <b>{q.answer}</b>. <SpeakButton text={q.answer} size="sm" />
+        Close enough. It’s spelled <b>{q.answer}</b>. <SpeakButton text={q.answer} lang={q.speakAnswerLang} size="sm" />
       </div>
     );
   }
@@ -310,7 +310,7 @@ function Feedback({ q, o }: { q: Question; o: Outcome }) {
     <div className="feedback bad fade-in">
       <span className="big">❌ Not quite</span>
       {o.given ? <>You said <b>{o.given}</b>. </> : null}
-      The answer is <b>{q.answer}</b> <SpeakButton text={q.answer} size="sm" />.{q.mode === 'click' ? ' It’s flashing on the map. Added to your practice list.' : ' We’ll bring this one back soon.'}
+      The answer is <b>{q.answer}</b> <SpeakButton text={q.answer} lang={q.speakAnswerLang} size="sm" />.{q.mode === 'click' ? ' It’s flashing on the map. Added to your practice list.' : ' We’ll bring this one back soon.'}
     </div>
   );
 }
@@ -350,7 +350,7 @@ function Choices({ q, outcome, onPick }: { q: Question; outcome: Outcome | null;
             <button id={`choice-${i + 1}`} className={cls} disabled={!!outcome} onClick={() => onPick(c)} aria-label={c}>
               <span className="key">{i + 1}</span><span className="choice-label">{c}</span>
             </button>
-            <SpeakButton text={c} size="sm" className="choice-speak" />
+            <SpeakButton text={c} lang={q.choiceLangs?.[i]} size="sm" className="choice-speak" />
           </div>
         );
       })}
