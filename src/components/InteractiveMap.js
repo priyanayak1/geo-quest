@@ -111,6 +111,13 @@ export function createInteractiveMap(container, options) {
   hoverPill.className = 'map-hover-pill';
   wrapper.appendChild(hoverPill);
 
+  const resetPill = document.createElement('button');
+  resetPill.type = 'button';
+  resetPill.className = 'map-reset-pill';
+  resetPill.setAttribute('aria-label', 'Reset zoom to full map');
+  resetPill.innerHTML = '&#8634; Reset Zoom';
+  wrapper.appendChild(resetPill);
+
   const controls = document.createElement('div');
   controls.className = 'map-controls';
   controls.innerHTML = `
@@ -357,18 +364,27 @@ export function createInteractiveMap(container, options) {
 
   let currentK = 1;
 
-  // D3 Zoom & Pan
+  // D3 Zoom & Pan (double-click zoom disabled so quick taps/clicks on iPad never zoom unexpectedly)
   const zoom = d3Zoom
     .zoom()
-    .scaleExtent([1, 14])
+    .scaleExtent([1, 8])
     .translateExtent([
       [-120, -80],
       [WIDTH + 120, HEIGHT + 80],
     ])
+    .wheelDelta((event) => {
+      // Gently clamp wheel/trackpad pinch deltas so iPad Magic Keyboard never rockets to max zoom
+      const raw =
+        -event.deltaY *
+        (event.deltaMode === 1 ? 0.05 : event.deltaMode ? 1 : 0.002) *
+        (event.ctrlKey ? 2.5 : 1);
+      return Math.max(-0.35, Math.min(0.35, raw));
+    })
     .on('zoom', (event) => {
       const { transform } = event;
       currentK = transform.k;
       gRoot.attr('transform', transform.toString());
+      resetPill.classList.toggle('visible', currentK > 1.05);
       const scaledR = Math.max(1.5, BASE_DOT_R / Math.pow(currentK, 0.72));
       gDots.selectAll('circle').attr('r', scaledR);
       const scaledPinR = Math.max(2.2, BASE_PIN_R / Math.pow(currentK, 0.68));
@@ -376,7 +392,9 @@ export function createInteractiveMap(container, options) {
       gBeacon.selectAll('circle').attr('r', Math.max(4.5, 11 / Math.pow(currentK, 0.7)));
     });
 
-  svg.call(zoom);
+  svg.call(zoom).on('dblclick.zoom', null);
+  const preventDblClick = (e) => e.preventDefault();
+  svgEl.addEventListener('dblclick', preventDblClick);
 
   function applyStateClass(el, stateName) {
     if (!el) return;
@@ -384,6 +402,7 @@ export function createInteractiveMap(container, options) {
       .classed('state-correct2', stateName === 'correct2')
       .classed('state-wrong', stateName === 'wrong')
       .classed('state-active', stateName === 'active')
+      .classed('state-anchor', stateName === 'anchor')
       .classed('state-hint', stateName === 'hint');
   }
 
@@ -448,12 +467,12 @@ export function createInteractiveMap(container, options) {
       .attr('r', r);
   }
 
-  function focusOn(id, targetScale = 3.2) {
+  function focusOn(id, targetScale = 2.6) {
     const feat = featureById.get(id);
     const pt = getPointForId(id);
     if (!pt) return;
 
-    let k = targetScale;
+    let k = Math.min(3.2, targetScale);
     let cx = pt[0];
     let cy = pt[1];
 
@@ -464,7 +483,7 @@ export function createInteractiveMap(container, options) {
       if (dx > 0 && dy > 0 && dx < WIDTH * 0.75) {
         cx = (x0 + x1) / 2;
         cy = (y0 + y1) / 2;
-        k = Math.max(1.5, Math.min(6, 0.45 / Math.max(dx / WIDTH, dy / HEIGHT)));
+        k = Math.max(1.4, Math.min(3.2, 0.42 / Math.max(dx / WIDTH, dy / HEIGHT)));
       }
     }
 
@@ -480,14 +499,20 @@ export function createInteractiveMap(container, options) {
     svg.call(zoom.transform, d3Zoom.zoomIdentity);
   }
 
+  resetPill.addEventListener('click', (e) => {
+    e.stopPropagation();
+    resetView();
+  });
+
   controls.addEventListener('click', (e) => {
+    e.stopPropagation();
     const btn = e.target.closest('button[data-zoom]');
     if (!btn) return;
     const action = btn.dataset.zoom;
     if (action === 'in') {
-      svg.call(zoom.scaleBy, 1.55);
+      svg.call(zoom.scaleBy, 1.45);
     } else if (action === 'out') {
-      svg.call(zoom.scaleBy, 1 / 1.55);
+      svg.call(zoom.scaleBy, 1 / 1.45);
     } else if (action === 'reset') {
       resetView();
     }
@@ -512,6 +537,7 @@ export function createInteractiveMap(container, options) {
     },
     destroy() {
       window.removeEventListener('keydown', onKeyDown);
+      svgEl.removeEventListener('dblclick', preventDblClick);
       for (const t of flashTimers.values()) clearTimeout(t);
       flashTimers.clear();
     },

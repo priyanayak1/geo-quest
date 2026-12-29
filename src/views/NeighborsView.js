@@ -289,8 +289,8 @@ export function mountNeighborsView(container, { navigate }) {
       nextBtn.style.display = 'none';
 
       activeMap.clearAllStates();
-      activeMap.setFeatureState(anchor.id, 'active');
-      activeMap.focusOn(anchor.id, 3.0);
+      activeMap.setFeatureState(anchor.id, 'anchor');
+      activeMap.focusOn(anchor.id, 2.4);
       renderChips(anchor);
     }
 

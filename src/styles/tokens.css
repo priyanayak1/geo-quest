@@ -40,10 +40,11 @@
   --map-stroke: #a9a18d;
   --map-stroke-context: #cdc7b8;
 
-  --map-correct: #2c8a65;
+  --map-correct: #186a42;
   --map-correct-2: #d8962e;
   --map-wrong: #c84b31;
-  --map-active: #1d5f7a;
+  --map-active: #186a42;
+  --map-anchor: #1d5f7a;
   --map-hint: #d95d39;
 
   /* Typography */
@@ -106,10 +107,11 @@
   --map-stroke: #3b536b;
   --map-stroke-context: #24364a;
 
-  --map-correct: #37b382;
+  --map-correct: #1e7d4c;
   --map-correct-2: #e2a235;
   --map-wrong: #dc5e4c;
-  --map-active: #3da5c8;
+  --map-active: #1e7d4c;
+  --map-anchor: #3da5c8;
   --map-hint: #f0835a;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);

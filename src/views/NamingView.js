@@ -362,9 +362,9 @@ export function mountNamingView(container, { navigate }) {
       nextBtn.style.display = 'none';
 
       activeMap.clearAllStates();
-      activeMap.setFeatureState(target.id, 'active');
+      activeMap.setFeatureState(target.id, 'anchor');
       if (target.needsDot) activeMap.setBeacon(target.id);
-      activeMap.focusOn(target.id, mapContinent === 'World' ? 2.6 : 1.9);
+      activeMap.focusOn(target.id, mapContinent === 'World' ? 2.4 : 1.8);
 
       function finishStep(isCorrect) {
         answered = true;

@@ -557,6 +557,7 @@
   display: block;
   aspect-ratio: 1000 / 550;
   max-height: 68vh;
+  touch-action: none;
 }
 
 .map-graticule {
@@ -641,12 +642,12 @@
   transition: fill 0.16s ease, stroke 0.16s ease;
 }
 
-.overlay-desert-halo:hover {
+.overlay-desert-halo:not(.state-correct):not(.state-correct2):not(.state-wrong):not(.state-hint):hover {
   fill: rgba(214, 154, 58, 0.45);
 }
 
 .overlay-desert-halo.state-correct {
-  fill: rgba(44, 138, 101, 0.35);
+  fill: rgba(24, 106, 66, 0.42);
   stroke: var(--map-correct);
 }
 
@@ -700,13 +701,19 @@
   stroke: #b97d22;
 }
 
-.overlay-pin:hover {
+.overlay-pin:not(.state-correct):not(.state-correct2):not(.state-wrong):not(.state-active):not(.state-hint):not(.state-anchor):hover {
   fill: var(--accent);
   stroke: #ffffff;
 }
 
-.overlay-pin.state-correct {
+.overlay-pin.state-correct,
+.overlay-pin.state-active {
   fill: var(--map-correct);
+  stroke: #ffffff;
+}
+
+.overlay-pin.state-anchor {
+  fill: var(--map-anchor);
   stroke: #ffffff;
 }
 
@@ -721,27 +728,37 @@
   stroke: #ffffff;
 }
 
-.map-feature.interactive:hover {
+.map-feature.interactive:not(.state-correct):not(.state-correct2):not(.state-wrong):not(.state-active):not(.state-hint):not(.state-anchor):hover {
   fill: var(--map-land-hover);
 }
 
-.map-feature.state-correct {
+.map-feature.state-correct,
+.map-feature.interactive.state-correct:hover {
   fill: var(--map-correct);
 }
 
-.map-feature.state-correct2 {
+.map-feature.state-correct2,
+.map-feature.interactive.state-correct2:hover {
   fill: var(--map-correct-2);
 }
 
-.map-feature.state-wrong {
+.map-feature.state-wrong,
+.map-feature.interactive.state-wrong:hover {
   fill: var(--map-wrong);
 }
 
-.map-feature.state-active {
+.map-feature.state-active,
+.map-feature.interactive.state-active:hover {
   fill: var(--map-active);
 }
 
-.map-feature.state-hint {
+.map-feature.state-anchor,
+.map-feature.interactive.state-anchor:hover {
+  fill: var(--map-anchor);
+}
+
+.map-feature.state-hint,
+.map-feature.interactive.state-hint:hover {
   fill: var(--map-hint);
 }
 
@@ -754,31 +771,42 @@
   transition: fill 0.14s ease, stroke 0.14s ease;
 }
 
-.map-dot:hover {
+.map-dot:not(.state-correct):not(.state-correct2):not(.state-wrong):not(.state-active):not(.state-hint):not(.state-anchor):hover {
   fill: var(--accent);
 }
 
-.map-dot.state-correct {
+.map-dot.state-correct,
+.map-dot.state-correct:hover {
   fill: var(--map-correct);
   stroke: #ffffff;
 }
 
-.map-dot.state-correct2 {
+.map-dot.state-correct2,
+.map-dot.state-correct2:hover {
   fill: var(--map-correct-2);
   stroke: #ffffff;
 }
 
-.map-dot.state-wrong {
+.map-dot.state-wrong,
+.map-dot.state-wrong:hover {
   fill: var(--map-wrong);
   stroke: #ffffff;
 }
 
-.map-dot.state-active {
+.map-dot.state-active,
+.map-dot.state-active:hover {
   fill: var(--map-active);
   stroke: #ffffff;
 }
 
-.map-dot.state-hint {
+.map-dot.state-anchor,
+.map-dot.state-anchor:hover {
+  fill: var(--map-anchor);
+  stroke: #ffffff;
+}
+
+.map-dot.state-hint,
+.map-dot.state-hint:hover {
   fill: var(--map-hint);
   stroke: #ffffff;
 }
@@ -800,28 +828,58 @@
   bottom: 14px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
   z-index: 5;
 }
 
 .map-ctrl-btn {
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
   color: var(--ink);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 1.15rem;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: var(--shadow-sm);
   backdrop-filter: blur(6px);
+  touch-action: manipulation;
 }
 
 .map-ctrl-btn:hover {
   background: var(--surface);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.map-reset-pill {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 5;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(6px);
+  touch-action: manipulation;
+}
+
+.map-reset-pill.visible {
+  display: inline-flex;
+}
+
+.map-reset-pill:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
