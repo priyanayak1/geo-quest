@@ -34,7 +34,7 @@ const initial = () => ({
   best: {},
   krillionDaily: {},
   krillionPacks: {},
-  settings: { theme: 'light', sound: true, autoSpeak: false, sessionSize: 15, order: 'smart' },
+  settings: { theme: 'light', sound: true, autoSpeak: false, sessionSize: 15, order: 'smart', mapStyle: 'satellite' },
 });
 
 export const PERSISTED_KEYS = Object.keys(initial());

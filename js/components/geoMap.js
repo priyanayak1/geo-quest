@@ -1,9 +1,11 @@
-import { geoAlbersUsa, geoConicConformal, geoMercator, geoNaturalEarth1, geoPath, geoGraticule10, geoArea } from 'd3-geo';
+import { geoMercator, geoPath, geoGraticule10, geoArea } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom as d3zoom, zoomIdentity } from 'd3-zoom';
 import { loadGeo } from '../lib/geo.js';
 import { h } from '../lib/dom.js';
 import { COUNTRY_BY_ID } from '../data/countries.js';
+import { store } from '../store/progress.js';
+import { createTileLayer, TILE_ATTRIBUTION } from './tiles.js';
 
 /**
  * Interactive SVG map with zoom/pan (mouse, wheel, pinch), highlights and tap-to-answer.
@@ -72,39 +74,49 @@ function heightFor(o) {
   return HEIGHT.world;
 }
 
-function makeProjection(o, H, features, river) {
+/** Longitude rotation per country map, so nothing is split by the antimeridian (Alaska's Aleutians). */
+const MAP_ROT = { us: 100, ca: 96, mx: 102, in: -80 };
+
+/**
+ * Every map uses Web Mercator (like Google Maps) so satellite tiles line up with the borders.
+ * Returns { proj, rot, H }: the drawing height follows the area's real shape.
+ */
+function makeProjection(o, features, river) {
   const pad = 14;
-  const extent = [[pad, pad], [W - pad, H - pad]];
-  const fc = { type: 'FeatureCollection', features };
-  switch (o.map) {
-    case 'us':
-      return geoAlbersUsa().fitExtent(extent, fc);
-    case 'ca':
-      return geoConicConformal().rotate([96, 0]).parallels([49, 77]).fitExtent(extent, fc);
-    case 'mx':
-    case 'in':
-      return geoMercator().fitExtent(extent, fc);
-    default: {
-      if (o.fitIds && o.fitIds.length) {
-        const pts = o.fitIds.map((id) => COUNTRY_BY_ID.get(id)).filter(Boolean).map((c) => [c.latlng[1], c.latlng[0]]);
-        const xs = pts.map((p) => p[0]);
-        const ys = pts.map((p) => p[1]);
-        const spanX = Math.max(...xs) - Math.min(...xs);
-        const spanY = Math.max(...ys) - Math.min(...ys);
-        const padX = Math.max(8, spanX * 0.35);
-        const padY = Math.max(6, spanY * 0.35);
-        const box = [Math.min(...xs) - padX, Math.min(...ys) - padY, Math.max(...xs) + padX, Math.max(...ys) + padY];
-        return geoNaturalEarth1().rotate([-(box[0] + box[2]) / 2, 0]).fitExtent(extent, boxGeo(box));
-      }
-      if (river) return geoNaturalEarth1().fitExtent([[70, 50], [W - 70, H - 50]], river);
-      if (o.continent && o.continent !== 'World') {
-        const cb = CONTINENT_BOX[o.continent];
-        return geoNaturalEarth1().rotate([cb.rotate ?? 0, 0]).fitExtent(extent, boxGeo(cb.box));
-      }
-      const noAnt = { type: 'FeatureCollection', features: features.filter((f) => f.id !== 'x-010') };
-      return geoNaturalEarth1().fitExtent(extent, noAnt);
-    }
+  let rot = 0;
+  let fit;
+  if (o.map !== 'world') {
+    rot = MAP_ROT[o.map] ?? 0;
+    fit = { type: 'FeatureCollection', features };
+  } else if (o.fitIds && o.fitIds.length) {
+    const pts = o.fitIds.map((id) => COUNTRY_BY_ID.get(id)).filter(Boolean).map((c) => [c.latlng[1], c.latlng[0]]);
+    const xs = pts.map((p) => p[0]);
+    const ys = pts.map((p) => p[1]);
+    const spanX = Math.max(...xs) - Math.min(...xs);
+    const spanY = Math.max(...ys) - Math.min(...ys);
+    const padX = Math.max(8, spanX * 0.35);
+    const padY = Math.max(6, spanY * 0.35);
+    const box = [Math.min(...xs) - padX, Math.max(-70, Math.min(...ys) - padY), Math.max(...xs) + padX, Math.min(80, Math.max(...ys) + padY)];
+    rot = -(box[0] + box[2]) / 2;
+    fit = boxGeo(box);
+  } else if (river) {
+    fit = river;
+    const b = geoPath().bounds(river);
+    rot = -(b[0][0] + b[1][0]) / 2;
+  } else if (o.continent && o.continent !== 'World') {
+    const cb = CONTINENT_BOX[o.continent];
+    rot = cb.rotate ?? -(cb.box[0] + cb.box[2]) / 2;
+    fit = boxGeo(cb.box);
+  } else {
+    fit = boxGeo([-180, -57, 180, 78]);
   }
+  const p = geoMercator().rotate([rot, 0]).fitWidth(W - 2 * pad, fit);
+  const b = geoPath(p).bounds(fit);
+  // Rivers and route maps sit above a question card, so keep them landscape-ish
+  const maxH = river || o.fitIds?.length ? 560 : 1100;
+  const H = Math.round(Math.max(380, Math.min(maxH, b[1][1] - b[0][1] + 2 * pad)));
+  p.fitExtent([[pad, pad], [W - pad, H - pad]], fit);
+  return { proj: p, rot, H };
 }
 
 const structuralKey = (o) => [o.map, o.continent ?? '', o.riverId ?? '', (o.fitIds ?? []).join(',')].join('|');
@@ -121,6 +133,7 @@ export function createGeoMap(initial) {
   let rafPending = false;
 
   const g = h('g');
+  const tiles = createTileLayer({ onStatus: (ok) => el.classList.toggle('tiles-failed', !ok) });
   const svg = h('svg', { class: 'geo-map', role: 'img', 'aria-label': o.label ?? 'Map', viewBox: `0 0 ${W} ${heightFor(o)}` }, g);
   const loading = h('div', { class: 'map-loading' }, h('span', { class: 'muted' }, 'Loading map… 🗺️'));
   const hint = h('div', { class: 'map-hint', 'aria-live': 'polite' });
@@ -131,19 +144,51 @@ export function createGeoMap(initial) {
     h('button', { type: 'button', 'aria-label': 'Zoom out', onclick: () => zoomBy(1 / 1.8) }, '−'),
     h('button', { type: 'button', 'aria-label': 'Reset zoom', onclick: () => resetZoom() }, '⟲'),
   );
-  const el = h('div', { class: 'geo-map-wrap' }, svg, loading, hint, tools);
+  const styleBtn = h('button', { type: 'button', class: 'style-btn', onclick: () => store.updateSettings({ mapStyle: satellite() ? 'color' : 'satellite' }) });
+  tools.prepend(styleBtn);
+  const attribution = h('div', { class: 'map-attrib' }, TILE_ATTRIBUTION);
+  const el = h('div', { class: 'geo-map-wrap' }, svg, loading, hint, tools, attribution);
+  const satellite = () => (store.state.settings.mapStyle ?? 'satellite') === 'satellite';
+  let lastT = zoomIdentity;
+  function syncStyle() {
+    const sat = satellite();
+    el.classList.toggle('sat', sat);
+    styleBtn.textContent = sat ? '🎨' : '🛰️';
+    styleBtn.setAttribute('aria-label', sat ? 'Switch to colourful map' : 'Switch to satellite map');
+    styleBtn.title = styleBtn.getAttribute('aria-label');
+    renderTiles();
+  }
+  const unsubStore = store.subscribe(syncStyle);
+  function viewInfo() {
+    const r = svg.getBoundingClientRect();
+    const H = built?.H ?? heightFor(o);
+    if (!r.width || !r.height) return null;
+    const sc = Math.min(r.width / W, r.height / H);
+    const ox = (r.width - W * sc) / 2;
+    const oy = (r.height - H * sc) / 2;
+    return { sc, view: [-ox / sc, -oy / sc, (r.width - ox) / sc, (r.height - oy) / sc] };
+  }
+  function renderTiles() {
+    if (!built || !satellite()) return;
+    const v = viewInfo();
+    if (v) tiles.render(lastT, v.view, v.sc);
+  }
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => renderTiles()) : null;
+  ro?.observe(svg);
 
   const z = d3zoom()
-    .scaleExtent([1, 24])
+    .scaleExtent([1, 4096])
     .clickDistance(8)
     .on('zoom', (e) => {
       g.setAttribute('transform', e.transform.toString());
       k = e.transform.k;
+      lastT = e.transform;
       if (!rafPending) {
         rafPending = true;
         requestAnimationFrame(() => {
           rafPending = false;
           rescale();
+          renderTiles();
         });
       }
     });
@@ -202,8 +247,6 @@ export function createGeoMap(initial) {
   async function build() {
     const token = ++buildToken;
     const key = structuralKey(o);
-    const H = heightFor(o);
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     loading.hidden = false;
     let features;
     let rivers = null;
@@ -216,7 +259,9 @@ export function createGeoMap(initial) {
     }
     if (token !== buildToken) return;
     const river = o.riverId ? rivers?.find((r) => r.id === o.riverId) : undefined;
-    const proj = makeProjection(o, H, features, river);
+    const { proj, rot, H } = makeProjection(o, features, river);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    tiles.setProjection(proj, rot);
     const path = geoPath(proj);
     const units = new Map();
     const addUnit = (id, node) => {
@@ -225,6 +270,7 @@ export function createGeoMap(initial) {
       else units.set(id, [node]);
     };
     const frag = document.createDocumentFragment();
+    frag.append(tiles.el);
     if (o.map === 'world') frag.append(h('path', { class: 'graticule', d: path(geoGraticule10()) }));
 
     const smallIds = new Set();
@@ -232,6 +278,7 @@ export function createGeoMap(initial) {
       const d = path(f);
       if (!d) continue;
       if (o.map === 'world' && geoArea(f) < 0.00012) smallIds.add(f.id);
+      if (f.id === 'x-010') continue; // Antarctica: stretched to infinity in Mercator, the imagery shows it
       const p = h('path', { d, 'data-id': f.id });
       p.__colorIdx = f.colorIdx;
       addUnit(f.id, p);
@@ -310,6 +357,7 @@ export function createGeoMap(initial) {
     drawLabels();
     applyFocus(true);
     rescale();
+    syncStyle();
   }
 
   function applyClasses() {
@@ -387,6 +435,7 @@ export function createGeoMap(initial) {
       }
     }
     z.translateExtent([[-W * 0.25, -H * 0.25], [W * 1.25, H * 1.25]]);
+    lastT = target;
     select(svg).call(z.transform, target);
   }
 
@@ -412,6 +461,8 @@ export function createGeoMap(initial) {
       buildToken++;
       clearTimeout(hintTimer);
       select(svg).on('.zoom', null);
+      unsubStore();
+      ro?.disconnect();
       el.remove();
     },
   };

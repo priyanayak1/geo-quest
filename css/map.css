@@ -49,13 +49,13 @@
   max-height: calc(100dvh - var(--topbar-h) - var(--tabbar-h) - 210px);
   min-height: 200px;
 }
-.quiz .geo-map { max-height: calc(100dvh - var(--topbar-h) - var(--tabbar-h) - 250px); }
+.quiz .geo-map { max-height: min(42dvh, calc(100dvh - var(--topbar-h) - var(--tabbar-h) - 330px)); }
 .geo-map circle.micro.context { display: none; }
 .map-loading { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .map-loading[hidden] { display: none; }
 /* zoom controls: a compact pill in the bottom-right corner (over the sea, not the land) */
 .map-tools {
-  position: absolute; right: 8px; bottom: 8px; display: flex; gap: 4px; padding: 4px;
+  position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 2px; padding: 3px;
   background: color-mix(in srgb, var(--surface) 88%, transparent); border-radius: 16px; box-shadow: var(--shadow-s);
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
@@ -75,5 +75,26 @@
 @media (min-width: 960px) {
   .geo-map { max-height: calc(100dvh - var(--topbar-h) - 120px); }
   .quiz .geo-map { max-height: calc(100dvh - var(--topbar-h) - 150px); }
-  .map-tools { flex-direction: column; right: 12px; bottom: auto; top: 12px; }
+  .map-tools { right: 12px; top: 12px; gap: 4px; padding: 4px; }
 }
+
+/* ===== Satellite mode: real imagery underneath, borders + a light colour tint on top ===== */
+.geo-map .tile-layer { display: none; }
+.geo-map .tile-layer image { opacity: 0; transition: opacity 0.35s; }
+.geo-map .tile-layer image.in { opacity: 1; }
+.map-attrib { display: none; position: absolute; left: 8px; bottom: 6px; font-size: 0.62rem; color: white; text-shadow: 0 1px 2px black; opacity: 0.85; pointer-events: none; max-width: calc(100% - 80px); }
+.geo-map-wrap.sat:not(.tiles-failed) .map-attrib { display: block; }
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map { background: hsl(210 45% 14%); }
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map .tile-layer { display: inline; }
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map path.graticule { display: none; }
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map path.land { fill-opacity: 0.3; stroke: hsl(0 0% 100% / 0.9); stroke-width: 0.9; }
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map path.land.context { fill-opacity: 0; stroke: hsl(0 0% 100% / 0.45); stroke-width: 0.6; }
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map.clickable path.land.unit:hover { fill-opacity: 0.55; filter: none; stroke: white; stroke-width: 2; }
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map path.land.hl,
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map path.land.ok,
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map path.land.miss,
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map path.land.done { fill-opacity: 0.72; stroke: white; stroke-width: 1.6; }
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map path.land.reveal { fill-opacity: 0.8; stroke: white; stroke-width: 2; }
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map circle.ring { fill: hsl(0 0% 100% / 0.12); stroke: white; }
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map path.river { stroke: hsl(195 100% 70% / 0.55); }
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map path.river.hl { stroke: hsl(190 100% 60%); }
