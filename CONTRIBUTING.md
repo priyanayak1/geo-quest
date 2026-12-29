@@ -51,7 +51,9 @@ npm run build    # production build into dist/
 Never rename an existing prefix: it would wipe people's progress.
 
 ## Adding a region map
-Run `node scripts/prep_regions.mjs <id>`, add the units to `js/data/subdivisions.js` (names, capitals, aliases, accent), add a rotation in `MAP_ROT` in `geoMap.js`, then run `npm test`. The regions test checks that shapes and data match.
+1. **Shapes:** put a TopoJSON file at `public/geo/<key>.json` with one object called `units` and ISO 3166-2 ids (e.g. `BR-SP`). The 7 GeoAtlas maps (`br au cn de es jp pr`) are already converted by `scripts/prep_regions.mjs`, and their names, aliases and label points are in `js/data/regionUnits.json`.
+2. **Register it:** add an entry to `REGIONS` in `js/data/subdivisions.js` (`country`, `unitLabel`, `unitPlural`, `rot`, `lang`, emoji, colour) and list its units with capitals in `SUBDIVISIONS`.
+3. **Check:** run `npm test`. `tests/regions.test.js` fails if a unit has no shape or no capital. The map, capitals, Progress and pronunciation then pick it up automatically.
 
 ## Phone checklist (every UI PR)
 - Check at **390px wide** and on desktop.

@@ -1,8 +1,15 @@
+/**
+ * Country maps with states/provinces. Adding a map = an entry here + its units in SUBDIVISIONS
+ * + public/geo/<key>.json (see CONTRIBUTING.md → "Adding a region map").
+ *   country: ISO-3 of the country (for city distractors)   unitLabel/unitPlural: shown in questions
+ *   rot: longitude rotation for the Mercator map (keeps the country from being split at 180°)
+ *   lang: accent used to pronounce place names
+ */
 export const REGIONS = {
-  us: { key: 'us', name: 'United States', unitLabel: 'state', emoji: '🗽', flag: 'us', color: '#3b82f6', projection: 'albersUsa' },
-  mx: { key: 'mx', name: 'Mexico', unitLabel: 'state', emoji: '🌮', flag: 'mx', color: '#16a34a', projection: 'mercator' },
-  ca: { key: 'ca', name: 'Canada', unitLabel: 'province/territory', emoji: '🍁', flag: 'ca', color: '#dc2626', projection: 'mercator' },
-  in: { key: 'in', name: 'India', unitLabel: 'state/territory', emoji: '🐘', flag: 'in', color: '#f97316', projection: 'mercator' },
+  us: { key: 'us', name: 'United States', country: 'USA', unitLabel: 'state', unitPlural: 'states', emoji: '🗽', flag: 'us', color: '#3b82f6', rot: 100, lang: 'en-US' },
+  mx: { key: 'mx', name: 'Mexico', country: 'MEX', unitLabel: 'state', unitPlural: 'states', emoji: '🌮', flag: 'mx', color: '#16a34a', rot: 102, lang: 'es-MX' },
+  ca: { key: 'ca', name: 'Canada', country: 'CAN', unitLabel: 'province/territory', unitPlural: 'provinces & territories', emoji: '🍁', flag: 'ca', color: '#dc2626', rot: 96, lang: 'en-CA' },
+  in: { key: 'in', name: 'India', country: 'IND', unitLabel: 'state/territory', unitPlural: 'states & territories', emoji: '🐘', flag: 'in', color: '#f97316', rot: -80, lang: 'en-IN' },
 };
 
 const s = (id, name, capital, capitalAliases, aliases) => ({
