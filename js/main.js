@@ -1,0 +1,83 @@
+import { startRouter } from './router.js';
+import { store } from './store/progress.js';
+import { h, mount } from './lib/dom.js';
+
+/** Every destination, grouped the way the phone tab bar groups them. */
+export const NAV = {
+  learn: [
+    { to: '/capitals', emoji: '🏛️', label: 'Capitals' },
+    { to: '/map', emoji: '🗺️', label: 'Maps' },
+    { to: '/flags', emoji: '🚩', label: 'Flags' },
+    { to: '/rivers', emoji: '🌊', label: 'Rivers' },
+    { to: '/review', emoji: '🧠', label: 'Review' },
+  ],
+  play: [
+    { to: '/krillion', emoji: '🦐', label: 'Krillion' },
+    { to: '/atlas', emoji: '🔤', label: 'Atlas Duel' },
+    { to: '/hop', emoji: '🧭', label: 'Country Hop' },
+  ],
+};
+
+const DESKTOP = [...NAV.learn.filter((n) => n.to !== '/review'), ...NAV.play, { to: '/progress', emoji: '📈', label: 'Me' }];
+const TABS = [
+  { id: 'home', emoji: '🏠', label: 'Home', to: '/' },
+  { id: 'learn', emoji: '📚', label: 'Learn', sheet: 'learn' },
+  { id: 'play', emoji: '🎮', label: 'Play', sheet: 'play' },
+  { id: 'me', emoji: '📈', label: 'Me', to: '/progress' },
+];
+
+const desktopNav = document.getElementById('desktop-nav');
+const tabbar = document.getElementById('tabbar');
+const sheet = document.getElementById('sheet');
+const backdrop = document.getElementById('sheet-backdrop');
+
+mount(desktopNav, DESKTOP.map((n) => h('a', { href: `#${n.to}`, 'data-to': n.to }, `${n.emoji} ${n.label}`)));
+mount(tabbar, TABS.map((t) =>
+  t.to
+    ? h('a', { href: `#${t.to}`, class: 'tab', 'data-tab': t.id }, h('span', { class: 'tab-emoji' }, t.emoji), h('span', null, t.label))
+    : h('button', { type: 'button', class: 'tab', 'data-tab': t.id, 'aria-haspopup': 'dialog', onclick: () => openSheet(t.sheet) }, h('span', { class: 'tab-emoji' }, t.emoji), h('span', null, t.label)),
+));
+
+function openSheet(which) {
+  document.getElementById('sheet-title').textContent = which === 'learn' ? 'Learn 📚' : 'Play 🎮';
+  mount(document.getElementById('sheet-grid'), NAV[which].map((n) =>
+    h('a', { href: `#${n.to}`, class: 'sheet-item', onclick: closeSheet }, h('span', { class: 'sheet-emoji' }, n.emoji), h('span', null, n.label))));
+  sheet.hidden = false;
+  backdrop.hidden = false;
+  requestAnimationFrame(() => document.body.classList.add('sheet-open'));
+  sheet.querySelector('a')?.focus({ preventScroll: true });
+}
+function closeSheet() {
+  document.body.classList.remove('sheet-open');
+  setTimeout(() => {
+    sheet.hidden = true;
+    backdrop.hidden = true;
+  }, 200);
+}
+backdrop.addEventListener('click', closeSheet);
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !sheet.hidden) closeSheet();
+});
+
+// header stats + theme
+function syncShell(s) {
+  document.documentElement.dataset.theme = s.settings.theme;
+  document.getElementById('stat-streak').textContent = `🔥 ${s.streakDays}`;
+  document.getElementById('stat-xp').textContent = `⚡ ${s.xp}`;
+  document.getElementById('theme-toggle').textContent = s.settings.theme === 'dark' ? '☀️' : '🌙';
+}
+document.getElementById('theme-toggle').addEventListener('click', () =>
+  store.updateSettings({ theme: store.state.settings.theme === 'dark' ? 'light' : 'dark' }));
+syncShell(store.state);
+store.subscribe(syncShell);
+
+startRouter(document.getElementById('app'), (path, route) => {
+  for (const a of desktopNav.querySelectorAll('a')) a.classList.toggle('active', path.startsWith(a.dataset.to));
+  for (const t of tabbar.querySelectorAll('.tab')) t.classList.toggle('active', t.dataset.tab === route.group);
+  if (!sheet.hidden) closeSheet();
+});
+
+// Offline support + "install as an app" (production builds only).
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {}));
+}

@@ -1,0 +1,80 @@
+/* ===== Country Hop (mobile-first) ===== */
+
+/* Layout: map card + play card. minmax(0, …) so the SVG map can never push the grid wider than the screen. */
+.hop-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+.hop-layout > .card { min-width: 0; }
+.hop-layout .visual-card { grid-area: auto; }
+@media (min-width: 960px) {
+  .hop-layout { grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr); gap: 22px; }
+}
+
+/* ----- Map ----- */
+.hop-map { container-type: inline-size; container-name: hopmap; }
+.hop-map .geo-map-wrap, .hop-map .geo-map { max-width: 100%; }
+.hop-legend { padding: 12px 8px 4px; gap: 6px 14px; }
+/* geoMap sizes labels in map units (tiny on a phone); scale them up on narrow maps so they stay readable.
+   `scale` multiplies the zoom-dependent inline font-size, so zooming still shrinks them as expected. */
+.hop-map .geo-map text.map-text {
+  transform-box: fill-box; transform-origin: center;
+  stroke-width: 5px;
+}
+@container hopmap (max-width: 720px) { .geo-map text.map-text { scale: 1.5; } }
+@container hopmap (max-width: 480px) { .geo-map text.map-text { scale: 2; } }
+.hop-map .geo-map text.map-text.start { fill: var(--ocean-deep); }
+.hop-map .geo-map text.map-text.end { fill: var(--grape); }
+
+/* ----- Route header: [Start] → n in between → [Destination] ----- */
+.hop-card { container-type: inline-size; container-name: hopcard; }
+.hop-route {
+  display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 6px; text-align: center;
+}
+.hop-end {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; max-width: 100%; min-height: var(--tap);
+  padding: 4px 6px 4px 16px; border-radius: 999px; color: white;
+  font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; line-height: 1.2;
+}
+.hop-end-name { min-width: 0; overflow-wrap: anywhere; }
+.hop-end:not(:has(.speak-btn)) { padding-right: 16px; }
+.hop-end.start { background: var(--ocean); }
+.hop-end.end { background: var(--grape); }
+.hop-end .speak-btn { background: hsl(0 0% 100% / 0.22); color: white; flex-shrink: 0; }
+.hop-end .speak-btn:hover { background: hsl(0 0% 100% / 0.34); }
+.hop-arrow {
+  display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--ink-3); font-size: 0.9rem; line-height: 1.2;
+}
+/* narrow: stacked, with a down arrow */
+.hop-arrow .arr:first-child::before { content: '↓'; }
+.hop-arrow .arr:last-child::before { content: '↓'; }
+.hop-arrow .arr { font-size: 1.1rem; }
+/* wide enough: one row, start | arrow | destination */
+@container hopcard (min-width: 520px) {
+  .hop-route { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; }
+  .hop-route .hop-end.start { justify-self: end; }
+  .hop-route .hop-end.end { justify-self: start; }
+  .hop-arrow { flex-direction: column; gap: 0; max-width: 9em; }
+  .hop-arrow .arr:first-child { display: none; }
+  .hop-arrow .arr:last-child::before { content: '→'; }
+  .hop-arrow .arr { font-size: 1.4rem; line-height: 1; order: 2; }
+}
+
+/* ----- Play area ----- */
+.hop-question { margin-top: 18px; }
+.hop-form { width: 100%; }
+.hop-form .type-input { font-size: max(16px, 1.1rem); }
+.hop-form .btn { flex-shrink: 0; min-width: 64px; min-height: 52px; }
+.hop-info { margin: 10px 0 0; }
+.hop-actions { margin-top: 16px; }
+.hop-actions .btn { min-height: var(--tap); }
+.hop-result { margin-top: 18px; }
+.hop-chain { margin-top: 18px; }
+.hop-chain .chain-item { overflow-wrap: anywhere; }
+.hop-level { margin-top: 22px; }
+.hop-play[hidden], .hop-result[hidden], .hop-chain[hidden] { display: none; }
+
+/* .chain / .chain-item are Atlas Duel styles; repeated here so this view works on its own */
+.chain { display: flex; flex-wrap: wrap; gap: 8px; }
+.chain-item { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; font-weight: 800; font-size: 0.92rem; background: var(--surface-2); }
+
+@media (max-width: 559px) {
+  .hop-actions .btn { flex: 1 1 auto; }
+}

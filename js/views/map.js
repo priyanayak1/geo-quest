@@ -1,0 +1,80 @@
+import { h, mount } from '../lib/dom.js';
+import { CONTINENTS, CONTINENT_META } from '../data/countries.js';
+import { REGIONS } from '../data/subdivisions.js';
+import { mapItems, mapQuestion } from '../engine/quizBuilder.js';
+import { isLearned, isMastered } from '../engine/srs.js';
+import { store } from '../store/progress.js';
+import { quizSession } from '../lib/session.js';
+import { createGeoMap } from '../components/geoMap.js';
+import { optionGroup, pageHead, sizeAndOrder, startBar } from '../components/ui.js';
+
+const LEARNED_FILL = 'color-mix(in srgb, var(--good) 30%, var(--land))';
+const MASTERED_FILL = 'color-mix(in srgb, var(--good) 75%, var(--land))';
+
+/** Map quiz: find countries / states on the map, or name the highlighted one. */
+export default function render(root) {
+  let map = 'world';
+  let scope = 'World';
+  let mode = 'click';
+  let capitals = true;
+  let preview = null;
+
+  const session = quizSession(root, showSetup);
+  const continent = () => (map === 'world' ? scope : undefined);
+  const build = () => {
+    const items = mapItems(map, continent());
+    return items.map((it) => mapQuestion(map, it, items, mode, capitals, continent()));
+  };
+
+  function showSetup() {
+    const items = mapItems(map, continent());
+    const prefix = mode === 'click' ? `map:${map}:` : `mapname:${map}:`;
+    const cards = store.state.cards;
+    const fills = {};
+    for (const it of items) {
+      const c = cards[prefix + it.id];
+      if (isMastered(c)) fills[it.id] = MASTERED_FILL;
+      else if (isLearned(c)) fills[it.id] = LEARNED_FILL;
+    }
+    const mastered = items.filter((it) => isMastered(cards[prefix + it.id])).length;
+    const learned = items.filter((it) => isLearned(cards[prefix + it.id])).length;
+    const label = map === 'world' ? (scope === 'World' ? 'World' : scope) : REGIONS[map].name;
+    const unit = map === 'world' ? 'countries' : REGIONS[map].unitLabel === 'state' ? 'states' : 'states & territories';
+
+    const opts = { map, continent: continent(), fills, label: `${label} preview` };
+    if (preview) preview.update(opts);
+    else preview = createGeoMap(opts);
+
+    const set = (fn) => (v) => (fn(v), showSetup());
+    mount(root, h('div', { class: 'fade-in' },
+      pageHead({ emoji: '🗺️', color: 'var(--leaf-soft)', title: 'Map Quiz', sub: 'Find countries, states and provinces on the map. Then name their capitals!' }),
+      h('div', { class: 'setup' },
+        h('div', { class: 'card' },
+          optionGroup({ id: 'map', title: 'Map', value: map, onChange: set((v) => (map = v)),
+            options: [{ value: 'world', label: '🌍 World' }, ...Object.keys(REGIONS).map((k) => ({ value: k, label: `${REGIONS[k].emoji} ${REGIONS[k].name}` }))] }),
+          map === 'world' ? optionGroup({ id: 'continent', title: 'Zoom to', value: scope, onChange: set((v) => (scope = v)),
+            options: [{ value: 'World', label: 'Whole world' }, ...CONTINENTS.map((c) => ({ value: c, label: `${CONTINENT_META[c].emoji} ${c}` }))] }) : null,
+          optionGroup({ id: 'mode', title: 'How to answer', value: mode, onChange: set((v) => (mode = v)),
+            options: [{ value: 'click', label: '👆 Find it on the map' }, { value: 'mcq', label: '🔘 Name it (choices)' }, { value: 'type', label: '⌨️ Name it (type)' }] }),
+          map !== 'world' ? optionGroup({ id: 'capitals', title: 'Capital bonus round', value: capitals ? 'on' : 'off', onChange: set((v) => (capitals = v === 'on')),
+            options: [{ value: 'on', label: '🏛️ Ask the capital after each one' }, { value: 'off', label: 'Locations only' }] }) : null,
+          sizeAndOrder(showSetup),
+          startBar('Start quiz 🚀', () => {
+            preview?.destroy();
+            preview = null;
+            session.start({ title: `${label} map`, quizKey: `map:${map}:${scope}:${mode}`, build });
+          })),
+        h('div', { class: 'card soft visual-card' },
+          preview.el,
+          h('p', { class: 'muted map-stats' },
+            h('b', null, items.length), ` ${unit} · `,
+            h('span', { style: { color: LEARNED_FILL } }, '■'), ` ${learned} learned · `,
+            h('span', { style: { color: 'var(--good)' } }, '■'), ` ${mastered} mastered`)))));
+  }
+
+  showSetup();
+  return () => {
+    session.dispose();
+    preview?.destroy();
+  };
+}

@@ -1,4 +1,4 @@
-// One-off data prep: builds src/data/countries.json and public/geo/world.json
+// One-off data prep: builds js/data/countries.json and public/geo/world.json
 // from the `world-countries` and `world-atlas` packages.
 // Usage: node scripts/prep_countries.mjs
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -60,8 +60,8 @@ const countries = list
   })
   .sort((a, b) => a.name.localeCompare(b.name));
 
-mkdirSync('src/data', { recursive: true });
-writeFileSync('src/data/countries.json', JSON.stringify(countries, null, 1));
+mkdirSync('js/data', { recursive: true });
+writeFileSync('js/data/countries.json', JSON.stringify(countries, null, 1));
 
 // Re-key world-atlas geometries by ISO alpha-3 so the app can match them directly.
 const byNum = new Map(list.filter((c) => c.ccn3).map((c) => [c.ccn3, c.cca3]));

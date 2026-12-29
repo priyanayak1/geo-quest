@@ -1,0 +1,59 @@
+/* ===== Home ===== */
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: center; margin-bottom: 32px; }
+.hero h1 { margin: 0 0 10px; }
+.hero h1 .wave { display: inline-block; animation: wave 2.6s ease-in-out infinite; transform-origin: 70% 70%; }
+@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20% { transform: rotate(-8deg); } }
+.hero-lead { font-size: 1.15rem; color: var(--ink-2); max-width: 520px; }
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-globe { display: grid; place-items: center; gap: 8px; position: relative; min-width: 0; }
+.hero-globe .globe { width: 100%; aspect-ratio: 1; }
+.hero-stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 12px; margin-top: 22px; }
+.hero-stat { background: var(--surface); border-radius: var(--radius); padding: 12px 18px; box-shadow: var(--shadow-s); }
+.hero-stat b { font-family: var(--font-display); font-size: 1.6rem; display: block; line-height: 1.1; white-space: nowrap; }
+.hero-stat span { font-size: 0.78rem; color: var(--ink-3); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.quiz-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+.quiz-tile {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 190px; padding: 22px; border-radius: var(--radius-l, 22px); color: white; text-decoration: none;
+  box-shadow: var(--shadow-m), inset 0 -6px 0 hsl(0 0% 0% / 0.12);
+  transition: transform 0.2s cubic-bezier(.3,1.6,.5,1), box-shadow 0.2s;
+}
+@media (hover: hover) { .quiz-tile:hover { transform: translateY(-6px) rotate(-0.6deg); box-shadow: var(--shadow-l), inset 0 -6px 0 hsl(0 0% 0% / 0.12); } }
+.quiz-tile:active { transform: scale(0.97); }
+.quiz-tile .tile-body, .quiz-tile .tile-foot { position: relative; }
+.quiz-tile .tile-emoji { font-size: 2.6rem; filter: drop-shadow(0 4px 6px hsl(0 0% 0% / 0.2)); }
+.quiz-tile h3 { font-size: 1.45rem; margin: 10px 0 4px; color: white; }
+.quiz-tile p { margin: 0; opacity: 0.92; font-weight: 600; font-size: 0.95rem; }
+.quiz-tile .tile-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-weight: 800; font-size: 0.85rem; }
+.quiz-tile .tile-blob { position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: hsl(0 0% 100% / 0.14); }
+.quiz-tile .tile-blob.b2 { right: 30px; top: 80px; width: 90px; height: 90px; background: hsl(0 0% 100% / 0.08); }
+.mini-ring { --p: 0; width: 40px; height: 40px; border-radius: 50%; background: conic-gradient(white calc(var(--p) * 1%), hsl(0 0% 100% / 0.25) 0); display: grid; place-items: center; }
+.mini-ring::after { content: attr(data-label); width: 32px; height: 32px; border-radius: 50%; background: hsl(0 0% 0% / 0.18); display: grid; place-items: center; font-size: 0.7rem; }
+
+.review-banner { display: flex; align-items: center; gap: 18px; padding: 20px 24px; margin-bottom: 28px; background: linear-gradient(120deg, var(--sun-soft), var(--coral-soft)); }
+.review-banner h3 { margin: 0; }
+.review-banner .grow { flex: 1; min-width: 0; }
+.review-banner .big-emoji { font-size: 2.4rem; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 12px; }
+  .hero-globe { order: -1; }
+  .hero-globe .globe { max-width: min(78vw, 360px) !important; }
+}
+@media (max-width: 600px) {
+  .hero { text-align: left; }
+  .hero h1 { font-size: 1.7rem; }
+  .hero-lead { font-size: 1rem; }
+  .hero-ctas .btn { flex: 1 1 140px; }
+  .hero-stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero-stat { padding: 10px 14px; }
+  .hero-stat b { font-size: 1.3rem; }
+  .quiz-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .quiz-tile { min-height: 150px; padding: 16px; border-radius: 18px; }
+  .quiz-tile .tile-emoji { font-size: 2rem; }
+  .quiz-tile h3 { font-size: 1.1rem; margin: 6px 0 2px; }
+  .quiz-tile p { display: none; }
+  .review-banner { flex-wrap: wrap; padding: 16px; gap: 12px; }
+  .review-banner .btn { width: 100%; }
+}

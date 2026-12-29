@@ -1,4 +1,4 @@
-"""Build src/data/cities.json: notable non-capital cities per country and per state/province.
+"""Build js/data/cities.json: notable non-capital cities per country and per state/province.
 
 Used for capital-quiz distractors, so wrong options are real cities from the same
 country (or state), which makes guessing by elimination much harder.
@@ -25,10 +25,10 @@ def norm(s: str) -> str:
 
 
 places = json.load(open('/tmp/geo/pp.geojson'))['features']
-countries = json.load(open(ROOT / 'src/data/countries.json'))
+countries = json.load(open(ROOT / 'js/data/countries.json'))
 
 # Subdivisions: parse s('US-CA', 'California', 'Sacramento', [aliases]?, ...) from subdivisions.ts
-subs_src = (ROOT / 'src/data/subdivisions.ts').read_text()
+subs_src = (ROOT / 'js/data/subdivisions.js').read_text()
 STR = r"""(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")"""
 subs = [
     (m[0], m[1] or m[2], m[3] or m[4], m[5])
@@ -204,7 +204,7 @@ for sid, name, cap, aliases in subs:
     if len(cities) < 3:
         state_short.append(f"{sid}:{len(cities)}")
 
-out = ROOT / 'src/data/cities.json'
+out = ROOT / 'js/data/cities.json'
 out.write_text(json.dumps(result, ensure_ascii=False, separators=(',', ':')))
 print(f"wrote {out} ({out.stat().st_size // 1024} KB)")
 print('countries with <3 cities:', len(short), ' '.join(short))
