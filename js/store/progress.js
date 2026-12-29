@@ -34,6 +34,10 @@ const initial = () => ({
   best: {},
   krillionDaily: {},
   krillionPacks: {},
+  /** Daily 10 challenge: { completed: { 'YYYY-MM-DD': { score, total, results, secs } }, currentStreak, bestStreak } */
+  daily10: { completed: {}, currentStreak: 0, bestStreak: 0 },
+  /** Best run per timed pack (Fill-In, Cities, Landmarks…): { [packId]: { accuracy, secs, attempts, at } } */
+  regionBest: {},
   settings: { theme: 'light', sound: true, autoSpeak: false, sessionSize: 15, order: 'smart', mapStyle: 'satellite' },
 });
 

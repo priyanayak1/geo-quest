@@ -4,6 +4,7 @@ import { zoom as d3zoom, zoomIdentity } from 'd3-zoom';
 import { loadGeo } from '../lib/geo.js';
 import { h } from '../lib/dom.js';
 import { COUNTRY_BY_ID } from '../data/countries.js';
+import { REGIONS } from '../data/subdivisions.js';
 import { store } from '../store/progress.js';
 import { createTileLayer, TILE_ATTRIBUTION } from './tiles.js';
 
@@ -74,8 +75,6 @@ function heightFor(o) {
   return HEIGHT.world;
 }
 
-/** Longitude rotation per country map, so nothing is split by the antimeridian (Alaska's Aleutians). */
-const MAP_ROT = { us: 100, ca: 96, mx: 102, in: -80 };
 
 /**
  * Every map uses Web Mercator (like Google Maps) so satellite tiles line up with the borders.
@@ -86,7 +85,7 @@ function makeProjection(o, features, river) {
   let rot = 0;
   let fit;
   if (o.map !== 'world') {
-    rot = MAP_ROT[o.map] ?? 0;
+    rot = REGIONS[o.map]?.rot ?? 0; // keeps e.g. Alaska's Aleutians from being split at 180°
     fit = { type: 'FeatureCollection', features };
   } else if (o.fitIds && o.fitIds.length) {
     const pts = o.fitIds.map((id) => COUNTRY_BY_ID.get(id)).filter(Boolean).map((c) => [c.latlng[1], c.latlng[0]]);

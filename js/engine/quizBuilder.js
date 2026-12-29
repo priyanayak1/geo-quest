@@ -28,7 +28,6 @@ import CITIES from '../data/cities.json';
  * @property {string} [speakAnswerLang]
  */
 
-const REGION_COUNTRY = { us: 'USA', mx: 'MEX', ca: 'CAN', in: 'IND' };
 const CITY_DATA = CITIES;
 const COUNTRY_BY_NAME = new Map(COUNTRIES.map((c) => [c.name, c]));
 
@@ -171,7 +170,7 @@ export function stateCapitalQuestion(region, s, mode) {
   const capNames = Array.from(new Set(all.map((x) => x.capital)));
   const lang = langForSubdivision(region, s.id);
   const choices = mode === 'mcq'
-    ? cityChoices(s.capital, [s.capital, ...(s.capitalAliases ?? [])], CITY_DATA.states[s.id] ?? [], CITY_DATA.countries[REGION_COUNTRY[region]] ?? [], capNames)
+    ? cityChoices(s.capital, [s.capital, ...(s.capitalAliases ?? [])], CITY_DATA.states[s.id] ?? [], CITY_DATA.countries[REGIONS[region]?.country] ?? [], capNames)
     : undefined;
   return {
     key: `statecap:${region}:${s.id}`,
@@ -329,6 +328,7 @@ export function labelForKey(key) {
       return `${SUBDIVISIONS[a ]?.find((x) => x.id === b)?.name ?? b} on the map`;
     }
     case 'statecap': return `Capital of ${SUBDIVISIONS[a ]?.find((x) => x.id === b)?.name ?? b}`;
-    default: return `${RIVERS.find((r) => r.id === a)?.name ?? a} River`;
+    case 'river': case 'rivermouth': case 'rivercountry': return `${RIVERS.find((r) => r.id === a)?.name ?? a} River`;
+    default: return key;
   }
 }

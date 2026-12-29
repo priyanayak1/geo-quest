@@ -39,7 +39,7 @@ export default function render(root) {
     const mastered = items.filter((it) => isMastered(cards[prefix + it.id])).length;
     const learned = items.filter((it) => isLearned(cards[prefix + it.id])).length;
     const label = map === 'world' ? (scope === 'World' ? 'World' : scope) : REGIONS[map].name;
-    const unit = map === 'world' ? 'countries' : REGIONS[map].unitLabel === 'state' ? 'states' : 'states & territories';
+    const unit = map === 'world' ? 'countries' : REGIONS[map].unitPlural;
 
     const opts = { map, continent: continent(), fills, label: `${label} preview` };
     if (preview) preview.update(opts);

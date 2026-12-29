@@ -1,3 +1,4 @@
+import { REGIONS } from '../data/subdivisions.js';
 /**
  * Lightweight browser speech-synthesis helper for pronouncing
  * country names, capitals, states, and rivers — with regional accents
@@ -141,12 +142,8 @@ export function langForCountry(c, kind = 'city') {
 
 /** BCP-47 locale for a state/province/UT and its cities. */
 export function langForSubdivision(region, subdivisionId) {
-  switch (region) {
-    case 'mx': return 'es-MX';
-    case 'in': return 'en-IN';
-    case 'ca': return subdivisionId === 'CA-QC' ? 'fr-CA' : 'en-CA';
-    case 'us': return 'en-US';
-  }
+  if (region === 'ca' && subdivisionId === 'CA-QC') return 'fr-CA';
+  return REGIONS[region]?.lang ?? 'en-US';
 }
 
 const LANG_LABELS = {
