@@ -1,0 +1,14 @@
+name: 🐛 Bug
+description: Something is broken or looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened?, description: Steps to reproduce + what you expected }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Page / mode, placeholder: "#/map, World, Find it on the map" }
+  - type: dropdown
+    id: device
+    attributes: { label: Device, options: [Phone, Tablet, Desktop] }

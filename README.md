@@ -16,6 +16,9 @@ A colourful geography game that **remembers what you know**. Built-in spaced rep
 | 🔤 | **Atlas Duel** | Country word-chain vs a bot · 3-min turns · capital bonus · hints · A–Z tally board |
 | 🧭 | **Country Hop** | Shortest land route between two countries, drawn live on the map |
 
+### Coming from GeoAtlas 🧭
+GeoQuest and **GeoAtlas** are merging into one app. Next to arrive: Map Fill-In, Country Silhouettes, Borders & Neighbors, Daily 10, World Cities, Landmarks & Wonders, Physical geography, Themed packs, and maps of 🇧🇷 Brazil, 🇦🇺 Australia, 🇨🇳 China, 🇩🇪 Germany, 🇪🇸 Spain, 🇯🇵 Japan and 🇵🇷 Puerto Rico.
+
 ## How the memory works
 Every fact (e.g. "capital of Peru", "Texas on the map") is a card scheduled with an SM-2 style algorithm. Your progress is saved in your browser's `localStorage`. Use **Me → Export/Import** to back it up or move it to another device.
 
@@ -28,4 +31,10 @@ npm run build
 ```
 Map data comes from [Natural Earth](https://www.naturalearthdata.com/) (public domain) and `world-atlas`. City options for the capitals quizzes come from Natural Earth populated places (`scripts/prep_cities.py`). Country data comes from `world-countries`, and flags from `flag-icons`. The scripts in `scripts/` regenerate `public/geo/*.json` and `js/data/countries.json`.
 
-Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`.
+Merging a pull request into `main` deploys to GitHub Pages (`.github/workflows/deploy.yml`). Every PR runs tests + build (`.github/workflows/ci.yml`). See **[CONTRIBUTING.md](CONTRIBUTING.md)** for how we work.
+
+Satellite imagery: © Esri, Maxar, Earthstar Geographics.
+
+## Team
+- **Priya Nayak** ([@priyanayak1](https://github.com/priyanayak1)): GeoQuest
+- **Sebastian Caballero** ([@sebastianjc2](https://github.com/sebastianjc2)): GeoAtlas

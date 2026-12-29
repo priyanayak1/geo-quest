@@ -1,0 +1,11 @@
+name: ✨ Feature idea
+description: A new mode, map, or improvement
+labels: [feature]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: Idea, description: What should it do? Why is it fun or useful? }
+    validations: { required: true }
+  - type: dropdown
+    id: owner
+    attributes: { label: Who wants to build it?, options: [Priya, Sebastian, Either / not sure] }
