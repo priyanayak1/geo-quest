@@ -1,6 +1,7 @@
 import { COUNTRIES, COUNTRY_BY_ID, acceptedCapitals, acceptedNames, countriesIn } from '../data/countries.js';
 import { REGIONS, SUBDIVISIONS } from '../data/subdivisions.js';
 import { RIVERS } from '../data/rivers.js';
+import { LANDMARK_BY_ID, WORLD_LANDMARKS } from '../data/worldFeatures.js';
 import { shuffle } from './srs.js';
 import { normalize } from './fuzzy.js';
 import { langForCountry, langForSubdivision } from '../lib/speech.js';
@@ -285,6 +286,68 @@ export function riverQuestion(item, mode) {
   };
 }
 
+// ---------- Landmarks & Wonders ----------
+
+export function landmarkItems(setFilter = 'all') {
+  return setFilter === 'wonders' ? WORLD_LANDMARKS.filter((l) => l.wonder) : WORLD_LANDMARKS;
+}
+
+const LANDMARK_COUNTRY_LABELS = Array.from(new Set(WORLD_LANDMARKS.map((l) => l.countryLabel)));
+
+function acceptedLandmarkCountries(l) {
+  const out = [l.countryLabel];
+  if (l.countryLabel.includes('/')) {
+    for (const part of l.countryLabel.split('/')) out.push(part.trim());
+  }
+  const c = COUNTRY_BY_ID.get(l.countryId);
+  if (c && l.cca2 !== 'pr') out.push(...acceptedNames(c));
+  if (l.cca2 === 'pr') out.push('Puerto Rico', 'United States', 'USA');
+  return Array.from(new Set(out));
+}
+
+export function landmarkQuestion(landmark, pool, mode, opts = {}) {
+  const c = COUNTRY_BY_ID.get(landmark.countryId);
+  const countryLang = landmark.cca2 === 'pr' ? 'es-PR' : c ? langForCountry(c, 'country') : 'en-US';
+  const clue = opts.showClues === false ? undefined : landmark.clue;
+  if (mode === 'click') {
+    return {
+      key: `landmark:${landmark.id}`,
+      text: `Find ${landmark.name}`,
+      clue,
+      speakPrompt: landmark.name,
+      speakAnswerLang: 'en-US',
+      answer: landmark.name,
+      accepted: [landmark.name],
+      competitors: WORLD_LANDMARKS.map((l) => l.name),
+      mode: 'click',
+      visual: { kind: 'overlay', overlayKind: 'landmark', overlays: pool, target: landmark.id },
+      fact: `${landmark.countryLabel} · ${landmark.clue}`,
+    };
+  }
+  const nearLabels = c
+    ? Array.from(new Set([
+        ...WORLD_LANDMARKS.filter((l) => l.id !== landmark.id && COUNTRY_BY_ID.get(l.countryId)?.continent === c.continent).map((l) => l.countryLabel),
+        ...countriesIn(c.continent).map((x) => x.name),
+      ]))
+    : LANDMARK_COUNTRY_LABELS;
+  const farLabels = Array.from(new Set([...LANDMARK_COUNTRY_LABELS, ...COUNTRIES.map((x) => x.name)]));
+  const choices = mode === 'mcq' ? mcq(landmark.countryLabel, nearLabels, farLabels) : undefined;
+  return {
+    key: `landmark:${landmark.id}`,
+    text: `Which country is ${landmark.name} in?`,
+    clue,
+    speakPrompt: landmark.name,
+    speakAnswerLang: countryLang,
+    answer: landmark.countryLabel,
+    accepted: acceptedLandmarkCountries(landmark),
+    competitors: [...ALL_COUNTRY_NAMES, ...LANDMARK_COUNTRY_LABELS],
+    choices,
+    choiceLangs: choices?.map((lbl) => (lbl === 'Puerto Rico' ? 'es-PR' : countryLangByName(lbl))),
+    mode,
+    fact: `${landmark.name} is in ${landmark.countryLabel} — ${landmark.clue}.`,
+  };
+}
+
 // ---------- Mixed review (rebuild a question from its card key) ----------
 export function questionFromKey(key) {
   const [kind, a, b] = key.split(':');
@@ -312,6 +375,10 @@ export function questionFromKey(key) {
       const type = kind === 'river' ? 'name' : kind === 'rivermouth' ? 'mouth' : 'country';
       return r ? riverQuestion({ river: r, type }, 'mcq') : null;
     }
+    case 'landmark': {
+      const l = LANDMARK_BY_ID.get(a);
+      return l ? landmarkQuestion(l, WORLD_LANDMARKS, 'mcq', { showClues: true }) : null;
+    }
   }
   return null;
 }
@@ -329,6 +396,7 @@ export function labelForKey(key) {
     }
     case 'statecap': return `Capital of ${SUBDIVISIONS[a ]?.find((x) => x.id === b)?.name ?? b}`;
     case 'river': case 'rivermouth': case 'rivercountry': return `${RIVERS.find((r) => r.id === a)?.name ?? a} River`;
+    case 'landmark': return LANDMARK_BY_ID.get(a)?.name ?? a;
     default: return key;
   }
 }
