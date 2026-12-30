@@ -3,7 +3,7 @@ import { store } from '../store/progress.js';
 import { sfx, celebrate } from '../lib/fx.js';
 import { h, mount, scope, focusIfDesktop } from '../lib/dom.js';
 import { canSpeak, speak, stopSpeaking } from '../lib/speech.js';
-import { countriesIn } from '../data/countries.js';
+import { countriesForScope } from '../data/packs.js';
 import { createGeoMap } from './geoMap.js';
 import { createGlobe } from './globe.js';
 import { flag, speakButton } from './ui.js';
@@ -193,7 +193,7 @@ export function runQuiz(root, { title, quizKey, questions, onExit, onRestart }) 
       }
       const focus = b.visual?.kind === 'map' ? b.visual.highlight ?? (outcome ? b.visual.target : undefined) : undefined;
       const cont = b.visual?.kind === 'map' ? b.visual.continent : undefined;
-      const clickable = v.map === 'world' && cont && cont !== 'World' ? new Set(countriesIn(cont).map((c) => c.id)) : undefined;
+      const clickable = v.map === 'world' && cont && cont !== 'World' ? new Set(countriesForScope(cont).map((c) => c.id)) : undefined;
       opts = { map: v.map, continent: cont, clickable, marks, onPick, focusId: focus, label: title, riverId: undefined };
     }
     const key = `${opts.map}|${opts.continent ?? ''}|${opts.riverId ?? ''}`;

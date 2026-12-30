@@ -79,6 +79,7 @@ export function startBar(label, onClick, extra) {
 
 export const SIZE_OPTIONS = [
   { value: 10, label: '10' },
+  { value: 15, label: '15' },
   { value: 20, label: '20' },
   { value: 40, label: '40' },
   { value: 9999, label: 'All' },

@@ -4,6 +4,7 @@ import { zoom as d3zoom, zoomIdentity } from 'd3-zoom';
 import { loadGeo } from '../lib/geo.js';
 import { h } from '../lib/dom.js';
 import { COUNTRY_BY_ID } from '../data/countries.js';
+import { PACK_BY_KEY } from '../data/packs.js';
 import { REGIONS } from '../data/subdivisions.js';
 import { store } from '../store/progress.js';
 import { createTileLayer, TILE_ATTRIBUTION } from './tiles.js';
@@ -103,9 +104,13 @@ function makeProjection(o, features, river) {
     const b = geoPath().bounds(river);
     rot = -(b[0][0] + b[1][0]) / 2;
   } else if (o.continent && o.continent !== 'World') {
-    const cb = CONTINENT_BOX[o.continent];
-    rot = cb.rotate ?? -(cb.box[0] + cb.box[2]) / 2;
-    fit = boxGeo(cb.box);
+    const cb = CONTINENT_BOX[o.continent] ?? (PACK_BY_KEY.get(o.continent)?.box ? { box: PACK_BY_KEY.get(o.continent).box } : null);
+    if (cb) {
+      rot = cb.rotate ?? -(cb.box[0] + cb.box[2]) / 2;
+      fit = boxGeo(cb.box);
+    } else {
+      fit = boxGeo([-180, -57, 180, 78]);
+    }
   } else {
     fit = boxGeo([-180, -57, 180, 78]);
   }

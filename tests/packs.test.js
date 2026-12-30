@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { PACKS, packCountries } from '../js/data/packs.js';
-import { COUNTRY_BY_ID } from '../js/data/countries.js';
+import { PACKS, countriesForScope, packCountries } from '../js/data/packs.js';
+import { COUNTRIES, COUNTRY_BY_ID } from '../js/data/countries.js';
+import { capitalQuestion, mapItems } from '../js/engine/quizBuilder.js';
 
 describe('themed packs', () => {
   it('every id is a real country and there are no duplicates', () => {
@@ -16,5 +17,18 @@ describe('themed packs', () => {
     expect(size('pack:g20')).toBe(19); // 19 countries (+ EU/AU, which aren't countries)
     expect(size('pack:largest30')).toBe(30);
     expect(size('pack:smallest30')).toBe(30);
+  });
+  it('countriesForScope and mapItems resolve themed packs cleanly', () => {
+    expect(countriesForScope('pack:caribbean')).toHaveLength(13);
+    expect(mapItems('world', 'pack:mediterranean')).toHaveLength(21);
+    expect(countriesForScope('World')).toHaveLength(COUNTRIES.length);
+  });
+  it('capitalQuestion nearby capitals mode picks real capitals from neighboring/regional countries', () => {
+    const kgz = COUNTRY_BY_ID.get('KGZ');
+    const q = capitalQuestion(kgz, 'country-to-capital', 'mcq', 'capitals');
+    const allCapitals = new Set(COUNTRIES.map((c) => c.capitals[0]));
+    expect(q.choices).toHaveLength(4);
+    expect(q.choices).toContain('Bishkek');
+    for (const ch of q.choices) expect(allCapitals.has(ch), ch).toBe(true);
   });
 });
