@@ -7,40 +7,76 @@
 .geo-map path.land.unit.c3, .geo-map circle.micro.c3, .geo-map circle.isle-dot.c3 { fill: var(--map-3); }
 .geo-map path.land.unit.c4, .geo-map circle.micro.c4, .geo-map circle.isle-dot.c4 { fill: var(--map-4); }
 .geo-map path.land.unit.c5, .geo-map circle.micro.c5, .geo-map circle.isle-dot.c5 { fill: var(--map-5); }
+.geo-map.quiz-neutral path.land.unit { fill: var(--quiz-land); stroke: var(--quiz-land-stroke); stroke-width: 0.7; }
+.geo-map.quiz-neutral circle.micro { fill: var(--quiz-land); stroke: var(--ink-2); }
+.geo-map.quiz-neutral circle.isle-dot { fill: var(--quiz-land); stroke: var(--ink-2); }
 .geo-map.clickable path.land.unit, .geo-map.clickable circle.micro { cursor: pointer; }
-.geo-map.clickable path.land.unit:not(.c0):not(.c1):not(.c2):not(.c3):not(.c4):not(.c5):not(.hl):not(.ok):not(.miss):not(.reveal):not(.done):hover { fill: var(--land-hover); }
-.geo-map.clickable path.land.unit:not(.hl):not(.ok):not(.miss):not(.reveal):not(.done):hover { filter: brightness(0.9); stroke: var(--ink); stroke-width: 1.1; }
-[data-theme='dark'] .geo-map.clickable path.land.unit:not(.hl):not(.ok):not(.miss):not(.reveal):not(.done):hover { filter: brightness(1.18); }
-.geo-map path.land.unit.hl, .geo-map path.land.hl, .geo-map.clickable path.land.unit.hl:hover { fill: var(--sun); }
+.geo-map.clickable.quiz-neutral path.land.unit:not(.hl):not(.ok):not(.miss):not(.missed):not(.reveal):not(.done):hover { fill: var(--quiz-land-hover); stroke: var(--ink); stroke-width: 1.1; }
+.geo-map.clickable path.land.unit:not(.c0):not(.c1):not(.c2):not(.c3):not(.c4):not(.c5):not(.hl):not(.ok):not(.miss):not(.missed):not(.reveal):not(.done):hover { fill: var(--land-hover); }
+.geo-map.clickable.quiz-neutral path.land.unit:not(.hl):not(.ok):not(.miss):not(.missed):not(.reveal):not(.done):hover { fill: var(--quiz-land-hover); }
+.geo-map.clickable path.land.unit:not(.hl):not(.ok):not(.miss):not(.missed):not(.reveal):not(.done):hover { filter: brightness(0.92); stroke: var(--ink); stroke-width: 1.1; }
+[data-theme='dark'] .geo-map.clickable path.land.unit:not(.hl):not(.ok):not(.miss):not(.missed):not(.reveal):not(.done):hover { filter: brightness(1.18); }
+.geo-map path.land.unit.hl, .geo-map path.land.hl, .geo-map.clickable path.land.unit.hl:hover { fill: #f59e0b; stroke: var(--ink); stroke-width: 1.2; }
 .geo-map path.land.unit.ok, .geo-map path.land.ok, .geo-map.clickable path.land.unit.ok:hover { fill: #186a42; }
 [data-theme='dark'] .geo-map path.land.unit.ok, [data-theme='dark'] .geo-map path.land.ok, [data-theme='dark'] .geo-map.clickable path.land.unit.ok:hover { fill: #1e7d4c; }
 .geo-map path.land.unit.miss, .geo-map path.land.miss, .geo-map.clickable path.land.unit.miss:hover { fill: var(--bad); }
-.geo-map path.land.unit.reveal, .geo-map path.land.reveal, .geo-map.clickable path.land.unit.reveal:hover { fill: var(--sun); animation: pulse 0.9s ease-in-out infinite alternate; }
+.geo-map path.land.unit.missed, .geo-map path.land.missed, .geo-map.clickable path.land.unit.missed:hover { fill: var(--done-miss); }
+.geo-map path.land.unit.reveal, .geo-map path.land.reveal, .geo-map.clickable path.land.unit.reveal:hover { fill: #f59e0b; stroke: #111827; stroke-width: 1.6; animation: pulse 0.65s ease-in-out infinite alternate; }
+[data-theme='dark'] .geo-map path.land.unit.reveal, [data-theme='dark'] .geo-map path.land.reveal, [data-theme='dark'] .geo-map.clickable path.land.unit.reveal:hover { fill: #fbbf24; stroke: #ffffff; }
 .geo-map path.land.unit.done, .geo-map path.land.done, .geo-map.clickable path.land.unit.done:hover { fill: #186a42; }
 [data-theme='dark'] .geo-map path.land.unit.done, [data-theme='dark'] .geo-map path.land.done, [data-theme='dark'] .geo-map.clickable path.land.unit.done:hover { fill: #1e7d4c; }
 .geo-map circle.micro { fill: var(--land); stroke: var(--ink-3); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.geo-map circle.micro.hl, .geo-map circle.micro.reveal { fill: var(--sun); stroke: var(--ink); }
+.geo-map circle.micro.hl, .geo-map circle.micro.reveal { fill: #f59e0b; stroke: #111827; stroke-width: 1.5; }
 .geo-map circle.micro.ok, .geo-map circle.micro.done { fill: #186a42; stroke: #fff; }
 [data-theme='dark'] .geo-map circle.micro.ok, [data-theme='dark'] .geo-map circle.micro.done { fill: #1e7d4c; stroke: #fff; }
 .geo-map circle.micro.miss { fill: var(--bad); }
+.geo-map circle.micro.missed { fill: var(--done-miss); }
 .geo-map circle.ring { fill: hsl(210 90% 60% / 0.08); stroke: var(--ocean, hsl(205 80% 50%)); stroke-dasharray: 3 2; }
 .geo-map.clickable circle.ring:not(.static) { cursor: pointer; }
-.geo-map.clickable circle.ring:not(.static):not(.hl):not(.ok):not(.done):not(.miss):not(.reveal):hover { fill: hsl(43 96% 56% / 0.35); stroke-dasharray: none; }
+.geo-map.clickable circle.ring:not(.static):not(.hl):not(.ok):not(.done):not(.miss):not(.missed):not(.reveal):hover { fill: hsl(43 96% 56% / 0.35); stroke-dasharray: none; }
 .geo-map circle.ring.static { pointer-events: none; }
-.geo-map circle.ring.hl, .geo-map circle.ring.reveal { fill: hsl(43 96% 56% / 0.45); stroke: var(--sun); stroke-dasharray: none; }
-.geo-map circle.ring.reveal { animation: pulse 0.9s ease-in-out infinite alternate; }
+.geo-map circle.ring.hl, .geo-map circle.ring.reveal { fill: rgba(245, 158, 11, 0.45); stroke: #d97706; stroke-dasharray: none; }
+.geo-map circle.ring.reveal { animation: pulse 0.65s ease-in-out infinite alternate; }
 .geo-map circle.ring.ok, .geo-map circle.ring.done { fill: rgba(24, 106, 66, 0.35); stroke: #186a42; stroke-dasharray: none; }
+.geo-map circle.ring.missed { fill: color-mix(in srgb, var(--done-miss) 40%, transparent); stroke: var(--done-miss); stroke-dasharray: none; }
 .geo-map circle.isle-dot { fill: var(--land); stroke: var(--ink-3); stroke-width: 0.6; vector-effect: non-scaling-stroke; pointer-events: none; }
-.geo-map circle.isle-dot.hl, .geo-map circle.isle-dot.reveal { fill: var(--sun); }
+.geo-map circle.isle-dot.hl, .geo-map circle.isle-dot.reveal { fill: #f59e0b; }
 .geo-map circle.isle-dot.ok, .geo-map circle.isle-dot.done { fill: #186a42; }
 .geo-map circle.isle-dot.miss { fill: var(--bad); }
+.geo-map circle.isle-dot.missed { fill: var(--done-miss); }
 .geo-map circle.ring.miss { fill: color-mix(in srgb, var(--bad) 35%, transparent); stroke: var(--bad); stroke-dasharray: none; }
 .geo-map path.river { fill: none; stroke: hsl(205 80% 55% / 0.35); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 .geo-map path.river.hl { stroke: hsl(214 90% 45%); stroke-width: 4; stroke-linecap: round; filter: drop-shadow(0 0 4px hsl(200 100% 70%)); }
 .geo-map path.graticule { fill: none; stroke: hsl(200 50% 60% / 0.18); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
 .geo-map text.map-text { font-family: var(--font-display); font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
 .geo-map text.map-text.start, .geo-map text.map-text.end { font-weight: 700; }
-@keyframes pulse { from { fill-opacity: 1; } to { fill-opacity: 0.45; } }
+@keyframes pulse { from { fill-opacity: 1; } to { fill-opacity: 0.42; } }
+
+/* ===== In-place pulsing reveal beacon (works cleanly on iOS/iPadOS without zooming) ===== */
+.geo-map .beacon-layer { pointer-events: none; }
+.geo-map .beacon-wave {
+  fill: rgba(245, 158, 11, 0.28);
+  stroke: #d97706;
+  stroke-width: 2.6;
+  transform-origin: 0 0;
+  animation: beaconPulse 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.geo-map .beacon-wave.b2 { animation-delay: 0.7s; }
+.geo-map .beacon-core { fill: #f59e0b; stroke: #ffffff; stroke-width: 2.2; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45)); }
+.geo-map .beacon-label {
+  font-family: var(--font-display); font-weight: 700; font-size: 14px;
+  fill: #111827; paint-order: stroke; stroke: #ffffff; stroke-width: 4.5px; stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+}
+[data-theme='dark'] .geo-map .beacon-wave { fill: rgba(251, 191, 36, 0.32); stroke: #fbbf24; }
+[data-theme='dark'] .geo-map .beacon-core { fill: #fbbf24; stroke: #111827; }
+[data-theme='dark'] .geo-map .beacon-label { fill: #ffffff; stroke: #111827; }
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map .beacon-wave { fill: rgba(251, 191, 36, 0.35); stroke: #fbbf24; }
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map .beacon-label { fill: #ffffff; stroke: #111827; }
+@keyframes beaconPulse {
+  0% { transform: scale(0.45); opacity: 0.95; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
 
 
 /* ===== Map container (mobile-first) ===== */
@@ -100,14 +136,15 @@
 .geo-map-wrap.sat:not(.tiles-failed) .geo-map { background: hsl(210 45% 14%); }
 .geo-map-wrap.sat:not(.tiles-failed) .geo-map .tile-layer { display: inline; }
 .geo-map-wrap.sat:not(.tiles-failed) .geo-map path.graticule { display: none; }
-.geo-map-wrap.sat:not(.tiles-failed) .geo-map path.land { fill-opacity: 0.3; stroke: hsl(0 0% 100% / 0.9); stroke-width: 0.9; }
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map path.land { fill-opacity: 0.26; stroke: hsl(0 0% 100% / 0.9); stroke-width: 0.9; }
 .geo-map-wrap.sat:not(.tiles-failed) .geo-map path.land.context { fill-opacity: 0; stroke: hsl(0 0% 100% / 0.45); stroke-width: 0.6; }
-.geo-map-wrap.sat:not(.tiles-failed) .geo-map.clickable path.land.unit:hover { fill-opacity: 0.55; filter: none; stroke: white; stroke-width: 2; }
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map.clickable path.land.unit:not(.hl):not(.ok):not(.done):not(.miss):not(.missed):not(.reveal):hover { fill-opacity: 0.52; filter: none; stroke: white; stroke-width: 2; }
 .geo-map-wrap.sat:not(.tiles-failed) .geo-map path.land.hl,
 .geo-map-wrap.sat:not(.tiles-failed) .geo-map path.land.ok,
 .geo-map-wrap.sat:not(.tiles-failed) .geo-map path.land.miss,
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map path.land.missed,
 .geo-map-wrap.sat:not(.tiles-failed) .geo-map path.land.done { fill-opacity: 0.72; stroke: white; stroke-width: 1.6; }
-.geo-map-wrap.sat:not(.tiles-failed) .geo-map path.land.reveal { fill-opacity: 0.8; stroke: white; stroke-width: 2; }
+.geo-map-wrap.sat:not(.tiles-failed) .geo-map path.land.reveal { fill-opacity: 0.85; stroke: white; stroke-width: 2; }
 .geo-map-wrap.sat:not(.tiles-failed) .geo-map circle.ring { fill: hsl(0 0% 100% / 0.12); stroke: white; }
 .geo-map-wrap.sat:not(.tiles-failed) .geo-map path.river { stroke: hsl(195 100% 70% / 0.55); }
 .geo-map-wrap.sat:not(.tiles-failed) .geo-map path.river.hl { stroke: hsl(190 100% 60%); }
@@ -126,26 +163,26 @@
 .geo-map g.overlay .ov-halo { fill: hsl(38 88% 58% / 0.34); stroke: hsl(34 85% 44%); stroke-width: 1.8; stroke-dasharray: 4 3; }
 .geo-map g.overlay.ov-desert .ov-pin { fill: hsl(34 85% 46%); stroke: white; }
 
-.geo-map.clickable g.overlay:not(.hl):not(.ok):not(.done):not(.miss):not(.reveal):hover .ov-pin,
-.geo-map.clickable g.overlay:not(.hl):not(.ok):not(.done):not(.miss):not(.reveal):hover .ov-star,
-.geo-map.clickable g.overlay:not(.hl):not(.ok):not(.done):not(.miss):not(.reveal):hover .ov-peak { fill: var(--sun); }
-.geo-map.clickable g.overlay:not(.hl):not(.ok):not(.done):not(.miss):not(.reveal):hover .ov-ridge { stroke: var(--sun); }
-.geo-map.clickable g.overlay:not(.hl):not(.ok):not(.done):not(.miss):not(.reveal):hover .ov-halo { fill: hsl(43 96% 56% / 0.48); stroke: var(--sun); }
+.geo-map.clickable g.overlay:not(.hl):not(.ok):not(.done):not(.miss):not(.missed):not(.reveal):hover .ov-pin,
+.geo-map.clickable g.overlay:not(.hl):not(.ok):not(.done):not(.miss):not(.missed):not(.reveal):hover .ov-star,
+.geo-map.clickable g.overlay:not(.hl):not(.ok):not(.done):not(.miss):not(.missed):not(.reveal):hover .ov-peak { fill: var(--sun); }
+.geo-map.clickable g.overlay:not(.hl):not(.ok):not(.done):not(.miss):not(.missed):not(.reveal):hover .ov-ridge { stroke: var(--sun); }
+.geo-map.clickable g.overlay:not(.hl):not(.ok):not(.done):not(.miss):not(.missed):not(.reveal):hover .ov-halo { fill: hsl(43 96% 56% / 0.48); stroke: var(--sun); }
 
 .geo-map g.overlay.hl .ov-pin,
 .geo-map g.overlay.hl .ov-star,
 .geo-map g.overlay.hl .ov-peak,
 .geo-map g.overlay.reveal .ov-pin,
 .geo-map g.overlay.reveal .ov-star,
-.geo-map g.overlay.reveal .ov-peak { fill: var(--sun); stroke: var(--ink); }
+.geo-map g.overlay.reveal .ov-peak { fill: #f59e0b; stroke: #111827; }
 .geo-map g.overlay.hl .ov-ridge,
-.geo-map g.overlay.reveal .ov-ridge { stroke: var(--sun); }
+.geo-map g.overlay.reveal .ov-ridge { stroke: #f59e0b; }
 .geo-map g.overlay.hl .ov-water-ring,
-.geo-map g.overlay.reveal .ov-water-ring { fill: hsl(43 96% 56% / 0.42); stroke: var(--sun); }
+.geo-map g.overlay.reveal .ov-water-ring { fill: rgba(245, 158, 11, 0.42); stroke: #d97706; }
 .geo-map g.overlay.hl .ov-halo,
-.geo-map g.overlay.reveal .ov-halo { fill: hsl(43 96% 56% / 0.52); stroke: var(--sun); stroke-dasharray: none; }
+.geo-map g.overlay.reveal .ov-halo { fill: rgba(245, 158, 11, 0.52); stroke: #d97706; stroke-dasharray: none; }
 .geo-map g.overlay.hl .ov-pulse,
-.geo-map g.overlay.reveal .ov-pulse { fill: hsl(43 96% 56% / 0.32); stroke: var(--sun); stroke-width: 2; animation: pulse 0.85s ease-in-out infinite alternate; }
+.geo-map g.overlay.reveal .ov-pulse { fill: rgba(245, 158, 11, 0.32); stroke: #d97706; stroke-width: 2; animation: pulse 0.85s ease-in-out infinite alternate; }
 .geo-map g.overlay.reveal .ov-ridge,
 .geo-map g.overlay.reveal .ov-halo { animation: pulse 0.85s ease-in-out infinite alternate; }
 
@@ -168,4 +205,11 @@
 .geo-map g.overlay.miss .ov-ridge { stroke: var(--bad); }
 .geo-map g.overlay.miss .ov-water-ring,
 .geo-map g.overlay.miss .ov-halo { fill: color-mix(in srgb, var(--bad) 36%, transparent); stroke: var(--bad); }
+
+.geo-map g.overlay.missed .ov-pin,
+.geo-map g.overlay.missed .ov-star,
+.geo-map g.overlay.missed .ov-peak { fill: var(--done-miss); stroke: white; }
+.geo-map g.overlay.missed .ov-ridge { stroke: var(--done-miss); }
+.geo-map g.overlay.missed .ov-water-ring,
+.geo-map g.overlay.missed .ov-halo { fill: color-mix(in srgb, var(--done-miss) 36%, transparent); stroke: var(--done-miss); }
 
