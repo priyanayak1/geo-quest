@@ -381,10 +381,11 @@ export function createGeoMap(initial) {
     const overlays = o.overlays?.length ? buildOverlayLayer(o.overlays, o.overlayKind ?? 'city', proj, path) : null;
     if (overlays) frag.append(overlays.layer);
     const labelLayer = h('g', { class: 'labels' });
-    frag.append(labelLayer);
+    const beaconLayer = h('g', { class: 'beacon-layer' });
+    frag.append(labelLayer, beaconLayer);
 
     g.replaceChildren(frag);
-    built = { key, H, proj, path, features, units, ringEls, isleEls, dotEls, overlays, labelLayer };
+    built = { key, H, proj, path, features, units, ringEls, isleEls, dotEls, overlays, labelLayer, beaconLayer };
     loading.hidden = true;
     lastFocus = Symbol('rebuild');
     applyClasses();
@@ -394,12 +395,53 @@ export function createGeoMap(initial) {
     syncStyle();
   }
 
+  function centerOf(id) {
+    if (!built) return null;
+    const { features, path, proj } = built;
+    const ov = o.overlays?.find((x) => x.id === id);
+    if (ov) return proj(ov.coords);
+    if (RING_PIN[id]) return proj(RING_PIN[id]);
+    const f = features.find((x) => x.id === id);
+    if (f) {
+      let piece = f;
+      if (f.geometry?.type === 'MultiPolygon') {
+        const polys = f.geometry.coordinates.map((c) => ({ type: 'Polygon', coordinates: c }));
+        piece = polys.reduce((a, b) => (path.area(b) > path.area(a) ? b : a));
+      }
+      const xy = path.centroid(piece);
+      if (xy && isFinite(xy[0]) && isFinite(xy[1])) return xy;
+    }
+    const c = COUNTRY_BY_ID.get(id);
+    return c ? proj([c.latlng[1], c.latlng[0]]) : null;
+  }
+
+  function drawBeacon() {
+    if (!built) return;
+    const { beaconLayer } = built;
+    beaconLayer.replaceChildren();
+    const marks = o.marks ?? {};
+    const revealIds = Object.entries(marks).filter(([, m]) => m === 'reveal').map(([id]) => id);
+    if (!revealIds.length) return;
+    const s = Math.sqrt(k);
+    for (const id of revealIds) {
+      const xy = centerOf(id);
+      if (!xy) continue;
+      const scaled = h('g', { class: 'beacon-scale', transform: `scale(${1 / s})` },
+        h('circle', { cx: 0, cy: 0, r: 16, class: 'beacon-wave' }),
+        h('circle', { cx: 0, cy: 0, r: 16, class: 'beacon-wave b2' }),
+        h('circle', { cx: 0, cy: 0, r: 5.5, class: 'beacon-core' }),
+        o.revealLabel ? h('text', { x: 0, y: -15, 'text-anchor': 'middle', class: 'beacon-label' }, o.revealLabel) : null);
+      beaconLayer.append(h('g', { class: 'beacon', transform: `translate(${xy[0]},${xy[1]})` }, scaled));
+    }
+  }
+
   function applyClasses() {
     if (!built) return;
     const useColors = o.colorful ?? !o.fills;
     const marks = o.marks ?? {};
     const hasOverlays = !!built.overlays;
     svg.classList.toggle('clickable', !!o.onPick);
+    svg.classList.toggle('quiz-neutral', o.colorful === false && !o.fills);
     svg.setAttribute('aria-label', o.label ?? 'Map');
     for (const [id, nodes] of built.units) {
       const inPlay = !hasOverlays && (!o.clickable || o.clickable.has(id));
@@ -418,6 +460,7 @@ export function createGeoMap(initial) {
       }
     }
     if (built.overlays) built.overlays.applyMarks(marks);
+    drawBeacon();
   }
 
   function drawLabels() {
@@ -444,6 +487,7 @@ export function createGeoMap(initial) {
     for (const d of built.dotEls) d.setAttribute('r', 5.5 / s);
     built.overlays?.rescale(s);
     for (const t of built.labelLayer.children) t.style.fontSize = `${15 / s}px`;
+    for (const b of built.beaconLayer.querySelectorAll('.beacon-scale')) b.setAttribute('transform', `scale(${1 / s})`);
   }
 
   function applyFocus(force = false) {

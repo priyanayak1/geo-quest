@@ -89,7 +89,7 @@ export function runQuiz(root, { title, quizKey, questions, onExit, onRestart }) 
     } else {
       outcome = o;
       const isMapClick = (b.visual?.kind === 'map' || b.visual?.kind === 'overlay') && b.mode === 'click';
-      if (isMapClick) doneIds[b.visual.target] = o.status === 'wrong' ? 'miss' : 'done';
+      if (isMapClick) doneIds[b.visual.target] = o.status === 'wrong' ? 'missed' : 'done';
       const idx = queue[pos];
       if (!isMapClick && o.status === 'wrong' && !queue.slice(pos + 1).includes(idx) && queue.filter((x) => x === idx).length < 2) {
         queue = [...queue, idx];
@@ -164,6 +164,7 @@ export function runQuiz(root, { title, quizKey, questions, onExit, onRestart }) 
 
     // maps (river, overlay pins/features, or click/name)
     let opts;
+    const revealLabel = outcome?.status === 'wrong' ? b.answer : undefined;
     if (v.kind === 'river') {
       opts = { map: 'world', riverId: v.riverId, label: 'River map', marks: {}, onPick: undefined, focusId: undefined };
     } else if (v.kind === 'overlay') {
@@ -171,10 +172,10 @@ export function runQuiz(root, { title, quizKey, questions, onExit, onRestart }) 
       let onPick;
       if (b.mode === 'click' && b.visual?.kind === 'overlay') {
         const target = b.visual.target;
-        for (const id of clickTries) marks[id] = 'miss';
         if (outcome) {
           marks[target] = outcome.status === 'wrong' ? 'reveal' : 'ok';
         } else {
+          for (const id of clickTries) marks[id] = 'miss';
           delete marks[target];
           onPick = (id) => {
             if (outcome) return;
@@ -197,6 +198,7 @@ export function runQuiz(root, { title, quizKey, questions, onExit, onRestart }) 
         overlays: v.overlays,
         overlayKind: v.overlayKind,
         marks,
+        revealLabel,
         onPick,
         focusId: undefined,
         label: title,
@@ -207,10 +209,10 @@ export function runQuiz(root, { title, quizKey, questions, onExit, onRestart }) 
       let onPick;
       if (b.mode === 'click' && b.visual?.kind === 'map') {
         const target = b.visual.target;
-        for (const id of clickTries) marks[id] = 'miss';
         if (outcome) {
           marks[target] = outcome.status === 'wrong' ? 'reveal' : 'ok';
         } else {
+          for (const id of clickTries) marks[id] = 'miss';
           delete marks[target];
           onPick = (id) => {
             if (outcome) return;
@@ -231,7 +233,7 @@ export function runQuiz(root, { title, quizKey, questions, onExit, onRestart }) 
       const focus = b.visual?.kind === 'map' && b.mode !== 'click' ? b.visual.highlight : undefined;
       const cont = b.visual?.kind === 'map' ? b.visual.continent : undefined;
       const clickable = v.map === 'world' && cont && cont !== 'World' ? new Set(countriesForScope(cont).map((c) => c.id)) : undefined;
-      opts = { map: v.map, continent: cont, clickable, marks, onPick, focusId: focus, label: title, riverId: undefined };
+      opts = { map: v.map, continent: cont, clickable, colorful: false, marks, revealLabel, onPick, focusId: focus, label: title, riverId: undefined };
     }
     const key = `${opts.map}|${opts.continent ?? ''}|${opts.riverId ?? ''}|${opts.overlayKind ?? ''}|${(opts.box ?? []).join(',')}|${opts.overlays?.length ?? 0}`;
     if (map && key === mapKey) {

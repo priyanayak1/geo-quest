@@ -23,6 +23,10 @@
   --land: hsl(140 38% 80%);
   --land-hover: hsl(140 45% 70%);
   --land-stroke: hsl(0 0% 100%);
+  --quiz-land: hsl(40 28% 88%);
+  --quiz-land-hover: hsl(40 30% 79%);
+  --quiz-land-stroke: hsl(210 20% 62%);
+  --done-miss: hsl(8 55% 78%);
   --map-0: hsl(16 82% 82%);
   --map-1: hsl(142 48% 79%);
   --map-2: hsl(268 62% 84%);
@@ -71,6 +75,10 @@
   --land: hsl(150 22% 36%);
   --land-hover: hsl(150 30% 46%);
   --land-stroke: hsl(212 36% 15%);
+  --quiz-land: hsl(214 24% 28%);
+  --quiz-land-hover: hsl(214 26% 36%);
+  --quiz-land-stroke: hsl(214 26% 46%);
+  --done-miss: hsl(6 38% 36%);
   --map-0: hsl(16 42% 38%);
   --map-1: hsl(142 32% 35%);
   --map-2: hsl(268 34% 40%);
