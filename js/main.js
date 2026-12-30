@@ -11,16 +11,27 @@ export const NAV = {
     { to: '/cities', emoji: '🏙️', label: 'Cities' },
     { to: '/landmarks', emoji: '🗿', label: 'Landmarks' },
     { to: '/physical', emoji: '🏔️', label: 'Physical' },
+    { to: '/fillin', emoji: '⌨️', label: 'Fill-In' },
+    { to: '/silhouette', emoji: '🕵️', label: 'Silhouettes' },
+    { to: '/neighbors', emoji: '🤝', label: 'Neighbors' },
     { to: '/review', emoji: '🧠', label: 'Review' },
   ],
   play: [
     { to: '/krillion', emoji: '🦐', label: 'Krillion' },
     { to: '/atlas', emoji: '🔤', label: 'Atlas Duel' },
     { to: '/hop', emoji: '🧭', label: 'Country Hop' },
+    { to: '/news', emoji: '📰', label: 'News' },
   ],
 };
 
-const DESKTOP = [...NAV.learn.filter((n) => n.to !== '/review'), ...NAV.play, { to: '/progress', emoji: '📈', label: 'Me' }];
+const DESKTOP_GROUPS = [
+  { id: 'learn', emoji: '📚', label: 'Learn', items: NAV.learn },
+  { id: 'play', emoji: '🎮', label: 'Play', items: NAV.play },
+];
+const DESKTOP_LINKS = [
+  { to: '/explorer', emoji: '🔎', label: 'Explorer' },
+  { to: '/progress', emoji: '📈', label: 'Me' },
+];
 const TABS = [
   { id: 'home', emoji: '🏠', label: 'Home', to: '/' },
   { id: 'learn', emoji: '📚', label: 'Learn', sheet: 'learn' },
@@ -33,7 +44,40 @@ const tabbar = document.getElementById('tabbar');
 const sheet = document.getElementById('sheet');
 const backdrop = document.getElementById('sheet-backdrop');
 
-mount(desktopNav, DESKTOP.map((n) => h('a', { href: `#${n.to}`, 'data-to': n.to }, `${n.emoji} ${n.label}`)));
+function closeMenus() {
+  for (const d of desktopNav.querySelectorAll('.nav-drop')) {
+    d.querySelector('.nav-btn').setAttribute('aria-expanded', 'false');
+    d.querySelector('.nav-menu').hidden = true;
+  }
+}
+
+mount(desktopNav, [
+  ...DESKTOP_GROUPS.map((g) => {
+    const menu = h('div', { class: 'nav-menu', role: 'menu', hidden: true },
+      g.items.map((n) => h('a', { href: `#${n.to}`, role: 'menuitem', 'data-to': n.to, onclick: closeMenus }, `${n.emoji} ${n.label}`)));
+    const btn = h('button', {
+      type: 'button',
+      class: 'nav-btn',
+      'aria-haspopup': 'menu',
+      'aria-expanded': 'false',
+      onclick: (e) => {
+        e.stopPropagation();
+        const open = menu.hidden;
+        closeMenus();
+        if (open) {
+          menu.hidden = false;
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      },
+    }, `${g.emoji} ${g.label} ▾`);
+    return h('div', { class: 'nav-drop', 'data-group': g.id }, btn, menu);
+  }),
+  ...DESKTOP_LINKS.map((n) => h('a', { href: `#${n.to}`, 'data-to': n.to }, `${n.emoji} ${n.label}`)),
+]);
+
+document.addEventListener('click', (e) => {
+  if (!desktopNav.contains(e.target)) closeMenus();
+});
 mount(tabbar, TABS.map((t) =>
   t.to
     ? h('a', { href: `#${t.to}`, class: 'tab', 'data-tab': t.id }, h('span', { class: 'tab-emoji' }, t.emoji), h('span', null, t.label))
@@ -58,7 +102,10 @@ function closeSheet() {
 }
 backdrop.addEventListener('click', closeSheet);
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !sheet.hidden) closeSheet();
+  if (e.key === 'Escape') {
+    if (!sheet.hidden) closeSheet();
+    closeMenus();
+  }
 });
 
 // header stats + theme
@@ -74,7 +121,12 @@ syncShell(store.state);
 store.subscribe(syncShell);
 
 startRouter(document.getElementById('app'), (path, route) => {
+  closeMenus();
   for (const a of desktopNav.querySelectorAll('a')) a.classList.toggle('active', path.startsWith(a.dataset.to));
+  for (const d of desktopNav.querySelectorAll('.nav-drop')) {
+    const hasActive = !!d.querySelector('a.active');
+    d.querySelector('.nav-btn').classList.toggle('active', hasActive);
+  }
   for (const t of tabbar.querySelectorAll('.tab')) t.classList.toggle('active', t.dataset.tab === route.group);
   if (!sheet.hidden) closeSheet();
 });

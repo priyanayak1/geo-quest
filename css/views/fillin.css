@@ -1,0 +1,101 @@
+.fillin-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.fillin-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.fillin-stats {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.fillin-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-s);
+  font-weight: 800;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fillin-bar {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.fillin-bar input[type="text"] {
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.fillin-bar input[type="text"]:focus {
+  outline: none;
+  border-color: var(--ocean);
+}
+.fillin-bar .btn {
+  min-height: 44px;
+}
+
+.fillin-map-card {
+  padding: 10px;
+  margin-bottom: 14px;
+}
+.fillin-status {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  margin: 0 0 10px;
+  min-height: 1.3em;
+}
+.fillin-status.good { color: var(--good); }
+.fillin-status.bad { color: var(--bad); }
+
+.fillin-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.fillin-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.fillin-item.found {
+  background: var(--leaf-soft);
+  color: var(--good);
+}
+.fillin-item.missed {
+  background: color-mix(in srgb, var(--bad) 14%, var(--surface));
+  color: var(--bad);
+}
+
+@media (max-width: 600px) {
+  .fillin-stats { margin-left: 0; }
+  .fillin-bar .btn { flex: 1 1 auto; }
+  .fillin-checklist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

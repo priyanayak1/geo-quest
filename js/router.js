@@ -14,10 +14,15 @@ export const ROUTES = {
   '/landmarks': { load: () => import('./views/landmarks.js'), title: 'Landmarks & Wonders', group: 'learn' },
   '/physical': { load: () => import('./views/physical.js'), title: 'Physical Geography', group: 'learn' },
   '/rivers': { load: () => import('./views/physical.js'), title: 'Rivers · Physical Geography', group: 'learn' },
+  '/fillin': { load: () => import('./views/fillin.js'), title: 'Map Fill-In', group: 'learn' },
+  '/silhouette': { load: () => import('./views/silhouette.js'), title: 'Silhouettes', group: 'learn' },
+  '/neighbors': { load: () => import('./views/neighbors.js'), title: 'Borders & Neighbors', group: 'learn' },
   '/review': { load: () => import('./views/review.js'), title: 'Review', group: 'learn' },
   '/krillion': { load: () => import('./views/krillion.js'), title: 'Krillion Geography', group: 'play' },
   '/atlas': { load: () => import('./views/atlas.js'), title: 'Atlas Duel', group: 'play' },
   '/hop': { load: () => import('./views/hop.js'), title: 'Country Hop', group: 'play' },
+  '/news': { load: () => import('./views/news.js'), title: 'Daily News Geography', group: 'play' },
+  '/explorer': { load: () => import('./views/explorer.js'), title: 'Atlas Explorer', group: 'me' },
   '/progress': { load: () => import('./views/progress.js'), title: 'My Progress', group: 'me' },
 };
 

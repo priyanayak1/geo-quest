@@ -200,15 +200,19 @@ export default function render(root) {
       if (reveal.index >= 0) {
         const tier = tierOf(reveal.points);
         const meta = K_TIER_META[tier];
+        const factText = p.answers[reveal.index].fact || p.fact;
         result = [
           h('div', { class: 'k-tier', style: { background: `color-mix(in srgb, ${meta.color} 35%, transparent)` } },
             h('span', { class: 't-emoji' }, meta.emoji),
             h('span', { class: 't-name' }, tier),
             h('span', { class: 't-pts' }, `${p.answers[reveal.index].name} · +${reveal.points}`)),
-          reveal.points >= 75 ? h('p', { class: 'k-fact' }, `💡 ${p.answers[reveal.index].fact}`) : null,
+          factText ? h('p', { class: 'k-fact' }, `💡 ${factText}`) : null,
         ];
       } else {
-        result = h('div', { class: 'k-tier' }, h('span', { class: 't-emoji' }, '⏰'), h('span', { class: 't-name' }, 'Time’s up!'), h('span', { class: 't-pts' }, '+0'));
+        result = [
+          h('div', { class: 'k-tier' }, h('span', { class: 't-emoji' }, '⏰'), h('span', { class: 't-name' }, 'Time’s up!'), h('span', { class: 't-pts' }, '+0')),
+          p.fact ? h('p', { class: 'k-fact' }, `💡 ${p.fact}`) : null,
+        ];
       }
       const nextBtn = h('button', { id: 'k-next', class: 'btn sun k-next', type: 'button', onclick: next }, idx + 1 >= K_ROUND_SIZE ? 'See results 🐋' : 'Next prompt →');
       mount(revealEl,

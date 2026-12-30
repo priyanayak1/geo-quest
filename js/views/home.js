@@ -17,8 +17,13 @@ const TILES = [
   { to: '/cities', emoji: '🏙️', title: 'World Cities', desc: 'Pinpoint or name 35 major cities across every continent.', bg: 'linear-gradient(135deg, hsl(212 82% 52%), hsl(194 82% 46%))', prefix: ['city:'], total: WORLD_CITIES.length },
   { to: '/landmarks', emoji: '🗿', title: 'Landmarks', desc: 'Pinpoint or match 26 World Wonders & iconic monuments.', bg: 'linear-gradient(135deg, hsl(16 86% 56%), hsl(346 76% 54%))', prefix: ['landmark:'], total: WORLD_LANDMARKS.length },
   { to: '/physical', emoji: '🏔️', title: 'Physical', desc: 'Oceans & seas, 49 great rivers, mountain ranges, and deserts.', bg: 'linear-gradient(135deg, hsl(200 85% 50%), hsl(222 75% 52%))', prefix: ['river:', 'phys:water:', 'phys:mountain:', 'phys:desert:'], total: PHYSICAL_TOTAL },
+  { to: '/fillin', emoji: '⌨️', title: 'Map Fill-In', desc: 'Type every country or state you can. Each one lights up on the map.', bg: 'linear-gradient(135deg, hsl(140 55% 42%), hsl(96 55% 42%))', prefix: ['naming:'], total: COUNTRIES.length },
+  { to: '/silhouette', emoji: '🕵️', title: 'Silhouettes', desc: 'Guess the country from its shape. Distance and direction hints help.', bg: 'linear-gradient(135deg, hsl(230 45% 40%), hsl(262 50% 50%))', prefix: ['silhouette:'], total: COUNTRIES.length },
+  { to: '/neighbors', emoji: '🤝', title: 'Neighbors', desc: 'Click every country that shares a border with the target.', bg: 'linear-gradient(135deg, hsl(184 70% 38%), hsl(204 70% 46%))', prefix: ['neighbors:'], total: COUNTRIES.filter((c) => c.borders?.length).length },
+  { to: '/news', emoji: '📰', title: 'News Geography', desc: 'Today’s world headlines on the map, with a quick quiz.', bg: 'linear-gradient(135deg, hsl(4 70% 52%), hsl(24 85% 52%))' },
   { to: '/krillion', emoji: '🦐', title: 'Krillion', desc: 'Daily timed trivia. The rarer your answer, the more points.', bg: 'linear-gradient(135deg, hsl(256 65% 60%), hsl(285 60% 55%))' },
   { to: '/atlas', emoji: '🔤', title: 'Atlas Duel', desc: 'Country word-chain vs a bot. Last letter → first letter!', bg: 'linear-gradient(135deg, hsl(170 60% 40%), hsl(140 55% 42%))' },
+  { to: '/explorer', emoji: '🔎', title: 'Atlas Explorer', desc: 'Search or tap any country: flag, capital, neighbours, fun facts.', bg: 'linear-gradient(135deg, hsl(48 90% 50%), hsl(30 90% 54%))' },
   { to: '/hop', emoji: '🧭', title: 'Country Hop', desc: 'Find the shortest land route between two countries.', bg: 'linear-gradient(135deg, hsl(28 90% 55%), hsl(45 95% 52%))' },
 ];
 

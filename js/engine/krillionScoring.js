@@ -39,7 +39,7 @@ export function tierOf(points) {
 /** Is this answer the single rarest valid answer for the prompt? Those get bumped to 100. */
 export function isRarest(prompt, index) {
   const f = prompt.answers[index].fame;
-  return prompt.answers.every((a, i) => i === index || a.fame > f);
+  return prompt.answers.every((a, i) => i === index || a.fame >= f);
 }
 
 export function finalPoints(prompt, index) {

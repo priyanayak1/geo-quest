@@ -6,6 +6,8 @@ import { CITY_BY_ID, CITY_SCOPES, LANDMARK_BY_ID, PHYSICAL_PACKS, WORLD_CITIES, 
 import { shuffle } from './srs.js';
 import { normalize } from './fuzzy.js';
 import { langForCountry, langForSubdivision } from '../lib/speech.js';
+import { namingLabel, namingQuestionFromKey } from './naming.js';
+import { neighborsQuestionFromKey, silhouetteNeighborsLabel, silhouetteQuestionFromKey } from './silhouetteNeighbors.js';
 import CITIES from '../data/cities.json';
 
 /**
@@ -519,6 +521,9 @@ export function questionFromKey(key) {
       const found = findPhysical(a, b);
       return found ? physicalQuestion(found.pack, found.item, 'click') : null;
     }
+    case 'naming': return namingQuestionFromKey(key);
+    case 'silhouette': return silhouetteQuestionFromKey(key);
+    case 'neighbors': return neighborsQuestionFromKey(key);
   }
   return null;
 }
@@ -539,6 +544,8 @@ export function labelForKey(key) {
     case 'city': return `${CITY_BY_ID.get(a)?.name ?? a} (city)`;
     case 'landmark': return LANDMARK_BY_ID.get(a)?.name ?? a;
     case 'phys': return findPhysical(a, b)?.item.name ?? b ?? key;
+    case 'naming': return namingLabel(key);
+    case 'silhouette': case 'neighbors': return silhouetteNeighborsLabel(key);
     default: return key;
   }
 }

@@ -1,0 +1,53 @@
+<rss version="2.0">
+  <channel>
+    <title>World Feed</title>
+    <item>
+      <title>Flooding hits Atlanta, Georgia after heavy storms</title>
+      <link>https://example.com/georgia-us</link>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <description>&lt;p&gt;Emergency crews in &lt;b&gt;Georgia&lt;/b&gt; responded across Atlanta and Savannah.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Tbilisi protests continue in Georgia over election law</title>
+      <link>https://example.com/georgia-country</link>
+      <pubDate>Wed, 30 Dec 2026 11:00:00 GMT</pubDate>
+      <description>Thousands gathered in Georgia's capital ahead of parliamentary talks.</description>
+    </item>
+    <item>
+      <title>Chad Smith releases new drum album while N'Djamena summit opens in Chad</title>
+      <link>https://example.com/chad-test</link>
+      <pubDate>Wed, 30 Dec 2026 10:00:00 GMT</pubDate>
+      <description>Regional leaders met in Chad for Sahel security talks.</description>
+    </item>
+    <item>
+      <title>Chadwick says Chad Miller won the race</title>
+      <link>https://example.com/chad-person</link>
+      <pubDate>Wed, 30 Dec 2026 09:30:00 GMT</pubDate>
+      <description>Local sports update with no country mention.</description>
+    </item>
+    <item>
+      <title>Thanksgiving turkey prices drop</title>
+      <link>https://example.com/turkey-bird</link>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Grocery stores cut frozen turkey costs this week.</description>
+    </item>
+    <item>
+      <title>Papua New Guinea signs Pacific pact with Japan</title>
+      <link>https://example.com/png-jpn</link>
+      <pubDate>Wed, 30 Dec 2026 08:30:00 GMT</pubDate>
+      <description>Leaders from Papua New Guinea and Tokyo met to discuss coastal resilience and aid.</description>
+    </item>
+    <item>
+      <title>Niger and Nigeria agree on border trade corridor</title>
+      <link>https://example.com/niger-nigeria</link>
+      <pubDate>Wed, 30 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Customs officials from both West African neighbors met in Abuja.</description>
+    </item>
+    <item>
+      <title>Michael Jordan auctions sneakers</title>
+      <link>https://example.com/jordan-person</link>
+      <pubDate>Wed, 30 Dec 2026 07:00:00 GMT</pubDate>
+      <description>Basketball memorabilia sold at auction.</description>
+    </item>
+  </channel>
+</rss>
