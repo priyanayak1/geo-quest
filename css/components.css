@@ -106,7 +106,7 @@
 .speak-btn:active { transform: scale(0.94); }
 .speak-btn.speaking { background: var(--ocean); color: white; animation: speakPulse 0.8s ease-in-out infinite alternate; }
 @keyframes speakPulse { to { box-shadow: 0 0 0 6px color-mix(in srgb, var(--ocean) 25%, transparent); } }
-@media (pointer: coarse) { .speak-btn.sm { min-width: var(--tap); min-height: var(--tap); } }
+@media (pointer: coarse), (max-width: 767px) { .speak-btn.sm { min-width: var(--tap); min-height: var(--tap); } }
 
 /* ===== Quiz ===== */
 .quiz { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
@@ -122,6 +122,8 @@
 /* The globe is decoration in capital quizzes: hide it on phones so answers fit on screen */
 @media (max-width: 767px) { .visual-card.v-globe { display: none; } }
 .question-text { font-family: var(--font-display); font-size: clamp(1.25rem, 5vw, 1.8rem); font-weight: 600; line-height: 1.25; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.prompt-flag { width: 34px; height: 25px; border-radius: 5px; box-shadow: var(--shadow-s); flex-shrink: 0; }
+.question-clue { margin: -6px 0 14px; font-size: 0.96rem; line-height: 1.4; }
 .click-hint { margin: 0; }
 
 .choices { display: grid; grid-template-columns: 1fr; gap: 10px; }
@@ -139,7 +141,7 @@
 .choice.dim { opacity: 0.45; }
 .choice .key { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: hsl(0 0% 100% / 0.6); color: var(--ink-3); font-size: 0.75rem; margin-right: 8px; vertical-align: 1px; }
 .choice.flag-choice { padding: 8px; }
-.choice.flag-choice .fi { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 8px; display: block; box-shadow: var(--shadow-s); background-size: contain; background-repeat: no-repeat; background-position: center; }
+.choice.flag-choice .fi { width: auto; max-width: 100%; height: auto; max-height: clamp(92px, 20dvh, 170px); aspect-ratio: 4 / 3; margin: 0 auto; border-radius: 8px; display: block; box-shadow: var(--shadow-s); background-size: contain; background-repeat: no-repeat; background-position: center; }
 .choice .flag-name { margin-top: 6px; font-size: 0.85rem; }
 .choice-wrap { position: relative; display: flex; }
 .choice-wrap .choice { flex: 1; padding-right: 48px; }

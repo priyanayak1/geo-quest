@@ -33,4 +33,12 @@ describe('region maps', () => {
       for (const id of ids) expect(id, key).toMatch(/^[A-Z]{2}-[A-Z0-9]+$/);
     }
   });
+  it('registers all 11 regions including Puerto Rico (78 municipalities, 20 major)', () => {
+    for (const key of ['us', 'mx', 'pr', 'ca', 'br', 'in', 'au', 'cn', 'de', 'es', 'jp']) {
+      expect(REGIONS[key], key).toBeTruthy();
+      expect(SUBDIVISIONS[key]?.length, key).toBeGreaterThan(0);
+    }
+    expect(SUBDIVISIONS.pr).toHaveLength(78);
+    expect(SUBDIVISIONS.pr.filter((u) => u.major)).toHaveLength(20);
+  });
 });

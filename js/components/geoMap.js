@@ -4,9 +4,11 @@ import { zoom as d3zoom, zoomIdentity } from 'd3-zoom';
 import { loadGeo } from '../lib/geo.js';
 import { h } from '../lib/dom.js';
 import { COUNTRY_BY_ID } from '../data/countries.js';
+import { PACK_BY_KEY } from '../data/packs.js';
 import { REGIONS } from '../data/subdivisions.js';
 import { store } from '../store/progress.js';
 import { createTileLayer, TILE_ATTRIBUTION } from './tiles.js';
+import { buildOverlayLayer } from './mapOverlays.js';
 
 /**
  * Interactive SVG map with zoom/pan (mouse, wheel, pinch), highlights and tap-to-answer.
@@ -20,6 +22,9 @@ import { createTileLayer, TILE_ATTRIBUTION } from './tiles.js';
  * @typedef {Object} GeoMapOptions
  * @property {'world'|'us'|'mx'|'ca'|'in'} map
  * @property {string} [continent]               zoom the world map to a continent ('World' = whole map)
+ * @property {number[]} [box]                   custom [lon0, lat0, lon1, lat1] framing box for world map
+ * @property {Array<{id:string,name:string,coords:[number,number],line?:[number,number][],radius?:number}>} [overlays]
+ * @property {'city'|'landmark'|'water'|'mountain'|'desert'} [overlayKind]
  * @property {Record<string, MarkState>} [marks]
  * @property {Record<string, string>} [fills]   custom CSS fill per unit (turns off the 6-colour palette)
  * @property {(id: string) => void} [onPick]
@@ -34,7 +39,7 @@ import { createTileLayer, TILE_ATTRIBUTION } from './tiles.js';
 
 const W = 960;
 /** Height of the drawing per map, so each map keeps its natural shape (India is portrait). */
-const HEIGHT = { world: 500, us: 600, mx: 620, ca: 760, in: 1040 };
+const HEIGHT = { world: 500, us: 600, mx: 620, pr: 380, ca: 760, br: 660, in: 1040, au: 560, cn: 640, de: 760, es: 520, jp: 760 };
 const CONTINENT_H = 640;
 
 /** Units smaller than this (projected px²) on country maps get a ring to make them clickable. */
@@ -71,7 +76,7 @@ function boxGeo([x0, y0, x1, y1]) {
 
 function heightFor(o) {
   if (o.map !== 'world') return HEIGHT[o.map] ?? 600;
-  if (o.fitIds?.length || o.riverId || (o.continent && o.continent !== 'World')) return CONTINENT_H;
+  if (o.box || o.fitIds?.length || o.riverId || (o.continent && o.continent !== 'World')) return CONTINENT_H;
   return HEIGHT.world;
 }
 
@@ -87,6 +92,9 @@ function makeProjection(o, features, river) {
   if (o.map !== 'world') {
     rot = REGIONS[o.map]?.rot ?? 0; // keeps e.g. Alaska's Aleutians from being split at 180°
     fit = { type: 'FeatureCollection', features };
+  } else if (o.box) {
+    rot = -(o.box[0] + o.box[2]) / 2;
+    fit = boxGeo(o.box);
   } else if (o.fitIds && o.fitIds.length) {
     const pts = o.fitIds.map((id) => COUNTRY_BY_ID.get(id)).filter(Boolean).map((c) => [c.latlng[1], c.latlng[0]]);
     const xs = pts.map((p) => p[0]);
@@ -103,9 +111,13 @@ function makeProjection(o, features, river) {
     const b = geoPath().bounds(river);
     rot = -(b[0][0] + b[1][0]) / 2;
   } else if (o.continent && o.continent !== 'World') {
-    const cb = CONTINENT_BOX[o.continent];
-    rot = cb.rotate ?? -(cb.box[0] + cb.box[2]) / 2;
-    fit = boxGeo(cb.box);
+    const cb = CONTINENT_BOX[o.continent] ?? (PACK_BY_KEY.get(o.continent)?.box ? { box: PACK_BY_KEY.get(o.continent).box } : null);
+    if (cb) {
+      rot = cb.rotate ?? -(cb.box[0] + cb.box[2]) / 2;
+      fit = boxGeo(cb.box);
+    } else {
+      fit = boxGeo([-180, -57, 180, 78]);
+    }
   } else {
     fit = boxGeo([-180, -57, 180, 78]);
   }
@@ -118,7 +130,15 @@ function makeProjection(o, features, river) {
   return { proj: p, rot, H };
 }
 
-const structuralKey = (o) => [o.map, o.continent ?? '', o.riverId ?? '', (o.fitIds ?? []).join(',')].join('|');
+const structuralKey = (o) => [
+  o.map,
+  o.continent ?? '',
+  o.riverId ?? '',
+  (o.fitIds ?? []).join(','),
+  (o.box ?? []).join(','),
+  o.overlayKind ?? '',
+  (o.overlays ?? []).map((x) => x.id).join(','),
+].join('|');
 
 /** @param {GeoMapOptions} initial */
 export function createGeoMap(initial) {
@@ -136,17 +156,18 @@ export function createGeoMap(initial) {
   const svg = h('svg', { class: 'geo-map', role: 'img', 'aria-label': o.label ?? 'Map', viewBox: `0 0 ${W} ${heightFor(o)}` }, g);
   const loading = h('div', { class: 'map-loading' }, h('span', { class: 'muted' }, 'Loading map… 🗺️'));
   const hint = h('div', { class: 'map-hint', 'aria-live': 'polite' });
+  const resetPill = h('button', { type: 'button', class: 'map-reset-pill', 'aria-label': 'Reset zoom to full map', onclick: () => resetZoom() }, '⟲ Reset zoom');
   const tools = h(
     'div',
     { class: 'map-tools' },
-    h('button', { type: 'button', 'aria-label': 'Zoom in', onclick: () => zoomBy(1.8) }, '+'),
-    h('button', { type: 'button', 'aria-label': 'Zoom out', onclick: () => zoomBy(1 / 1.8) }, '−'),
+    h('button', { type: 'button', 'aria-label': 'Zoom in', onclick: () => zoomBy(1.6) }, '+'),
+    h('button', { type: 'button', 'aria-label': 'Zoom out', onclick: () => zoomBy(1 / 1.6) }, '−'),
     h('button', { type: 'button', 'aria-label': 'Reset zoom', onclick: () => resetZoom() }, '⟲'),
   );
   const styleBtn = h('button', { type: 'button', class: 'style-btn', onclick: () => store.updateSettings({ mapStyle: satellite() ? 'color' : 'satellite' }) });
   tools.prepend(styleBtn);
   const attribution = h('div', { class: 'map-attrib' }, TILE_ATTRIBUTION);
-  const el = h('div', { class: 'geo-map-wrap' }, svg, loading, hint, tools, attribution);
+  const el = h('div', { class: 'geo-map-wrap' }, svg, loading, hint, resetPill, tools, attribution);
   const satellite = () => (store.state.settings.mapStyle ?? 'satellite') === 'satellite';
   let lastT = zoomIdentity;
   function syncStyle() {
@@ -176,12 +197,18 @@ export function createGeoMap(initial) {
   ro?.observe(svg);
 
   const z = d3zoom()
-    .scaleExtent([1, 4096])
+    .scaleExtent([1, 24])
     .clickDistance(8)
+    .wheelDelta((event) => {
+      // Gently clamp wheel/trackpad pinch deltas so iPad Magic Keyboard never rockets to max zoom
+      const raw = -event.deltaY * (event.deltaMode === 1 ? 0.05 : event.deltaMode ? 1 : 0.002) * (event.ctrlKey ? 2.5 : 1);
+      return Math.max(-0.35, Math.min(0.35, raw));
+    })
     .on('zoom', (e) => {
       g.setAttribute('transform', e.transform.toString());
       k = e.transform.k;
       lastT = e.transform;
+      resetPill.classList.toggle('visible', k > 1.05);
       if (!rafPending) {
         rafPending = true;
         requestAnimationFrame(() => {
@@ -192,6 +219,12 @@ export function createGeoMap(initial) {
       }
     });
   select(svg).call(z).on('dblclick.zoom', null);
+  const preventDbl = (e) => e.preventDefault();
+  svg.addEventListener('dblclick', preventDbl);
+  const onEsc = (e) => {
+    if (e.key === 'Escape' && k > 1.05) resetZoom();
+  };
+  window.addEventListener('keydown', onEsc);
 
   function zoomBy(f) {
     select(svg).transition().duration(250).call(z.scaleBy, f);
@@ -240,7 +273,7 @@ export function createGeoMap(initial) {
     hintTimer = setTimeout(() => hint.classList.remove('show'), 1600);
   }
 
-  const isClickable = (id) => !!o.onPick && (!o.clickable || o.clickable.has(id));
+  const isClickable = (id) => !!o.onPick && (built?.overlays ? built.overlays.items.has(id) : !o.clickable || o.clickable.has(id));
 
   // ---- building ----
   async function build() {
@@ -328,9 +361,9 @@ export function createGeoMap(initial) {
     }
     frag.append(...isleEls, ...ringEls);
 
-    // Microstates and tiny islands get a clickable dot (world map only)
+    // Microstates and tiny islands get a clickable dot (world map without overlays only)
     const dotEls = [];
-    if (o.map === 'world') {
+    if (o.map === 'world' && !o.overlays?.length) {
       const shapeIds = new Set(features.map((f) => f.id));
       for (const c of COUNTRY_BY_ID.values()) {
         if (!smallIds.has(c.id) && shapeIds.has(c.id)) continue;
@@ -345,11 +378,13 @@ export function createGeoMap(initial) {
       }
     }
     frag.append(...dotEls);
+    const overlays = o.overlays?.length ? buildOverlayLayer(o.overlays, o.overlayKind ?? 'city', proj, path) : null;
+    if (overlays) frag.append(overlays.layer);
     const labelLayer = h('g', { class: 'labels' });
     frag.append(labelLayer);
 
     g.replaceChildren(frag);
-    built = { key, H, proj, path, features, units, ringEls, isleEls, dotEls, labelLayer };
+    built = { key, H, proj, path, features, units, ringEls, isleEls, dotEls, overlays, labelLayer };
     loading.hidden = true;
     lastFocus = Symbol('rebuild');
     applyClasses();
@@ -363,11 +398,12 @@ export function createGeoMap(initial) {
     if (!built) return;
     const useColors = o.colorful ?? !o.fills;
     const marks = o.marks ?? {};
+    const hasOverlays = !!built.overlays;
     svg.classList.toggle('clickable', !!o.onPick);
     svg.setAttribute('aria-label', o.label ?? 'Map');
     for (const [id, nodes] of built.units) {
-      const inPlay = !o.clickable || o.clickable.has(id);
-      const m = marks[id];
+      const inPlay = !hasOverlays && (!o.clickable || o.clickable.has(id));
+      const m = hasOverlays ? undefined : marks[id];
       for (const n of nodes) {
         const ci = useColors && inPlay && n.__colorIdx !== undefined ? `c${n.__colorIdx}` : '';
         let cls;
@@ -381,6 +417,7 @@ export function createGeoMap(initial) {
         else n.style.removeProperty('fill');
       }
     }
+    if (built.overlays) built.overlays.applyMarks(marks);
   }
 
   function drawLabels() {
@@ -405,6 +442,7 @@ export function createGeoMap(initial) {
     }
     for (const d of built.isleEls) d.setAttribute('r', 2 / s);
     for (const d of built.dotEls) d.setAttribute('r', 5.5 / s);
+    built.overlays?.rescale(s);
     for (const t of built.labelLayer.children) t.style.fontSize = `${15 / s}px`;
   }
 
@@ -426,7 +464,7 @@ export function createGeoMap(initial) {
         const bw = Math.max(bounds[1][0] - bounds[0][0], 1);
         const bh = Math.max(bounds[1][1] - bounds[0][1], 1);
         if (bw < 60 && bh < 60) {
-          const kk = Math.max(1, Math.min(8, Math.min((W * 0.12) / bw, (H * 0.12) / bh)));
+          const kk = Math.max(1, Math.min(4, Math.min((W * 0.12) / bw, (H * 0.12) / bh)));
           const cx = (bounds[0][0] + bounds[1][0]) / 2;
           const cy = (bounds[0][1] + bounds[1][1]) / 2;
           target = zoomIdentity.translate(W / 2 - kk * cx, H / 2 - kk * cy).scale(kk);
@@ -459,6 +497,8 @@ export function createGeoMap(initial) {
     destroy() {
       buildToken++;
       clearTimeout(hintTimer);
+      svg.removeEventListener('dblclick', preventDbl);
+      window.removeEventListener('keydown', onEsc);
       select(svg).on('.zoom', null);
       unsubStore();
       ro?.disconnect();

@@ -148,6 +148,7 @@ export function langForSubdivision(region, subdivisionId) {
 
 const LANG_LABELS = {
   'es-mx': 'Mexican Spanish',
+  'es-pr': 'Puerto Rican Spanish',
   'es-es': 'Spanish',
   'en-in': 'Indian English',
   'en-gb': 'British English',
@@ -162,6 +163,8 @@ const LANG_LABELS = {
   'pt-pt': 'Portuguese',
   'it-it': 'Italian',
   'de-de': 'German',
+  'zh-cn': 'Mandarin Chinese',
+  'ja-jp': 'Japanese',
   'nl-nl': 'Dutch',
   'pl-pl': 'Polish',
   'sv-se': 'Swedish',

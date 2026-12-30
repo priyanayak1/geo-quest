@@ -1,6 +1,8 @@
 import { COUNTRIES, COUNTRY_BY_ID, acceptedCapitals, acceptedNames, countriesIn } from '../data/countries.js';
+import { countriesForScope } from '../data/packs.js';
 import { REGIONS, SUBDIVISIONS } from '../data/subdivisions.js';
 import { RIVERS } from '../data/rivers.js';
+import { CITY_BY_ID, CITY_SCOPES, LANDMARK_BY_ID, PHYSICAL_PACKS, WORLD_CITIES, WORLD_LANDMARKS, findPhysical } from '../data/worldFeatures.js';
 import { shuffle } from './srs.js';
 import { normalize } from './fuzzy.js';
 import { langForCountry, langForSubdivision } from '../lib/speech.js';
@@ -30,6 +32,7 @@ import CITIES from '../data/cities.json';
 
 const CITY_DATA = CITIES;
 const COUNTRY_BY_NAME = new Map(COUNTRIES.map((c) => [c.name, c]));
+const COUNTRY_BY_CAPITAL = new Map(COUNTRIES.map((c) => [c.capitals[0], c]));
 
 const countryLangByName = (name) => {
   const c = COUNTRY_BY_NAME.get(name);
@@ -57,6 +60,28 @@ function cityChoices(correct, accepted, cities, ...fallbacks) {
   return shuffle([correct, ...out]);
 }
 
+/** Wrong options from nearby countries' real capitals (borders & subregion first, then continent, then world). */
+function nearbyCapitalChoices(c) {
+  const bad = new Set(acceptedCapitals(c).map(normalize));
+  const borderSet = new Set(c.borders ?? []);
+  const borders = COUNTRIES.filter((x) => borderSet.has(x.id)).map((x) => x.capitals[0]);
+  const sameSub = COUNTRIES.filter((x) => x.id !== c.id && x.subregion === c.subregion).map((x) => x.capitals[0]);
+  const sameCont = COUNTRIES.filter((x) => x.id !== c.id && x.continent === c.continent).map((x) => x.capitals[0]);
+  const all = COUNTRIES.filter((x) => x.id !== c.id).map((x) => x.capitals[0]);
+  const out = [];
+  const seen = new Set();
+  for (const pool of [shuffle(borders), shuffle(sameSub), shuffle(sameCont), shuffle(all)]) {
+    for (const cap of pool) {
+      const k = normalize(cap);
+      if (out.length >= 3) break;
+      if (!cap || bad.has(k) || seen.has(k)) continue;
+      seen.add(k);
+      out.push(cap);
+    }
+  }
+  return shuffle([c.capitals[0], ...out]);
+}
+
 const ALL_CAPITALS = COUNTRIES.flatMap(acceptedCapitals);
 const ALL_COUNTRY_NAMES = COUNTRIES.flatMap(acceptedNames);
 
@@ -78,14 +103,23 @@ function mcq(correct, near, far) {
 
 // ---------- Capitals ----------
 
-export function capitalQuestion(c, dir, mode) {
+export function capitalQuestion(c, dir, mode, choicesMode = 'cities') {
   const sameCont = countriesIn(c.continent);
   const cityLang = langForCountry(c, 'city');
   const nameLang = langForCountry(c, 'country');
   if (dir === 'country-to-capital') {
     const choices = mode === 'mcq'
-      ? cityChoices(c.capitals[0], acceptedCapitals(c), CITY_DATA.countries[c.id] ?? [], sameCont.map((x) => x.capitals[0]), COUNTRIES.map((x) => x.capitals[0]))
+      ? (choicesMode === 'capitals'
+          ? nearbyCapitalChoices(c)
+          : cityChoices(c.capitals[0], acceptedCapitals(c), CITY_DATA.countries[c.id] ?? [], sameCont.map((x) => x.capitals[0]), COUNTRIES.map((x) => x.capitals[0])))
       : undefined;
+    const choiceLangs = choices?.map((cap) => {
+      if (choicesMode === 'capitals') {
+        const owner = COUNTRY_BY_CAPITAL.get(cap);
+        return owner ? langForCountry(owner, 'city') : 'en-US';
+      }
+      return cityLang;
+    });
     return {
       key: `capital:${c.id}`,
       text: `What is the capital of ${c.name}?`,
@@ -96,13 +130,14 @@ export function capitalQuestion(c, dir, mode) {
       accepted: acceptedCapitals(c),
       competitors: ALL_CAPITALS,
       choices,
-      choiceLangs: choices?.map(() => cityLang),
+      choiceLangs,
       mode,
       visual: { kind: 'globe', countryId: c.id },
       fact: c.capitals.length > 1 ? `${c.name} has more than one capital: ${c.capitals.join(', ')}.` : undefined,
     };
   }
-  const choices = mode === 'mcq' ? mcq(c.name, sameCont.map((x) => x.name), COUNTRIES.map((x) => x.name)) : undefined;
+  const sameSubNames = COUNTRIES.filter((x) => x.id !== c.id && x.subregion === c.subregion).map((x) => x.name);
+  const choices = mode === 'mcq' ? mcq(c.name, sameSubNames.length >= 3 ? sameSubNames : sameCont.map((x) => x.name), COUNTRIES.map((x) => x.name)) : undefined;
   return {
     key: `capitalrev:${c.id}`,
     text: `${c.capitals[0]} is the capital of which country?`,
@@ -158,11 +193,12 @@ export function flagQuestion(c, dir, mode) {
 
 // ---------- Maps ----------
 
-export function mapItems(map, continent) {
+export function mapItems(map, scope, majorOnly = false) {
   if (map === 'world') {
-    return countriesIn(continent ?? 'World').map((c) => ({ id: c.id, name: c.name, accepted: acceptedNames(c) }));
+    return countriesForScope(scope ?? 'World').map((c) => ({ id: c.id, name: c.name, accepted: acceptedNames(c) }));
   }
-  return SUBDIVISIONS[map].map((s) => ({ id: s.id, name: s.name, accepted: [s.name, ...(s.aliases ?? [])], capital: s }));
+  const list = majorOnly ? SUBDIVISIONS[map].filter((u) => u.major) : SUBDIVISIONS[map];
+  return list.map((s) => ({ id: s.id, name: s.name, accepted: [s.name, ...(s.aliases ?? [])], capital: s }));
 }
 
 export function stateCapitalQuestion(region, s, mode) {
@@ -285,6 +321,165 @@ export function riverQuestion(item, mode) {
   };
 }
 
+// ---------- World Cities ----------
+
+export function cityItems(scopeId = 'All') {
+  return scopeId === 'All' ? WORLD_CITIES : WORLD_CITIES.filter((c) => c.region === scopeId);
+}
+
+function cityLangFor(city) {
+  if (city.cca2 === 'pr') return 'es-PR';
+  const c = COUNTRY_BY_ID.get(city.countryId);
+  return c ? langForCountry(c, 'city') : 'en-US';
+}
+
+export function cityQuestion(city, pool, mode, opts = {}) {
+  const lang = cityLangFor(city);
+  const accepted = Array.from(new Set([city.name, ...(city.aliases ?? [])]));
+  const competitors = WORLD_CITIES.flatMap((x) => [x.name, ...(x.aliases ?? [])]);
+  const box = opts.box ?? CITY_SCOPES.find((s) => s.id === opts.scopeId)?.box ?? null;
+  if (mode === 'click') {
+    return {
+      key: `city:${city.id}`,
+      text: `Find ${city.name}`,
+      promptFlag: opts.showFlag ? city.cca2 : undefined,
+      speakPrompt: city.name,
+      speakPromptLang: lang,
+      speakAnswerLang: lang,
+      answer: city.name,
+      accepted,
+      competitors,
+      mode: 'click',
+      visual: { kind: 'overlay', overlayKind: 'city', overlays: pool, target: city.id, box },
+      fact: city.detail,
+    };
+  }
+  const sameRegion = WORLD_CITIES.filter((x) => x.region === city.region).map((x) => x.name);
+  const choices = mode === 'mcq' ? mcq(city.name, sameRegion, WORLD_CITIES.map((x) => x.name)) : undefined;
+  return {
+    key: `city:${city.id}`,
+    text: 'Which major city is highlighted?',
+    speakAnswerLang: lang,
+    answer: city.name,
+    accepted,
+    competitors,
+    choices,
+    choiceLangs: choices?.map((name) => {
+      const match = WORLD_CITIES.find((x) => x.name === name);
+      return match ? cityLangFor(match) : 'en-US';
+    }),
+    mode,
+    visual: { kind: 'overlay', overlayKind: 'city', overlays: pool, highlight: city.id, box },
+    fact: city.detail,
+  };
+}
+
+// ---------- Landmarks & Wonders ----------
+
+export function landmarkItems(setFilter = 'all') {
+  return setFilter === 'wonders' ? WORLD_LANDMARKS.filter((l) => l.wonder) : WORLD_LANDMARKS;
+}
+
+const LANDMARK_COUNTRY_LABELS = Array.from(new Set(WORLD_LANDMARKS.map((l) => l.countryLabel)));
+
+function acceptedLandmarkCountries(l) {
+  const out = [l.countryLabel];
+  if (l.countryLabel.includes('/')) {
+    for (const part of l.countryLabel.split('/')) out.push(part.trim());
+  }
+  const c = COUNTRY_BY_ID.get(l.countryId);
+  if (c && l.cca2 !== 'pr') out.push(...acceptedNames(c));
+  if (l.cca2 === 'pr') out.push('Puerto Rico', 'United States', 'USA');
+  return Array.from(new Set(out));
+}
+
+export function landmarkQuestion(landmark, pool, mode, opts = {}) {
+  const c = COUNTRY_BY_ID.get(landmark.countryId);
+  const countryLang = landmark.cca2 === 'pr' ? 'es-PR' : c ? langForCountry(c, 'country') : 'en-US';
+  const clue = opts.showClues === false ? undefined : landmark.clue;
+  if (mode === 'click') {
+    return {
+      key: `landmark:${landmark.id}`,
+      text: `Find ${landmark.name}`,
+      clue,
+      speakPrompt: landmark.name,
+      speakAnswerLang: 'en-US',
+      answer: landmark.name,
+      accepted: [landmark.name],
+      competitors: WORLD_LANDMARKS.map((l) => l.name),
+      mode: 'click',
+      visual: { kind: 'overlay', overlayKind: 'landmark', overlays: pool, target: landmark.id },
+      fact: `${landmark.countryLabel} · ${landmark.clue}`,
+    };
+  }
+  const nearLabels = c
+    ? Array.from(new Set([
+        ...WORLD_LANDMARKS.filter((l) => l.id !== landmark.id && COUNTRY_BY_ID.get(l.countryId)?.continent === c.continent).map((l) => l.countryLabel),
+        ...countriesIn(c.continent).map((x) => x.name),
+      ]))
+    : LANDMARK_COUNTRY_LABELS;
+  const farLabels = Array.from(new Set([...LANDMARK_COUNTRY_LABELS, ...COUNTRIES.map((x) => x.name)]));
+  const choices = mode === 'mcq' ? mcq(landmark.countryLabel, nearLabels, farLabels) : undefined;
+  return {
+    key: `landmark:${landmark.id}`,
+    text: `Which country is ${landmark.name} in?`,
+    clue,
+    speakPrompt: landmark.name,
+    speakAnswerLang: countryLang,
+    answer: landmark.countryLabel,
+    accepted: acceptedLandmarkCountries(landmark),
+    competitors: [...ALL_COUNTRY_NAMES, ...LANDMARK_COUNTRY_LABELS],
+    choices,
+    choiceLangs: choices?.map((lbl) => (lbl === 'Puerto Rico' ? 'es-PR' : countryLangByName(lbl))),
+    mode,
+    fact: `${landmark.name} is in ${landmark.countryLabel} — ${landmark.clue}.`,
+  };
+}
+
+// ---------- Physical Geography ----------
+
+export function physicalItems(packId) {
+  return PHYSICAL_PACKS.find((p) => p.id === packId) ?? PHYSICAL_PACKS[0];
+}
+
+const PHYS_PROMPT = {
+  water: 'Which body of water is highlighted?',
+  mountain: 'Which mountain range is highlighted?',
+  desert: 'Which desert is highlighted?',
+};
+
+export function physicalQuestion(pack, item, mode) {
+  const accepted = Array.from(new Set([item.name, ...(item.aliases ?? [])]));
+  const competitors = pack.items.flatMap((x) => [x.name, ...(x.aliases ?? [])]);
+  if (mode === 'click') {
+    return {
+      key: `phys:${pack.kind}:${item.id}`,
+      text: `Find ${item.name}`,
+      speakPrompt: item.name,
+      speakAnswerLang: 'en-US',
+      answer: item.name,
+      accepted,
+      competitors,
+      mode: 'click',
+      visual: { kind: 'overlay', overlayKind: pack.kind, overlays: pack.items, target: item.id },
+      fact: item.detail,
+    };
+  }
+  const choices = mode === 'mcq' ? mcq(item.name, pack.items.map((x) => x.name), []) : undefined;
+  return {
+    key: `phys:${pack.kind}:${item.id}`,
+    text: PHYS_PROMPT[pack.kind] ?? 'Which feature is highlighted?',
+    speakAnswerLang: 'en-US',
+    answer: item.name,
+    accepted,
+    competitors,
+    choices,
+    mode,
+    visual: { kind: 'overlay', overlayKind: pack.kind, overlays: pack.items, highlight: item.id },
+    fact: item.detail,
+  };
+}
+
 // ---------- Mixed review (rebuild a question from its card key) ----------
 export function questionFromKey(key) {
   const [kind, a, b] = key.split(':');
@@ -312,6 +507,18 @@ export function questionFromKey(key) {
       const type = kind === 'river' ? 'name' : kind === 'rivermouth' ? 'mouth' : 'country';
       return r ? riverQuestion({ river: r, type }, 'mcq') : null;
     }
+    case 'city': {
+      const city = CITY_BY_ID.get(a);
+      return city ? cityQuestion(city, WORLD_CITIES, 'click', { showFlag: true }) : null;
+    }
+    case 'landmark': {
+      const l = LANDMARK_BY_ID.get(a);
+      return l ? landmarkQuestion(l, WORLD_LANDMARKS, 'mcq', { showClues: true }) : null;
+    }
+    case 'phys': {
+      const found = findPhysical(a, b);
+      return found ? physicalQuestion(found.pack, found.item, 'click') : null;
+    }
   }
   return null;
 }
@@ -329,6 +536,9 @@ export function labelForKey(key) {
     }
     case 'statecap': return `Capital of ${SUBDIVISIONS[a ]?.find((x) => x.id === b)?.name ?? b}`;
     case 'river': case 'rivermouth': case 'rivercountry': return `${RIVERS.find((r) => r.id === a)?.name ?? a} River`;
+    case 'city': return `${CITY_BY_ID.get(a)?.name ?? a} (city)`;
+    case 'landmark': return LANDMARK_BY_ID.get(a)?.name ?? a;
+    case 'phys': return findPhysical(a, b)?.item.name ?? b ?? key;
     default: return key;
   }
 }
