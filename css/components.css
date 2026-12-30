@@ -106,7 +106,7 @@
 .speak-btn:active { transform: scale(0.94); }
 .speak-btn.speaking { background: var(--ocean); color: white; animation: speakPulse 0.8s ease-in-out infinite alternate; }
 @keyframes speakPulse { to { box-shadow: 0 0 0 6px color-mix(in srgb, var(--ocean) 25%, transparent); } }
-@media (pointer: coarse) { .speak-btn.sm { min-width: var(--tap); min-height: var(--tap); } }
+@media (pointer: coarse), (max-width: 767px) { .speak-btn.sm { min-width: var(--tap); min-height: var(--tap); } }
 
 /* ===== Quiz ===== */
 .quiz { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
