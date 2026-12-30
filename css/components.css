@@ -139,7 +139,7 @@
 .choice.dim { opacity: 0.45; }
 .choice .key { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: hsl(0 0% 100% / 0.6); color: var(--ink-3); font-size: 0.75rem; margin-right: 8px; vertical-align: 1px; }
 .choice.flag-choice { padding: 8px; }
-.choice.flag-choice .fi { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 8px; display: block; box-shadow: var(--shadow-s); background-size: contain; background-repeat: no-repeat; background-position: center; }
+.choice.flag-choice .fi { width: auto; max-width: 100%; height: auto; max-height: clamp(92px, 20dvh, 170px); aspect-ratio: 4 / 3; margin: 0 auto; border-radius: 8px; display: block; box-shadow: var(--shadow-s); background-size: contain; background-repeat: no-repeat; background-position: center; }
 .choice .flag-name { margin-top: 6px; font-size: 0.85rem; }
 .choice-wrap { position: relative; display: flex; }
 .choice-wrap .choice { flex: 1; padding-right: 48px; }
