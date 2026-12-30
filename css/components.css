@@ -122,6 +122,8 @@
 /* The globe is decoration in capital quizzes: hide it on phones so answers fit on screen */
 @media (max-width: 767px) { .visual-card.v-globe { display: none; } }
 .question-text { font-family: var(--font-display); font-size: clamp(1.25rem, 5vw, 1.8rem); font-weight: 600; line-height: 1.25; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.prompt-flag { width: 34px; height: 25px; border-radius: 5px; box-shadow: var(--shadow-s); flex-shrink: 0; }
+.question-clue { margin: -6px 0 14px; font-size: 0.96rem; line-height: 1.4; }
 .click-hint { margin: 0; }
 
 .choices { display: grid; grid-template-columns: 1fr; gap: 10px; }

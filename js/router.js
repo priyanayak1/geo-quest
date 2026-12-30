@@ -10,6 +10,7 @@ export const ROUTES = {
   '/capitals': { load: () => import('./views/capitals.js'), title: 'Capitals Quiz', group: 'learn' },
   '/map': { load: () => import('./views/map.js'), title: 'Map Quiz', group: 'learn' },
   '/flags': { load: () => import('./views/flags.js'), title: 'Flags Quiz', group: 'learn' },
+  '/cities': { load: () => import('./views/cities.js'), title: 'World Cities', group: 'learn' },
   '/rivers': { load: () => import('./views/rivers.js'), title: 'Rivers Quiz', group: 'learn' },
   '/review': { load: () => import('./views/review.js'), title: 'Review', group: 'learn' },
   '/krillion': { load: () => import('./views/krillion.js'), title: 'Krillion Geography', group: 'play' },

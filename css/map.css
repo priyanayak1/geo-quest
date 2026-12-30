@@ -98,3 +98,61 @@
 .geo-map-wrap.sat:not(.tiles-failed) .geo-map circle.ring { fill: hsl(0 0% 100% / 0.12); stroke: white; }
 .geo-map-wrap.sat:not(.tiles-failed) .geo-map path.river { stroke: hsl(195 100% 70% / 0.55); }
 .geo-map-wrap.sat:not(.tiles-failed) .geo-map path.river.hl { stroke: hsl(190 100% 60%); }
+
+/* ===== Interactive map overlays (cities, landmarks, physical features) ===== */
+.geo-map.clickable g.overlay { cursor: pointer; }
+.geo-map g.overlay .ov-hit { fill: transparent; stroke: none; pointer-events: all; }
+.geo-map g.overlay .ov-line-hit { fill: none; stroke: transparent; stroke-linecap: round; stroke-linejoin: round; pointer-events: stroke; }
+.geo-map g.overlay .ov-pulse { fill: none; stroke: transparent; pointer-events: none; }
+.geo-map g.overlay .ov-pin { fill: var(--ocean); stroke: white; stroke-width: 2; transition: fill 0.15s, transform 0.15s; }
+.geo-map g.overlay .ov-core { fill: white; pointer-events: none; }
+.geo-map g.overlay .ov-star { fill: var(--coral); stroke: white; stroke-width: 1.8; stroke-linejoin: round; transition: fill 0.15s; }
+.geo-map g.overlay .ov-water-ring { fill: hsl(198 92% 52% / 0.22); stroke: hsl(198 92% 42%); stroke-width: 2; }
+.geo-map g.overlay .ov-ridge { fill: none; stroke: hsl(26 70% 42% / 0.85); stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; }
+.geo-map g.overlay .ov-peak { fill: hsl(26 75% 44%); stroke: white; stroke-width: 1.6; stroke-linejoin: round; }
+.geo-map g.overlay .ov-halo { fill: hsl(38 88% 58% / 0.34); stroke: hsl(34 85% 44%); stroke-width: 1.8; stroke-dasharray: 4 3; }
+.geo-map g.overlay.ov-desert .ov-pin { fill: hsl(34 85% 46%); stroke: white; }
+
+.geo-map.clickable g.overlay:not(.hl):not(.ok):not(.done):not(.miss):not(.reveal):hover .ov-pin,
+.geo-map.clickable g.overlay:not(.hl):not(.ok):not(.done):not(.miss):not(.reveal):hover .ov-star,
+.geo-map.clickable g.overlay:not(.hl):not(.ok):not(.done):not(.miss):not(.reveal):hover .ov-peak { fill: var(--sun); }
+.geo-map.clickable g.overlay:not(.hl):not(.ok):not(.done):not(.miss):not(.reveal):hover .ov-ridge { stroke: var(--sun); }
+.geo-map.clickable g.overlay:not(.hl):not(.ok):not(.done):not(.miss):not(.reveal):hover .ov-halo { fill: hsl(43 96% 56% / 0.48); stroke: var(--sun); }
+
+.geo-map g.overlay.hl .ov-pin,
+.geo-map g.overlay.hl .ov-star,
+.geo-map g.overlay.hl .ov-peak,
+.geo-map g.overlay.reveal .ov-pin,
+.geo-map g.overlay.reveal .ov-star,
+.geo-map g.overlay.reveal .ov-peak { fill: var(--sun); stroke: var(--ink); }
+.geo-map g.overlay.hl .ov-ridge,
+.geo-map g.overlay.reveal .ov-ridge { stroke: var(--sun); }
+.geo-map g.overlay.hl .ov-water-ring,
+.geo-map g.overlay.reveal .ov-water-ring { fill: hsl(43 96% 56% / 0.42); stroke: var(--sun); }
+.geo-map g.overlay.hl .ov-halo,
+.geo-map g.overlay.reveal .ov-halo { fill: hsl(43 96% 56% / 0.52); stroke: var(--sun); stroke-dasharray: none; }
+.geo-map g.overlay.hl .ov-pulse,
+.geo-map g.overlay.reveal .ov-pulse { fill: hsl(43 96% 56% / 0.32); stroke: var(--sun); stroke-width: 2; animation: pulse 0.85s ease-in-out infinite alternate; }
+.geo-map g.overlay.reveal .ov-ridge,
+.geo-map g.overlay.reveal .ov-halo { animation: pulse 0.85s ease-in-out infinite alternate; }
+
+.geo-map g.overlay.ok .ov-pin,
+.geo-map g.overlay.done .ov-pin,
+.geo-map g.overlay.ok .ov-star,
+.geo-map g.overlay.done .ov-star,
+.geo-map g.overlay.ok .ov-peak,
+.geo-map g.overlay.done .ov-peak { fill: #186a42; stroke: white; }
+.geo-map g.overlay.ok .ov-ridge,
+.geo-map g.overlay.done .ov-ridge { stroke: #186a42; }
+.geo-map g.overlay.ok .ov-water-ring,
+.geo-map g.overlay.done .ov-water-ring { fill: rgba(24, 106, 66, 0.32); stroke: #186a42; }
+.geo-map g.overlay.ok .ov-halo,
+.geo-map g.overlay.done .ov-halo { fill: rgba(24, 106, 66, 0.36); stroke: #186a42; stroke-dasharray: none; }
+
+.geo-map g.overlay.miss .ov-pin,
+.geo-map g.overlay.miss .ov-star,
+.geo-map g.overlay.miss .ov-peak { fill: var(--bad); stroke: white; }
+.geo-map g.overlay.miss .ov-ridge { stroke: var(--bad); }
+.geo-map g.overlay.miss .ov-water-ring,
+.geo-map g.overlay.miss .ov-halo { fill: color-mix(in srgb, var(--bad) 36%, transparent); stroke: var(--bad); }
+
