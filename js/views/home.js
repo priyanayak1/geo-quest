@@ -9,7 +9,7 @@ import { createGlobe } from '../components/globe.js';
 
 const TILES = [
   { to: '/capitals', emoji: '🏛️', title: 'Capitals', desc: 'World + every continent. Multiple choice or type it.', bg: 'linear-gradient(135deg, hsl(38 95% 58%), hsl(18 90% 58%))', prefix: ['capital:', 'capitalrev:'], total: COUNTRIES.length },
-  { to: '/map', emoji: '🗺️', title: 'Map Quiz', desc: 'Find countries & states: World, USA, Mexico, Canada, India.', bg: 'linear-gradient(135deg, hsl(152 60% 42%), hsl(176 65% 38%))', prefix: ['map:world:', 'mapname:world:'], total: COUNTRIES.length },
+  { to: '/map', emoji: '🗺️', title: 'Map Quiz', desc: 'World + 11 regional maps: US, Mexico, Puerto Rico, Canada, Brazil, India, Japan & more.', bg: 'linear-gradient(135deg, hsl(152 60% 42%), hsl(176 65% 38%))', prefix: ['map:world:', 'mapname:world:'], total: COUNTRIES.length },
   { to: '/flags', emoji: '🚩', title: 'Flags', desc: 'Stripes, stars, crescents. Can you name them all?', bg: 'linear-gradient(135deg, hsl(352 80% 60%), hsl(330 70% 55%))', prefix: ['flag:', 'flagrev:'], total: COUNTRIES.length },
   { to: '/rivers', emoji: '🌊', title: 'Rivers', desc: 'The world’s great rivers, with fun facts after every answer.', bg: 'linear-gradient(135deg, hsl(200 85% 50%), hsl(222 75% 52%))', prefix: ['river:'], total: RIVERS.length },
   { to: '/krillion', emoji: '🦐', title: 'Krillion', desc: 'Daily timed trivia. The rarer your answer, the more points.', bg: 'linear-gradient(135deg, hsl(256 65% 60%), hsl(285 60% 55%))' },

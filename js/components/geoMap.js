@@ -34,7 +34,7 @@ import { createTileLayer, TILE_ATTRIBUTION } from './tiles.js';
 
 const W = 960;
 /** Height of the drawing per map, so each map keeps its natural shape (India is portrait). */
-const HEIGHT = { world: 500, us: 600, mx: 620, ca: 760, in: 1040 };
+const HEIGHT = { world: 500, us: 600, mx: 620, pr: 380, ca: 760, br: 660, in: 1040, au: 560, cn: 640, de: 760, es: 520, jp: 760 };
 const CONTINENT_H = 640;
 
 /** Units smaller than this (projected px²) on country maps get a ring to make them clickable. */

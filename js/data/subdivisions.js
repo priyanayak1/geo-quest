@@ -1,20 +1,37 @@
+import REGION_UNITS from './regionUnits.json';
+
 /**
- * Country maps with states/provinces. Adding a map = an entry here + its units in SUBDIVISIONS
+ * Country maps with states/provinces/municipalities. Adding a map = an entry here + its units in SUBDIVISIONS
  * + public/geo/<key>.json (see CONTRIBUTING.md → "Adding a region map").
  *   country: ISO-3 of the country (for city distractors)   unitLabel/unitPlural: shown in questions
  *   rot: longitude rotation for the Mercator map (keeps the country from being split at 180°)
  *   lang: accent used to pronounce place names
+ *   noCapitalBonus: true when unit seats match the unit name (e.g. Puerto Rico municipalities)
  */
 export const REGIONS = {
   us: { key: 'us', name: 'United States', country: 'USA', unitLabel: 'state', unitPlural: 'states', emoji: '🗽', flag: 'us', color: '#3b82f6', rot: 100, lang: 'en-US' },
   mx: { key: 'mx', name: 'Mexico', country: 'MEX', unitLabel: 'state', unitPlural: 'states', emoji: '🌮', flag: 'mx', color: '#16a34a', rot: 102, lang: 'es-MX' },
+  pr: { key: 'pr', name: 'Puerto Rico', country: 'USA', unitLabel: 'municipality', unitPlural: 'municipalities', emoji: '🇵🇷', flag: 'pr', color: '#ef4444', rot: 66.5, lang: 'es-PR', noCapitalBonus: true, majorLabel: 'Major cities' },
   ca: { key: 'ca', name: 'Canada', country: 'CAN', unitLabel: 'province/territory', unitPlural: 'provinces & territories', emoji: '🍁', flag: 'ca', color: '#dc2626', rot: 96, lang: 'en-CA' },
+  br: { key: 'br', name: 'Brazil', country: 'BRA', unitLabel: 'state', unitPlural: 'states', emoji: '🌴', flag: 'br', color: '#15803d', rot: 53, lang: 'pt-BR' },
   in: { key: 'in', name: 'India', country: 'IND', unitLabel: 'state/territory', unitPlural: 'states & territories', emoji: '🐘', flag: 'in', color: '#f97316', rot: -80, lang: 'en-IN' },
+  au: { key: 'au', name: 'Australia', country: 'AUS', unitLabel: 'state/territory', unitPlural: 'states & territories', emoji: '🦘', flag: 'au', color: '#0284c7', rot: -134, lang: 'en-AU' },
+  cn: { key: 'cn', name: 'China', country: 'CHN', unitLabel: 'province/region', unitPlural: 'provinces & regions', emoji: '🐉', flag: 'cn', color: '#b91c1c', rot: -105, lang: 'zh-CN' },
+  de: { key: 'de', name: 'Germany', country: 'DEU', unitLabel: 'state', unitPlural: 'states', emoji: '🏰', flag: 'de', color: '#ca8a04', rot: -10.5, lang: 'de-DE' },
+  es: { key: 'es', name: 'Spain', country: 'ESP', unitLabel: 'autonomous community', unitPlural: 'autonomous communities', emoji: '💃', flag: 'es', color: '#d97706', rot: 4, lang: 'es-ES' },
+  jp: { key: 'jp', name: 'Japan', country: 'JPN', unitLabel: 'prefecture', unitPlural: 'prefectures', emoji: '🗻', flag: 'jp', color: '#e11d48', rot: -138, lang: 'ja-JP' },
 };
 
-const s = (id, name, capital, capitalAliases, aliases) => ({
-  id, name, capital, capitalAliases, aliases,
+const s = (id, name, capital, capitalAliases, aliases, extra) => ({
+  id, name, capital, capitalAliases, aliases, ...extra,
 });
+
+const PR_MAJOR_NAMES = new Set([
+  'San Juan', 'Bayamón', 'Carolina', 'Ponce', 'Caguas', 'Guaynabo',
+  'Mayagüez', 'Trujillo Alto', 'Arecibo', 'Fajardo', 'Guayama', 'Humacao',
+  'Aguadilla', 'Vega Baja', 'Manatí', 'Cayey', 'Cabo Rojo', 'Rincón',
+  'Vieques', 'Culebra',
+]);
 
 export const SUBDIVISIONS = {
   us: [
@@ -53,12 +70,27 @@ export const SUBDIVISIONS = {
     s('MX-TAM', 'Tamaulipas', 'Ciudad Victoria', ['Victoria']), s('MX-TLA', 'Tlaxcala', 'Tlaxcala'),
     s('MX-VER', 'Veracruz', 'Xalapa', ['Jalapa']), s('MX-YUC', 'Yucatán', 'Mérida'), s('MX-ZAC', 'Zacatecas', 'Zacatecas'),
   ],
+  pr: REGION_UNITS.pr.map((u) =>
+    s(u.id, u.name, u.name, undefined, u.aliases, { major: PR_MAJOR_NAMES.has(u.name) }),
+  ),
   ca: [
     s('CA-BC', 'British Columbia', 'Victoria'), s('CA-AB', 'Alberta', 'Edmonton'), s('CA-SK', 'Saskatchewan', 'Regina'),
     s('CA-MB', 'Manitoba', 'Winnipeg'), s('CA-ON', 'Ontario', 'Toronto'), s('CA-QC', 'Quebec', 'Quebec City', ['Québec', 'Quebec'], ['Québec']),
     s('CA-NB', 'New Brunswick', 'Fredericton'), s('CA-NS', 'Nova Scotia', 'Halifax'),
     s('CA-PE', 'Prince Edward Island', 'Charlottetown', undefined, ['PEI']), s('CA-NL', 'Newfoundland and Labrador', "St. John's", ['St Johns', 'Saint Johns'], ['Newfoundland']),
     s('CA-YT', 'Yukon', 'Whitehorse'), s('CA-NT', 'Northwest Territories', 'Yellowknife'), s('CA-NU', 'Nunavut', 'Iqaluit'),
+  ],
+  br: [
+    s('BR-AC', 'Acre', 'Rio Branco'), s('BR-AL', 'Alagoas', 'Maceió'), s('BR-AP', 'Amapá', 'Macapá'),
+    s('BR-AM', 'Amazonas', 'Manaus'), s('BR-BA', 'Bahia', 'Salvador'), s('BR-CE', 'Ceará', 'Fortaleza'),
+    s('BR-DF', 'Federal District (Brasília)', 'Brasília', ['Brasilia'], ['Distrito Federal', 'Brasília', 'Brasilia', 'DF']),
+    s('BR-ES', 'Espírito Santo', 'Vitória'), s('BR-GO', 'Goiás', 'Goiânia'), s('BR-MA', 'Maranhão', 'São Luís'),
+    s('BR-MT', 'Mato Grosso', 'Cuiabá'), s('BR-MS', 'Mato Grosso do Sul', 'Campo Grande'), s('BR-MG', 'Minas Gerais', 'Belo Horizonte'),
+    s('BR-PA', 'Pará', 'Belém'), s('BR-PB', 'Paraíba', 'João Pessoa'), s('BR-PR', 'Paraná', 'Curitiba'),
+    s('BR-PE', 'Pernambuco', 'Recife'), s('BR-PI', 'Piauí', 'Teresina'), s('BR-RJ', 'Rio de Janeiro', 'Rio de Janeiro', ['Rio']),
+    s('BR-RN', 'Rio Grande do Norte', 'Natal'), s('BR-RS', 'Rio Grande do Sul', 'Porto Alegre'), s('BR-RO', 'Rondônia', 'Porto Velho'),
+    s('BR-RR', 'Roraima', 'Boa Vista'), s('BR-SC', 'Santa Catarina', 'Florianópolis'), s('BR-SP', 'São Paulo', 'São Paulo'),
+    s('BR-SE', 'Sergipe', 'Aracaju'), s('BR-TO', 'Tocantins', 'Palmas'),
   ],
   in: [
     s('IN-AP', 'Andhra Pradesh', 'Amaravati'), s('IN-AR', 'Arunachal Pradesh', 'Itanagar'), s('IN-AS', 'Assam', 'Dispur'),
@@ -75,5 +107,80 @@ export const SUBDIVISIONS = {
     s('IN-CH', 'Chandigarh', 'Chandigarh'), s('IN-DH', 'Dadra and Nagar Haveli and Daman and Diu', 'Daman'),
     s('IN-DL', 'Delhi', 'New Delhi', ['Delhi']), s('IN-JK', 'Jammu and Kashmir', 'Srinagar', ['Jammu']),
     s('IN-LA', 'Ladakh', 'Leh'), s('IN-LD', 'Lakshadweep', 'Kavaratti'), s('IN-PY', 'Puducherry', 'Puducherry', ['Pondicherry'], ['Pondicherry']),
+  ],
+  au: [
+    s('AU-ACT', 'Australian Capital Territory', 'Canberra', undefined, ['ACT', 'Canberra']),
+    s('AU-NSW', 'New South Wales', 'Sydney', undefined, ['NSW']),
+    s('AU-NT', 'Northern Territory', 'Darwin', undefined, ['NT']),
+    s('AU-QLD', 'Queensland', 'Brisbane', undefined, ['QLD']),
+    s('AU-SA', 'South Australia', 'Adelaide', undefined, ['SA']),
+    s('AU-TAS', 'Tasmania', 'Hobart', undefined, ['TAS']),
+    s('AU-VIC', 'Victoria', 'Melbourne', undefined, ['VIC']),
+    s('AU-WA', 'Western Australia', 'Perth', undefined, ['WA']),
+  ],
+  cn: [
+    s('CN-AH', 'Anhui', 'Hefei'), s('CN-BJ', 'Beijing', 'Beijing', ['Peking']), s('CN-CQ', 'Chongqing', 'Chongqing'),
+    s('CN-FJ', 'Fujian', 'Fuzhou'), s('CN-GS', 'Gansu', 'Lanzhou'), s('CN-GD', 'Guangdong', 'Guangzhou', ['Canton']),
+    s('CN-GX', 'Guangxi', 'Nanning'), s('CN-GZ', 'Guizhou', 'Guiyang'), s('CN-HI', 'Hainan', 'Haikou'),
+    s('CN-HE', 'Hebei', 'Shijiazhuang'), s('CN-HL', 'Heilongjiang', 'Harbin'), s('CN-HA', 'Henan', 'Zhengzhou'),
+    s('CN-HB', 'Hubei', 'Wuhan'), s('CN-HN', 'Hunan', 'Changsha'),
+    s('CN-NM', 'Inner Mongolia', 'Hohhot', undefined, ['Nei Mongol']),
+    s('CN-JS', 'Jiangsu', 'Nanjing'), s('CN-JX', 'Jiangxi', 'Nanchang'), s('CN-JL', 'Jilin', 'Changchun'),
+    s('CN-LN', 'Liaoning', 'Shenyang'), s('CN-NX', 'Ningxia', 'Yinchuan'), s('CN-QH', 'Qinghai', 'Xining'),
+    s('CN-SN', 'Shaanxi', "Xi'an", ['Xian']), s('CN-SD', 'Shandong', 'Jinan'), s('CN-SH', 'Shanghai', 'Shanghai'),
+    s('CN-SX', 'Shanxi', 'Taiyuan'), s('CN-SC', 'Sichuan', 'Chengdu'), s('CN-TJ', 'Tianjin', 'Tianjin'),
+    s('CN-XZ', 'Tibet', 'Lhasa', undefined, ['Xizang']), s('CN-XJ', 'Xinjiang', 'Ürümqi', ['Urumqi']),
+    s('CN-YN', 'Yunnan', 'Kunming'), s('CN-ZJ', 'Zhejiang', 'Hangzhou'),
+  ],
+  de: [
+    s('DE-BW', 'Baden-Württemberg', 'Stuttgart'), s('DE-BY', 'Bavaria', 'Munich', ['München'], ['Bayern']),
+    s('DE-BE', 'Berlin', 'Berlin'), s('DE-BB', 'Brandenburg', 'Potsdam'), s('DE-HB', 'Bremen', 'Bremen'),
+    s('DE-HH', 'Hamburg', 'Hamburg'), s('DE-HE', 'Hesse', 'Wiesbaden', undefined, ['Hessen']),
+    s('DE-NI', 'Lower Saxony', 'Hanover', ['Hannover'], ['Niedersachsen']),
+    s('DE-MV', 'Mecklenburg-Vorpommern', 'Schwerin'),
+    s('DE-NW', 'North Rhine-Westphalia', 'Düsseldorf', ['Dusseldorf'], ['Nordrhein-Westfalen', 'NRW']),
+    s('DE-RP', 'Rhineland-Palatinate', 'Mainz', undefined, ['Rheinland-Pfalz']),
+    s('DE-SL', 'Saarland', 'Saarbrücken', ['Saarbrucken']),
+    s('DE-SN', 'Saxony', 'Dresden', undefined, ['Sachsen']),
+    s('DE-ST', 'Saxony-Anhalt', 'Magdeburg', undefined, ['Sachsen-Anhalt']),
+    s('DE-SH', 'Schleswig-Holstein', 'Kiel'),
+    s('DE-TH', 'Thuringia', 'Erfurt', undefined, ['Thüringen']),
+  ],
+  es: [
+    s('ES-AN', 'Andalusia', 'Seville', ['Sevilla'], ['Andalucía']),
+    s('ES-AR', 'Aragon', 'Zaragoza', undefined, ['Aragón']),
+    s('ES-AS', 'Asturias', 'Oviedo'),
+    s('ES-IB', 'Balearic Islands', 'Palma', ['Palma de Mallorca'], ['Islas Baleares', 'Illes Balears']),
+    s('ES-PV', 'Basque Country', 'Vitoria-Gasteiz', ['Vitoria', 'Gasteiz'], ['País Vasco', 'Euskadi']),
+    s('ES-CN', 'Canary Islands', 'Las Palmas', ['Santa Cruz de Tenerife', 'Las Palmas de Gran Canaria'], ['Islas Canarias']),
+    s('ES-CB', 'Cantabria', 'Santander'),
+    s('ES-CL', 'Castile and León', 'Valladolid', undefined, ['Castilla y León']),
+    s('ES-CM', 'Castilla-La Mancha', 'Toledo', undefined, ['Castile-La Mancha']),
+    s('ES-CT', 'Catalonia', 'Barcelona', undefined, ['Cataluña', 'Catalunya']),
+    s('ES-MD', 'Community of Madrid', 'Madrid', undefined, ['Madrid', 'Comunidad de Madrid']),
+    s('ES-EX', 'Extremadura', 'Mérida'),
+    s('ES-GA', 'Galicia', 'Santiago de Compostela', ['Santiago']),
+    s('ES-RI', 'La Rioja', 'Logroño', undefined, ['Rioja']),
+    s('ES-MC', 'Murcia', 'Murcia', undefined, ['Region of Murcia']),
+    s('ES-NC', 'Navarre', 'Pamplona', undefined, ['Navarra']),
+    s('ES-VC', 'Valencian Community', 'Valencia', undefined, ['Valencia', 'Comunidad Valenciana']),
+  ],
+  jp: [
+    s('JP-23', 'Aichi', 'Nagoya'), s('JP-05', 'Akita', 'Akita'), s('JP-02', 'Aomori', 'Aomori'),
+    s('JP-12', 'Chiba', 'Chiba'), s('JP-38', 'Ehime', 'Matsuyama'), s('JP-18', 'Fukui', 'Fukui'),
+    s('JP-40', 'Fukuoka', 'Fukuoka'), s('JP-07', 'Fukushima', 'Fukushima'), s('JP-21', 'Gifu', 'Gifu'),
+    s('JP-10', 'Gunma', 'Maebashi'), s('JP-34', 'Hiroshima', 'Hiroshima'), s('JP-01', 'Hokkaido', 'Sapporo', undefined, ['Hokkaidō']),
+    s('JP-28', 'Hyogo', 'Kobe', ['Kōbe'], ['Hyōgo']), s('JP-08', 'Ibaraki', 'Mito'), s('JP-17', 'Ishikawa', 'Kanazawa'),
+    s('JP-03', 'Iwate', 'Morioka'), s('JP-37', 'Kagawa', 'Takamatsu'), s('JP-46', 'Kagoshima', 'Kagoshima'),
+    s('JP-14', 'Kanagawa', 'Yokohama'), s('JP-39', 'Kochi', 'Kochi', ['Kōchi'], ['Kōchi']), s('JP-43', 'Kumamoto', 'Kumamoto'),
+    s('JP-26', 'Kyoto', 'Kyoto', ['Kyōto'], ['Kyōto']), s('JP-24', 'Mie', 'Tsu'), s('JP-04', 'Miyagi', 'Sendai'),
+    s('JP-45', 'Miyazaki', 'Miyazaki'), s('JP-20', 'Nagano', 'Nagano'), s('JP-42', 'Nagasaki', 'Nagasaki'),
+    s('JP-29', 'Nara', 'Nara'), s('JP-15', 'Niigata', 'Niigata'), s('JP-44', 'Oita', 'Oita', ['Ōita'], ['Ōita']),
+    s('JP-33', 'Okayama', 'Okayama'), s('JP-47', 'Okinawa', 'Naha'), s('JP-27', 'Osaka', 'Osaka', ['Ōsaka'], ['Ōsaka']),
+    s('JP-41', 'Saga', 'Saga'), s('JP-11', 'Saitama', 'Saitama'), s('JP-25', 'Shiga', 'Otsu', ['Ōtsu']),
+    s('JP-32', 'Shimane', 'Matsue'), s('JP-22', 'Shizuoka', 'Shizuoka'), s('JP-09', 'Tochigi', 'Utsunomiya'),
+    s('JP-36', 'Tokushima', 'Tokushima'), s('JP-13', 'Tokyo', 'Tokyo', ['Tōkyō']), s('JP-31', 'Tottori', 'Tottori'),
+    s('JP-16', 'Toyama', 'Toyama'), s('JP-30', 'Wakayama', 'Wakayama'), s('JP-06', 'Yamagata', 'Yamagata'),
+    s('JP-35', 'Yamaguchi', 'Yamaguchi'), s('JP-19', 'Yamanashi', 'Kofu', ['Kōfu']),
   ],
 };

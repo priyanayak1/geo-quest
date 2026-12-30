@@ -158,11 +158,12 @@ export function flagQuestion(c, dir, mode) {
 
 // ---------- Maps ----------
 
-export function mapItems(map, continent) {
+export function mapItems(map, continent, majorOnly = false) {
   if (map === 'world') {
     return countriesIn(continent ?? 'World').map((c) => ({ id: c.id, name: c.name, accepted: acceptedNames(c) }));
   }
-  return SUBDIVISIONS[map].map((s) => ({ id: s.id, name: s.name, accepted: [s.name, ...(s.aliases ?? [])], capital: s }));
+  const list = majorOnly ? SUBDIVISIONS[map].filter((u) => u.major) : SUBDIVISIONS[map];
+  return list.map((s) => ({ id: s.id, name: s.name, accepted: [s.name, ...(s.aliases ?? [])], capital: s }));
 }
 
 export function stateCapitalQuestion(region, s, mode) {
