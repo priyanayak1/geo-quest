@@ -11,12 +11,17 @@ export const NAV = {
     { to: '/cities', emoji: '🏙️', label: 'Cities' },
     { to: '/landmarks', emoji: '🗿', label: 'Landmarks' },
     { to: '/physical', emoji: '🏔️', label: 'Physical' },
+    { to: '/fillin', emoji: '⌨️', label: 'Fill-In' },
+    { to: '/silhouette', emoji: '🕵️', label: 'Silhouettes' },
+    { to: '/neighbors', emoji: '🤝', label: 'Neighbors' },
     { to: '/review', emoji: '🧠', label: 'Review' },
   ],
   play: [
     { to: '/krillion', emoji: '🦐', label: 'Krillion' },
     { to: '/atlas', emoji: '🔤', label: 'Atlas Duel' },
     { to: '/hop', emoji: '🧭', label: 'Country Hop' },
+    { to: '/news', emoji: '📰', label: 'News' },
+    { to: '/explorer', emoji: '🔎', label: 'Explorer' },
   ],
 };
 

@@ -1,0 +1,125 @@
+.sil-wrap {
+  max-width: 720px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sil-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.silhouette-svg {
+  width: min(100%, 420px);
+  height: auto;
+  display: block;
+  margin-inline: auto;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.silhouette-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+.silhouette-shape {
+  fill: var(--ink);
+  stroke: var(--bg);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.sil-form {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.sil-form input[type="text"] {
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.sil-form input[type="text"]:focus {
+  outline: none;
+  border-color: var(--ocean);
+}
+.sil-form .btn { min-height: 44px; }
+
+.sil-guesses {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+.sil-guess-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.sil-guess-row.ok {
+  background: var(--leaf-soft);
+  color: var(--good);
+}
+.sil-guess-empty {
+  height: 36px;
+  border-radius: 10px;
+  border: 1.5px dashed var(--line);
+}
+
+.sil-reveal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  width: 100%;
+  flex-wrap: wrap;
+}
+.sil-reveal.ok { background: var(--leaf-soft); }
+.sil-reveal.bad { background: color-mix(in srgb, var(--bad) 12%, var(--surface)); }
+
+.sil-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+@media (max-width: 540px) {
+  .sil-choices { grid-template-columns: 1fr; }
+}
+.sil-choice {
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.15s, background 0.15s;
+}
+.sil-choice:hover:not(:disabled) { border-color: var(--ocean); }
+.sil-choice.ok { border-color: var(--good); background: var(--leaf-soft); color: var(--good); }
+.sil-choice.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, var(--surface)); color: var(--bad); }
