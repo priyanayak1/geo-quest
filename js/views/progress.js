@@ -5,7 +5,7 @@ import { labelForKey } from '../engine/quizBuilder.js';
 import { COUNTRIES, CONTINENTS, CONTINENT_META } from '../data/countries.js';
 import { SUBDIVISIONS, REGIONS } from '../data/subdivisions.js';
 import { RIVERS } from '../data/rivers.js';
-import { WORLD_CITIES, WORLD_LANDMARKS } from '../data/worldFeatures.js';
+import { PHYSICAL_PACKS, WORLD_CITIES, WORLD_LANDMARKS } from '../data/worldFeatures.js';
 import { h, mount, scope } from '../lib/dom.js';
 import { createGeoMap } from '../components/geoMap.js';
 import { optionGroup, pageHead } from '../components/ui.js';
@@ -64,6 +64,11 @@ function masteryBars(cards) {
     { label: '🏙️ World Cities', ...pcts(ids('city:', WORLD_CITIES)), color: 'var(--ocean)' },
     { label: '🗿 Landmarks', ...pcts(ids('landmark:', WORLD_LANDMARKS)), color: 'var(--coral)' },
     { label: '🌊 Rivers', ...pcts(ids('river:', RIVERS)), color: 'var(--ocean)' },
+    ...PHYSICAL_PACKS.map((p) => ({
+      label: `${p.emoji} ${p.title}`,
+      ...pcts(ids(`phys:${p.kind}:`, p.items)),
+      color: p.kind === 'water' ? 'var(--ocean)' : p.kind === 'mountain' ? 'var(--leaf)' : 'var(--sun)',
+    })),
     ...Object.keys(REGIONS).map((k) => ({ label: `${REGIONS[k].emoji} ${REGIONS[k].name}`, ...pcts(ids(`map:${k}:|mapname:${k}:`, SUBDIVISIONS[k])), color: REGIONS[k].color })),
     ...CONTINENTS.map((c) => ({
       label: `${CONTINENT_META[c].emoji} ${c} capitals`,

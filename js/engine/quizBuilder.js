@@ -2,7 +2,7 @@ import { COUNTRIES, COUNTRY_BY_ID, acceptedCapitals, acceptedNames, countriesIn 
 import { countriesForScope } from '../data/packs.js';
 import { REGIONS, SUBDIVISIONS } from '../data/subdivisions.js';
 import { RIVERS } from '../data/rivers.js';
-import { CITY_BY_ID, CITY_SCOPES, LANDMARK_BY_ID, WORLD_CITIES, WORLD_LANDMARKS } from '../data/worldFeatures.js';
+import { CITY_BY_ID, CITY_SCOPES, LANDMARK_BY_ID, PHYSICAL_PACKS, WORLD_CITIES, WORLD_LANDMARKS, findPhysical } from '../data/worldFeatures.js';
 import { shuffle } from './srs.js';
 import { normalize } from './fuzzy.js';
 import { langForCountry, langForSubdivision } from '../lib/speech.js';
@@ -436,6 +436,50 @@ export function landmarkQuestion(landmark, pool, mode, opts = {}) {
   };
 }
 
+// ---------- Physical Geography ----------
+
+export function physicalItems(packId) {
+  return PHYSICAL_PACKS.find((p) => p.id === packId) ?? PHYSICAL_PACKS[0];
+}
+
+const PHYS_PROMPT = {
+  water: 'Which body of water is highlighted?',
+  mountain: 'Which mountain range is highlighted?',
+  desert: 'Which desert is highlighted?',
+};
+
+export function physicalQuestion(pack, item, mode) {
+  const accepted = Array.from(new Set([item.name, ...(item.aliases ?? [])]));
+  const competitors = pack.items.flatMap((x) => [x.name, ...(x.aliases ?? [])]);
+  if (mode === 'click') {
+    return {
+      key: `phys:${pack.kind}:${item.id}`,
+      text: `Find ${item.name}`,
+      speakPrompt: item.name,
+      speakAnswerLang: 'en-US',
+      answer: item.name,
+      accepted,
+      competitors,
+      mode: 'click',
+      visual: { kind: 'overlay', overlayKind: pack.kind, overlays: pack.items, target: item.id },
+      fact: item.detail,
+    };
+  }
+  const choices = mode === 'mcq' ? mcq(item.name, pack.items.map((x) => x.name), []) : undefined;
+  return {
+    key: `phys:${pack.kind}:${item.id}`,
+    text: PHYS_PROMPT[pack.kind] ?? 'Which feature is highlighted?',
+    speakAnswerLang: 'en-US',
+    answer: item.name,
+    accepted,
+    competitors,
+    choices,
+    mode,
+    visual: { kind: 'overlay', overlayKind: pack.kind, overlays: pack.items, highlight: item.id },
+    fact: item.detail,
+  };
+}
+
 // ---------- Mixed review (rebuild a question from its card key) ----------
 export function questionFromKey(key) {
   const [kind, a, b] = key.split(':');
@@ -471,6 +515,10 @@ export function questionFromKey(key) {
       const l = LANDMARK_BY_ID.get(a);
       return l ? landmarkQuestion(l, WORLD_LANDMARKS, 'mcq', { showClues: true }) : null;
     }
+    case 'phys': {
+      const found = findPhysical(a, b);
+      return found ? physicalQuestion(found.pack, found.item, 'click') : null;
+    }
   }
   return null;
 }
@@ -490,6 +538,7 @@ export function labelForKey(key) {
     case 'river': case 'rivermouth': case 'rivercountry': return `${RIVERS.find((r) => r.id === a)?.name ?? a} River`;
     case 'city': return `${CITY_BY_ID.get(a)?.name ?? a} (city)`;
     case 'landmark': return LANDMARK_BY_ID.get(a)?.name ?? a;
+    case 'phys': return findPhysical(a, b)?.item.name ?? b ?? key;
     default: return key;
   }
 }
