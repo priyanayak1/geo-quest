@@ -5,6 +5,7 @@ import { labelForKey } from '../engine/quizBuilder.js';
 import { COUNTRIES, CONTINENTS, CONTINENT_META } from '../data/countries.js';
 import { SUBDIVISIONS, REGIONS } from '../data/subdivisions.js';
 import { RIVERS } from '../data/rivers.js';
+import { WORLD_CITIES } from '../data/worldFeatures.js';
 import { h, mount, scope } from '../lib/dom.js';
 import { createGeoMap } from '../components/geoMap.js';
 import { optionGroup, pageHead } from '../components/ui.js';
@@ -60,6 +61,7 @@ function masteryBars(cards) {
     { label: '🏛️ Capitals', ...pcts(ids('capital:|capitalrev:', COUNTRIES)), color: 'var(--sun)' },
     { label: '🗺️ World map', ...pcts(ids('map:world:|mapname:world:', COUNTRIES)), color: 'var(--leaf)' },
     { label: '🚩 Flags', ...pcts(ids('flag:|flagrev:', COUNTRIES)), color: 'var(--coral)' },
+    { label: '🏙️ World Cities', ...pcts(ids('city:', WORLD_CITIES)), color: 'var(--ocean)' },
     { label: '🌊 Rivers', ...pcts(ids('river:', RIVERS)), color: 'var(--ocean)' },
     ...Object.keys(REGIONS).map((k) => ({ label: `${REGIONS[k].emoji} ${REGIONS[k].name}`, ...pcts(ids(`map:${k}:|mapname:${k}:`, SUBDIVISIONS[k])), color: REGIONS[k].color })),
     ...CONTINENTS.map((c) => ({

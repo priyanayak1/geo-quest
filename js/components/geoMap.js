@@ -8,6 +8,7 @@ import { PACK_BY_KEY } from '../data/packs.js';
 import { REGIONS } from '../data/subdivisions.js';
 import { store } from '../store/progress.js';
 import { createTileLayer, TILE_ATTRIBUTION } from './tiles.js';
+import { buildOverlayLayer } from './mapOverlays.js';
 
 /**
  * Interactive SVG map with zoom/pan (mouse, wheel, pinch), highlights and tap-to-answer.
@@ -21,6 +22,9 @@ import { createTileLayer, TILE_ATTRIBUTION } from './tiles.js';
  * @typedef {Object} GeoMapOptions
  * @property {'world'|'us'|'mx'|'ca'|'in'} map
  * @property {string} [continent]               zoom the world map to a continent ('World' = whole map)
+ * @property {number[]} [box]                   custom [lon0, lat0, lon1, lat1] framing box for world map
+ * @property {Array<{id:string,name:string,coords:[number,number],line?:[number,number][],radius?:number}>} [overlays]
+ * @property {'city'|'landmark'|'water'|'mountain'|'desert'} [overlayKind]
  * @property {Record<string, MarkState>} [marks]
  * @property {Record<string, string>} [fills]   custom CSS fill per unit (turns off the 6-colour palette)
  * @property {(id: string) => void} [onPick]
@@ -72,7 +76,7 @@ function boxGeo([x0, y0, x1, y1]) {
 
 function heightFor(o) {
   if (o.map !== 'world') return HEIGHT[o.map] ?? 600;
-  if (o.fitIds?.length || o.riverId || (o.continent && o.continent !== 'World')) return CONTINENT_H;
+  if (o.box || o.fitIds?.length || o.riverId || (o.continent && o.continent !== 'World')) return CONTINENT_H;
   return HEIGHT.world;
 }
 
@@ -88,6 +92,9 @@ function makeProjection(o, features, river) {
   if (o.map !== 'world') {
     rot = REGIONS[o.map]?.rot ?? 0; // keeps e.g. Alaska's Aleutians from being split at 180°
     fit = { type: 'FeatureCollection', features };
+  } else if (o.box) {
+    rot = -(o.box[0] + o.box[2]) / 2;
+    fit = boxGeo(o.box);
   } else if (o.fitIds && o.fitIds.length) {
     const pts = o.fitIds.map((id) => COUNTRY_BY_ID.get(id)).filter(Boolean).map((c) => [c.latlng[1], c.latlng[0]]);
     const xs = pts.map((p) => p[0]);
@@ -123,7 +130,15 @@ function makeProjection(o, features, river) {
   return { proj: p, rot, H };
 }
 
-const structuralKey = (o) => [o.map, o.continent ?? '', o.riverId ?? '', (o.fitIds ?? []).join(',')].join('|');
+const structuralKey = (o) => [
+  o.map,
+  o.continent ?? '',
+  o.riverId ?? '',
+  (o.fitIds ?? []).join(','),
+  (o.box ?? []).join(','),
+  o.overlayKind ?? '',
+  (o.overlays ?? []).map((x) => x.id).join(','),
+].join('|');
 
 /** @param {GeoMapOptions} initial */
 export function createGeoMap(initial) {
@@ -258,7 +273,7 @@ export function createGeoMap(initial) {
     hintTimer = setTimeout(() => hint.classList.remove('show'), 1600);
   }
 
-  const isClickable = (id) => !!o.onPick && (!o.clickable || o.clickable.has(id));
+  const isClickable = (id) => !!o.onPick && (built?.overlays ? built.overlays.items.has(id) : !o.clickable || o.clickable.has(id));
 
   // ---- building ----
   async function build() {
@@ -346,9 +361,9 @@ export function createGeoMap(initial) {
     }
     frag.append(...isleEls, ...ringEls);
 
-    // Microstates and tiny islands get a clickable dot (world map only)
+    // Microstates and tiny islands get a clickable dot (world map without overlays only)
     const dotEls = [];
-    if (o.map === 'world') {
+    if (o.map === 'world' && !o.overlays?.length) {
       const shapeIds = new Set(features.map((f) => f.id));
       for (const c of COUNTRY_BY_ID.values()) {
         if (!smallIds.has(c.id) && shapeIds.has(c.id)) continue;
@@ -363,11 +378,13 @@ export function createGeoMap(initial) {
       }
     }
     frag.append(...dotEls);
+    const overlays = o.overlays?.length ? buildOverlayLayer(o.overlays, o.overlayKind ?? 'city', proj, path) : null;
+    if (overlays) frag.append(overlays.layer);
     const labelLayer = h('g', { class: 'labels' });
     frag.append(labelLayer);
 
     g.replaceChildren(frag);
-    built = { key, H, proj, path, features, units, ringEls, isleEls, dotEls, labelLayer };
+    built = { key, H, proj, path, features, units, ringEls, isleEls, dotEls, overlays, labelLayer };
     loading.hidden = true;
     lastFocus = Symbol('rebuild');
     applyClasses();
@@ -381,11 +398,12 @@ export function createGeoMap(initial) {
     if (!built) return;
     const useColors = o.colorful ?? !o.fills;
     const marks = o.marks ?? {};
+    const hasOverlays = !!built.overlays;
     svg.classList.toggle('clickable', !!o.onPick);
     svg.setAttribute('aria-label', o.label ?? 'Map');
     for (const [id, nodes] of built.units) {
-      const inPlay = !o.clickable || o.clickable.has(id);
-      const m = marks[id];
+      const inPlay = !hasOverlays && (!o.clickable || o.clickable.has(id));
+      const m = hasOverlays ? undefined : marks[id];
       for (const n of nodes) {
         const ci = useColors && inPlay && n.__colorIdx !== undefined ? `c${n.__colorIdx}` : '';
         let cls;
@@ -399,6 +417,7 @@ export function createGeoMap(initial) {
         else n.style.removeProperty('fill');
       }
     }
+    if (built.overlays) built.overlays.applyMarks(marks);
   }
 
   function drawLabels() {
@@ -423,6 +442,7 @@ export function createGeoMap(initial) {
     }
     for (const d of built.isleEls) d.setAttribute('r', 2 / s);
     for (const d of built.dotEls) d.setAttribute('r', 5.5 / s);
+    built.overlays?.rescale(s);
     for (const t of built.labelLayer.children) t.style.fontSize = `${15 / s}px`;
   }
 

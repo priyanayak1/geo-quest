@@ -88,7 +88,7 @@ export function runQuiz(root, { title, quizKey, questions, onExit, onRestart }) 
       followOutcome = o;
     } else {
       outcome = o;
-      const isMapClick = b.visual?.kind === 'map' && b.mode === 'click';
+      const isMapClick = (b.visual?.kind === 'map' || b.visual?.kind === 'overlay') && b.mode === 'click';
       if (isMapClick) doneIds[b.visual.target] = o.status === 'wrong' ? 'miss' : 'done';
       const idx = queue[pos];
       if (!isMapClick && o.status === 'wrong' && !queue.slice(pos + 1).includes(idx) && queue.filter((x) => x === idx).length < 2) {
@@ -162,10 +162,46 @@ export function runQuiz(root, { title, quizKey, questions, onExit, onRestart }) 
       return;
     }
 
-    // maps (river or click/name)
+    // maps (river, overlay pins/features, or click/name)
     let opts;
     if (v.kind === 'river') {
       opts = { map: 'world', riverId: v.riverId, label: 'River map', marks: {}, onPick: undefined, focusId: undefined };
+    } else if (v.kind === 'overlay') {
+      const marks = { ...doneIds };
+      let onPick;
+      if (b.mode === 'click' && b.visual?.kind === 'overlay') {
+        const target = b.visual.target;
+        for (const id of clickTries) marks[id] = 'miss';
+        if (outcome) {
+          marks[target] = outcome.status === 'wrong' ? 'reveal' : 'ok';
+        } else {
+          delete marks[target];
+          onPick = (id) => {
+            if (outcome) return;
+            if (id === target) submit({ status: 'exact', tries: clickTries.length + 1 });
+            else if (!clickTries.includes(id)) {
+              clickTries = [...clickTries, id];
+              sfx.wrong();
+              if (clickTries.length >= MAX_CLICK_TRIES) submit({ status: 'wrong', tries: clickTries.length });
+              else render();
+            }
+          };
+        }
+      } else {
+        const hl = (b.visual?.kind === 'overlay' && b.visual.highlight) || v.highlight;
+        if (hl) marks[hl] = outcome && !inFollowUp ? (outcome.status === 'wrong' ? 'miss' : 'ok') : 'hl';
+      }
+      opts = {
+        map: 'world',
+        box: v.box,
+        overlays: v.overlays,
+        overlayKind: v.overlayKind,
+        marks,
+        onPick,
+        focusId: undefined,
+        label: title,
+        riverId: undefined,
+      };
     } else {
       const marks = { ...doneIds };
       let onPick;
@@ -197,7 +233,7 @@ export function runQuiz(root, { title, quizKey, questions, onExit, onRestart }) 
       const clickable = v.map === 'world' && cont && cont !== 'World' ? new Set(countriesForScope(cont).map((c) => c.id)) : undefined;
       opts = { map: v.map, continent: cont, clickable, marks, onPick, focusId: focus, label: title, riverId: undefined };
     }
-    const key = `${opts.map}|${opts.continent ?? ''}|${opts.riverId ?? ''}`;
+    const key = `${opts.map}|${opts.continent ?? ''}|${opts.riverId ?? ''}|${opts.overlayKind ?? ''}|${(opts.box ?? []).join(',')}|${opts.overlays?.length ?? 0}`;
     if (map && key === mapKey) {
       map.update(opts);
     } else {
@@ -281,16 +317,23 @@ export function runQuiz(root, { title, quizKey, questions, onExit, onRestart }) 
 
     const v = q.visual ?? b.visual;
     const triesLeft = MAX_CLICK_TRIES - clickTries.length;
+    const isOverlay = v?.kind === 'overlay';
     const isWorld = b.visual?.kind === 'map' && b.visual.map === 'world';
     mount(card,
-      h('div', { class: 'question-text', id: 'question-text' }, h('span', null, q.text), q.speakPrompt ? speakButton(q.speakPrompt, { lang: q.speakPromptLang }) : null),
+      h('div', { class: 'question-text', id: 'question-text' },
+        q.promptFlag ? h('span', { class: `fi fi-${q.promptFlag} prompt-flag`, 'aria-hidden': 'true' }) : null,
+        h('span', null, q.text),
+        q.speakPrompt ? speakButton(q.speakPrompt, { lang: q.speakPromptLang }) : null),
+      q.clue ? h('p', { class: 'muted question-clue' }, q.clue) : null,
       q.mode === 'mcq' ? choicesEl(q, o) : null,
       q.mode === 'type' ? typeEl(q, o) : null,
       q.mode === 'click' && !o ? h('p', { class: 'muted click-hint' },
-        'Tap it on the map! ',
+        isOverlay ? 'Tap the matching pin on the map! ' : 'Tap it on the map! ',
         clickTries.length > 0 ? h('b', { class: 'bad-text' }, `Not quite: ${triesLeft} ${triesLeft === 1 ? 'try' : 'tries'} left.`) : null,
         h('br'),
-        h('span', { class: 'tiny' }, `Pinch or use + / − to zoom, drag to pan. ${isWorld ? 'Tiny countries show up as dots.' : 'Small states and islands have circles around them.'}`)) : null,
+        h('span', { class: 'tiny' }, isOverlay
+          ? 'Pinch or use + / − to zoom, drag to pan.'
+          : `Pinch or use + / − to zoom, drag to pan. ${isWorld ? 'Tiny countries show up as dots.' : 'Small states and islands have circles around them.'}`)) : null,
       o ? feedback(q, o) : null,
       o && q.fact ? h('div', { class: 'fact fade-in' }, h('span', { class: 'fact-emoji' }, v?.kind === 'river' ? '🐟' : '💡'), h('span', null, q.fact)) : null,
     );
