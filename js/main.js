@@ -9,6 +9,7 @@ export const NAV = {
     { to: '/map', emoji: '🗺️', label: 'Maps' },
     { to: '/flags', emoji: '🚩', label: 'Flags' },
     { to: '/cities', emoji: '🏙️', label: 'Cities' },
+    { to: '/landmarks', emoji: '🗿', label: 'Landmarks' },
     { to: '/rivers', emoji: '🌊', label: 'Rivers' },
     { to: '/review', emoji: '🧠', label: 'Review' },
   ],

@@ -4,7 +4,7 @@ import { store } from '../store/progress.js';
 import { isLearned, isMastered } from '../engine/srs.js';
 import { COUNTRIES } from '../data/countries.js';
 import { RIVERS } from '../data/rivers.js';
-import { WORLD_CITIES } from '../data/worldFeatures.js';
+import { WORLD_CITIES, WORLD_LANDMARKS } from '../data/worldFeatures.js';
 import { easternDateKey } from '../engine/krillionScoring.js';
 import { createGlobe } from '../components/globe.js';
 
@@ -13,6 +13,7 @@ const TILES = [
   { to: '/map', emoji: '🗺️', title: 'Map Quiz', desc: 'World + 11 regional maps: US, Mexico, Puerto Rico, Canada, Brazil, India, Japan & more.', bg: 'linear-gradient(135deg, hsl(152 60% 42%), hsl(176 65% 38%))', prefix: ['map:world:', 'mapname:world:'], total: COUNTRIES.length },
   { to: '/flags', emoji: '🚩', title: 'Flags', desc: 'Stripes, stars, crescents. Can you name them all?', bg: 'linear-gradient(135deg, hsl(352 80% 60%), hsl(330 70% 55%))', prefix: ['flag:', 'flagrev:'], total: COUNTRIES.length },
   { to: '/cities', emoji: '🏙️', title: 'World Cities', desc: 'Pinpoint or name 35 major cities across every continent.', bg: 'linear-gradient(135deg, hsl(212 82% 52%), hsl(194 82% 46%))', prefix: ['city:'], total: WORLD_CITIES.length },
+  { to: '/landmarks', emoji: '🗿', title: 'Landmarks', desc: 'Pinpoint or match 26 World Wonders & iconic monuments.', bg: 'linear-gradient(135deg, hsl(16 86% 56%), hsl(346 76% 54%))', prefix: ['landmark:'], total: WORLD_LANDMARKS.length },
   { to: '/rivers', emoji: '🌊', title: 'Rivers', desc: 'The world’s great rivers, with fun facts after every answer.', bg: 'linear-gradient(135deg, hsl(200 85% 50%), hsl(222 75% 52%))', prefix: ['river:'], total: RIVERS.length },
   { to: '/krillion', emoji: '🦐', title: 'Krillion', desc: 'Daily timed trivia. The rarer your answer, the more points.', bg: 'linear-gradient(135deg, hsl(256 65% 60%), hsl(285 60% 55%))' },
   { to: '/atlas', emoji: '🔤', title: 'Atlas Duel', desc: 'Country word-chain vs a bot. Last letter → first letter!', bg: 'linear-gradient(135deg, hsl(170 60% 40%), hsl(140 55% 42%))' },
