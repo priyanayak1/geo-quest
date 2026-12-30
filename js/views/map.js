@@ -1,5 +1,6 @@
 import { h, mount } from '../lib/dom.js';
 import { CONTINENTS, CONTINENT_META } from '../data/countries.js';
+import { PACK_OPTIONS, scopeLabel } from '../data/packs.js';
 import { REGIONS } from '../data/subdivisions.js';
 import { mapItems, mapQuestion } from '../engine/quizBuilder.js';
 import { isLearned, isMastered } from '../engine/srs.js';
@@ -38,10 +39,10 @@ export default function render(root) {
     }
     const mastered = items.filter((it) => isMastered(cards[prefix + it.id])).length;
     const learned = items.filter((it) => isLearned(cards[prefix + it.id])).length;
-    const label = map === 'world' ? (scope === 'World' ? 'World' : scope) : REGIONS[map].name;
+    const label = map === 'world' ? scopeLabel(scope) : REGIONS[map].name;
     const unit = map === 'world' ? 'countries' : REGIONS[map].unitPlural;
 
-    const opts = { map, continent: continent(), fills, label: `${label} preview` };
+    const opts = { map, continent: continent(), clickable: map === 'world' && scope !== 'World' ? new Set(items.map((it) => it.id)) : undefined, fills, label: `${label} preview` };
     if (preview) preview.update(opts);
     else preview = createGeoMap(opts);
 
@@ -54,6 +55,8 @@ export default function render(root) {
             options: [{ value: 'world', label: '🌍 World' }, ...Object.keys(REGIONS).map((k) => ({ value: k, label: `${REGIONS[k].emoji} ${REGIONS[k].name}` }))] }),
           map === 'world' ? optionGroup({ id: 'continent', title: 'Zoom to', value: scope, onChange: set((v) => (scope = v)),
             options: [{ value: 'World', label: 'Whole world' }, ...CONTINENTS.map((c) => ({ value: c, label: `${CONTINENT_META[c].emoji} ${c}` }))] }) : null,
+          map === 'world' ? optionGroup({ id: 'pack', title: 'Themed packs', value: scope, onChange: set((v) => (scope = v)),
+            options: PACK_OPTIONS }) : null,
           optionGroup({ id: 'mode', title: 'How to answer', value: mode, onChange: set((v) => (mode = v)),
             options: [{ value: 'click', label: '👆 Find it on the map' }, { value: 'mcq', label: '🔘 Name it (choices)' }, { value: 'type', label: '⌨️ Name it (type)' }] }),
           map !== 'world' ? optionGroup({ id: 'capitals', title: 'Capital bonus round', value: capitals ? 'on' : 'off', onChange: set((v) => (capitals = v === 'on')),

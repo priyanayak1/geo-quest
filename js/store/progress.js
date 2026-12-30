@@ -38,7 +38,7 @@ const initial = () => ({
   daily10: { completed: {}, currentStreak: 0, bestStreak: 0 },
   /** Best run per timed pack (Fill-In, Cities, Landmarks…): { [packId]: { accuracy, secs, attempts, at } } */
   regionBest: {},
-  settings: { theme: 'light', sound: true, autoSpeak: false, sessionSize: 15, order: 'smart', mapStyle: 'satellite' },
+  settings: { theme: 'light', sound: true, autoSpeak: false, sessionSize: 15, order: 'smart', mapStyle: 'satellite', capitalChoices: 'capitals' },
 });
 
 export const PERSISTED_KEYS = Object.keys(initial());

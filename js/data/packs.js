@@ -1,6 +1,6 @@
 // Themed country packs, ported from GeoAtlas (Sebastian Caballero).
 // Used as a scope filter alongside the continents in Capitals, Flags, Map and Fill-In.
-import { COUNTRIES, COUNTRY_BY_ID } from './countries.js';
+import { COUNTRIES, COUNTRY_BY_ID, countriesIn } from './countries.js';
 
 const PACK_IDS = {
   spanish: ['ARG', 'BOL', 'CHL', 'COL', 'CRI', 'CUB', 'DOM', 'ECU', 'SLV', 'GNQ', 'GTM', 'HND', 'MEX', 'NIC', 'PAN', 'PRY', 'PER', 'ESP', 'URY', 'VEN'],
@@ -46,6 +46,18 @@ export const isPack = (scope) => PACK_BY_KEY.has(scope);
 /** Countries in a pack (unknown ids skipped). */
 export function packCountries(key) {
   return (PACK_BY_KEY.get(key)?.ids ?? []).map((id) => COUNTRY_BY_ID.get(id)).filter(Boolean);
+}
+
+/** Countries for any scope: 'World', a continent name, or a 'pack:...' key. */
+export function countriesForScope(scope) {
+  if (isPack(scope)) return packCountries(scope);
+  return countriesIn(scope || 'World');
+}
+
+/** Human-readable label for any scope. */
+export function scopeLabel(scope) {
+  if (isPack(scope)) return PACK_BY_KEY.get(scope).label;
+  return scope || 'World';
 }
 
 /** Chip options for optionGroup: one per pack, with its size. */

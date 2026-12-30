@@ -1,4 +1,5 @@
 import { COUNTRIES, COUNTRY_BY_ID, acceptedCapitals, acceptedNames, countriesIn } from '../data/countries.js';
+import { countriesForScope } from '../data/packs.js';
 import { REGIONS, SUBDIVISIONS } from '../data/subdivisions.js';
 import { RIVERS } from '../data/rivers.js';
 import { shuffle } from './srs.js';
@@ -30,6 +31,7 @@ import CITIES from '../data/cities.json';
 
 const CITY_DATA = CITIES;
 const COUNTRY_BY_NAME = new Map(COUNTRIES.map((c) => [c.name, c]));
+const COUNTRY_BY_CAPITAL = new Map(COUNTRIES.map((c) => [c.capitals[0], c]));
 
 const countryLangByName = (name) => {
   const c = COUNTRY_BY_NAME.get(name);
@@ -57,6 +59,28 @@ function cityChoices(correct, accepted, cities, ...fallbacks) {
   return shuffle([correct, ...out]);
 }
 
+/** Wrong options from nearby countries' real capitals (borders & subregion first, then continent, then world). */
+function nearbyCapitalChoices(c) {
+  const bad = new Set(acceptedCapitals(c).map(normalize));
+  const borderSet = new Set(c.borders ?? []);
+  const borders = COUNTRIES.filter((x) => borderSet.has(x.id)).map((x) => x.capitals[0]);
+  const sameSub = COUNTRIES.filter((x) => x.id !== c.id && x.subregion === c.subregion).map((x) => x.capitals[0]);
+  const sameCont = COUNTRIES.filter((x) => x.id !== c.id && x.continent === c.continent).map((x) => x.capitals[0]);
+  const all = COUNTRIES.filter((x) => x.id !== c.id).map((x) => x.capitals[0]);
+  const out = [];
+  const seen = new Set();
+  for (const pool of [shuffle(borders), shuffle(sameSub), shuffle(sameCont), shuffle(all)]) {
+    for (const cap of pool) {
+      const k = normalize(cap);
+      if (out.length >= 3) break;
+      if (!cap || bad.has(k) || seen.has(k)) continue;
+      seen.add(k);
+      out.push(cap);
+    }
+  }
+  return shuffle([c.capitals[0], ...out]);
+}
+
 const ALL_CAPITALS = COUNTRIES.flatMap(acceptedCapitals);
 const ALL_COUNTRY_NAMES = COUNTRIES.flatMap(acceptedNames);
 
@@ -78,14 +102,23 @@ function mcq(correct, near, far) {
 
 // ---------- Capitals ----------
 
-export function capitalQuestion(c, dir, mode) {
+export function capitalQuestion(c, dir, mode, choicesMode = 'cities') {
   const sameCont = countriesIn(c.continent);
   const cityLang = langForCountry(c, 'city');
   const nameLang = langForCountry(c, 'country');
   if (dir === 'country-to-capital') {
     const choices = mode === 'mcq'
-      ? cityChoices(c.capitals[0], acceptedCapitals(c), CITY_DATA.countries[c.id] ?? [], sameCont.map((x) => x.capitals[0]), COUNTRIES.map((x) => x.capitals[0]))
+      ? (choicesMode === 'capitals'
+          ? nearbyCapitalChoices(c)
+          : cityChoices(c.capitals[0], acceptedCapitals(c), CITY_DATA.countries[c.id] ?? [], sameCont.map((x) => x.capitals[0]), COUNTRIES.map((x) => x.capitals[0])))
       : undefined;
+    const choiceLangs = choices?.map((cap) => {
+      if (choicesMode === 'capitals') {
+        const owner = COUNTRY_BY_CAPITAL.get(cap);
+        return owner ? langForCountry(owner, 'city') : 'en-US';
+      }
+      return cityLang;
+    });
     return {
       key: `capital:${c.id}`,
       text: `What is the capital of ${c.name}?`,
@@ -96,13 +129,14 @@ export function capitalQuestion(c, dir, mode) {
       accepted: acceptedCapitals(c),
       competitors: ALL_CAPITALS,
       choices,
-      choiceLangs: choices?.map(() => cityLang),
+      choiceLangs,
       mode,
       visual: { kind: 'globe', countryId: c.id },
       fact: c.capitals.length > 1 ? `${c.name} has more than one capital: ${c.capitals.join(', ')}.` : undefined,
     };
   }
-  const choices = mode === 'mcq' ? mcq(c.name, sameCont.map((x) => x.name), COUNTRIES.map((x) => x.name)) : undefined;
+  const sameSubNames = COUNTRIES.filter((x) => x.id !== c.id && x.subregion === c.subregion).map((x) => x.name);
+  const choices = mode === 'mcq' ? mcq(c.name, sameSubNames.length >= 3 ? sameSubNames : sameCont.map((x) => x.name), COUNTRIES.map((x) => x.name)) : undefined;
   return {
     key: `capitalrev:${c.id}`,
     text: `${c.capitals[0]} is the capital of which country?`,
@@ -158,9 +192,9 @@ export function flagQuestion(c, dir, mode) {
 
 // ---------- Maps ----------
 
-export function mapItems(map, continent) {
+export function mapItems(map, scope) {
   if (map === 'world') {
-    return countriesIn(continent ?? 'World').map((c) => ({ id: c.id, name: c.name, accepted: acceptedNames(c) }));
+    return countriesForScope(scope ?? 'World').map((c) => ({ id: c.id, name: c.name, accepted: acceptedNames(c) }));
   }
   return SUBDIVISIONS[map].map((s) => ({ id: s.id, name: s.name, accepted: [s.name, ...(s.aliases ?? [])], capital: s }));
 }
