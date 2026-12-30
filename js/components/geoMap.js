@@ -136,17 +136,18 @@ export function createGeoMap(initial) {
   const svg = h('svg', { class: 'geo-map', role: 'img', 'aria-label': o.label ?? 'Map', viewBox: `0 0 ${W} ${heightFor(o)}` }, g);
   const loading = h('div', { class: 'map-loading' }, h('span', { class: 'muted' }, 'Loading map… 🗺️'));
   const hint = h('div', { class: 'map-hint', 'aria-live': 'polite' });
+  const resetPill = h('button', { type: 'button', class: 'map-reset-pill', 'aria-label': 'Reset zoom to full map', onclick: () => resetZoom() }, '⟲ Reset zoom');
   const tools = h(
     'div',
     { class: 'map-tools' },
-    h('button', { type: 'button', 'aria-label': 'Zoom in', onclick: () => zoomBy(1.8) }, '+'),
-    h('button', { type: 'button', 'aria-label': 'Zoom out', onclick: () => zoomBy(1 / 1.8) }, '−'),
+    h('button', { type: 'button', 'aria-label': 'Zoom in', onclick: () => zoomBy(1.6) }, '+'),
+    h('button', { type: 'button', 'aria-label': 'Zoom out', onclick: () => zoomBy(1 / 1.6) }, '−'),
     h('button', { type: 'button', 'aria-label': 'Reset zoom', onclick: () => resetZoom() }, '⟲'),
   );
   const styleBtn = h('button', { type: 'button', class: 'style-btn', onclick: () => store.updateSettings({ mapStyle: satellite() ? 'color' : 'satellite' }) });
   tools.prepend(styleBtn);
   const attribution = h('div', { class: 'map-attrib' }, TILE_ATTRIBUTION);
-  const el = h('div', { class: 'geo-map-wrap' }, svg, loading, hint, tools, attribution);
+  const el = h('div', { class: 'geo-map-wrap' }, svg, loading, hint, resetPill, tools, attribution);
   const satellite = () => (store.state.settings.mapStyle ?? 'satellite') === 'satellite';
   let lastT = zoomIdentity;
   function syncStyle() {
@@ -176,12 +177,18 @@ export function createGeoMap(initial) {
   ro?.observe(svg);
 
   const z = d3zoom()
-    .scaleExtent([1, 4096])
+    .scaleExtent([1, 24])
     .clickDistance(8)
+    .wheelDelta((event) => {
+      // Gently clamp wheel/trackpad pinch deltas so iPad Magic Keyboard never rockets to max zoom
+      const raw = -event.deltaY * (event.deltaMode === 1 ? 0.05 : event.deltaMode ? 1 : 0.002) * (event.ctrlKey ? 2.5 : 1);
+      return Math.max(-0.35, Math.min(0.35, raw));
+    })
     .on('zoom', (e) => {
       g.setAttribute('transform', e.transform.toString());
       k = e.transform.k;
       lastT = e.transform;
+      resetPill.classList.toggle('visible', k > 1.05);
       if (!rafPending) {
         rafPending = true;
         requestAnimationFrame(() => {
@@ -192,6 +199,12 @@ export function createGeoMap(initial) {
       }
     });
   select(svg).call(z).on('dblclick.zoom', null);
+  const preventDbl = (e) => e.preventDefault();
+  svg.addEventListener('dblclick', preventDbl);
+  const onEsc = (e) => {
+    if (e.key === 'Escape' && k > 1.05) resetZoom();
+  };
+  window.addEventListener('keydown', onEsc);
 
   function zoomBy(f) {
     select(svg).transition().duration(250).call(z.scaleBy, f);
@@ -426,7 +439,7 @@ export function createGeoMap(initial) {
         const bw = Math.max(bounds[1][0] - bounds[0][0], 1);
         const bh = Math.max(bounds[1][1] - bounds[0][1], 1);
         if (bw < 60 && bh < 60) {
-          const kk = Math.max(1, Math.min(8, Math.min((W * 0.12) / bw, (H * 0.12) / bh)));
+          const kk = Math.max(1, Math.min(4, Math.min((W * 0.12) / bw, (H * 0.12) / bh)));
           const cx = (bounds[0][0] + bounds[1][0]) / 2;
           const cy = (bounds[0][1] + bounds[1][1]) / 2;
           target = zoomIdentity.translate(W / 2 - kk * cx, H / 2 - kk * cy).scale(kk);
@@ -459,6 +472,8 @@ export function createGeoMap(initial) {
     destroy() {
       buildToken++;
       clearTimeout(hintTimer);
+      svg.removeEventListener('dblclick', preventDbl);
+      window.removeEventListener('keydown', onEsc);
       select(svg).on('.zoom', null);
       unsubStore();
       ro?.disconnect();

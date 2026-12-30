@@ -191,7 +191,8 @@ export function runQuiz(root, { title, quizKey, questions, onExit, onRestart }) 
         const hl = (b.visual?.kind === 'map' && b.visual.highlight) || v.highlight;
         if (hl) marks[hl] = outcome && !inFollowUp ? (outcome.status === 'wrong' ? 'miss' : 'ok') : 'hl';
       }
-      const focus = b.visual?.kind === 'map' ? b.visual.highlight ?? (outcome ? b.visual.target : undefined) : undefined;
+      // Keep camera steady on click-mode reveals/misses so zoomed iPad/phone maps don't jump disorientingly
+      const focus = b.visual?.kind === 'map' && b.mode !== 'click' ? b.visual.highlight : undefined;
       const cont = b.visual?.kind === 'map' ? b.visual.continent : undefined;
       const clickable = v.map === 'world' && cont && cont !== 'World' ? new Set(countriesIn(cont).map((c) => c.id)) : undefined;
       opts = { map: v.map, continent: cont, clickable, marks, onPick, focusId: focus, label: title, riverId: undefined };

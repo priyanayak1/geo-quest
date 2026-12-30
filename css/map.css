@@ -8,28 +8,31 @@
 .geo-map path.land.unit.c4, .geo-map circle.micro.c4, .geo-map circle.isle-dot.c4 { fill: var(--map-4); }
 .geo-map path.land.unit.c5, .geo-map circle.micro.c5, .geo-map circle.isle-dot.c5 { fill: var(--map-5); }
 .geo-map.clickable path.land.unit, .geo-map.clickable circle.micro { cursor: pointer; }
-.geo-map.clickable path.land.unit:not(.c0):not(.c1):not(.c2):not(.c3):not(.c4):not(.c5):hover { fill: var(--land-hover); }
-.geo-map.clickable path.land.unit:hover { filter: brightness(0.9); stroke: var(--ink); stroke-width: 1.1; }
-[data-theme='dark'] .geo-map.clickable path.land.unit:hover { filter: brightness(1.18); }
-.geo-map path.land.unit.hl, .geo-map path.land.hl { fill: var(--sun); }
-.geo-map path.land.unit.ok, .geo-map path.land.ok { fill: var(--good); }
-.geo-map path.land.unit.miss, .geo-map path.land.miss { fill: var(--bad); }
-.geo-map path.land.unit.reveal, .geo-map path.land.reveal { fill: var(--sun); animation: pulse 0.9s ease-in-out infinite alternate; }
-.geo-map path.land.unit.done, .geo-map path.land.done { fill: color-mix(in srgb, var(--good) 72%, var(--land)); }
+.geo-map.clickable path.land.unit:not(.c0):not(.c1):not(.c2):not(.c3):not(.c4):not(.c5):not(.hl):not(.ok):not(.miss):not(.reveal):not(.done):hover { fill: var(--land-hover); }
+.geo-map.clickable path.land.unit:not(.hl):not(.ok):not(.miss):not(.reveal):not(.done):hover { filter: brightness(0.9); stroke: var(--ink); stroke-width: 1.1; }
+[data-theme='dark'] .geo-map.clickable path.land.unit:not(.hl):not(.ok):not(.miss):not(.reveal):not(.done):hover { filter: brightness(1.18); }
+.geo-map path.land.unit.hl, .geo-map path.land.hl, .geo-map.clickable path.land.unit.hl:hover { fill: var(--sun); }
+.geo-map path.land.unit.ok, .geo-map path.land.ok, .geo-map.clickable path.land.unit.ok:hover { fill: #186a42; }
+[data-theme='dark'] .geo-map path.land.unit.ok, [data-theme='dark'] .geo-map path.land.ok, [data-theme='dark'] .geo-map.clickable path.land.unit.ok:hover { fill: #1e7d4c; }
+.geo-map path.land.unit.miss, .geo-map path.land.miss, .geo-map.clickable path.land.unit.miss:hover { fill: var(--bad); }
+.geo-map path.land.unit.reveal, .geo-map path.land.reveal, .geo-map.clickable path.land.unit.reveal:hover { fill: var(--sun); animation: pulse 0.9s ease-in-out infinite alternate; }
+.geo-map path.land.unit.done, .geo-map path.land.done, .geo-map.clickable path.land.unit.done:hover { fill: #186a42; }
+[data-theme='dark'] .geo-map path.land.unit.done, [data-theme='dark'] .geo-map path.land.done, [data-theme='dark'] .geo-map.clickable path.land.unit.done:hover { fill: #1e7d4c; }
 .geo-map circle.micro { fill: var(--land); stroke: var(--ink-3); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .geo-map circle.micro.hl, .geo-map circle.micro.reveal { fill: var(--sun); stroke: var(--ink); }
-.geo-map circle.micro.ok, .geo-map circle.micro.done { fill: var(--good); }
+.geo-map circle.micro.ok, .geo-map circle.micro.done { fill: #186a42; stroke: #fff; }
+[data-theme='dark'] .geo-map circle.micro.ok, [data-theme='dark'] .geo-map circle.micro.done { fill: #1e7d4c; stroke: #fff; }
 .geo-map circle.micro.miss { fill: var(--bad); }
 .geo-map circle.ring { fill: hsl(210 90% 60% / 0.08); stroke: var(--ocean, hsl(205 80% 50%)); stroke-dasharray: 3 2; }
 .geo-map.clickable circle.ring:not(.static) { cursor: pointer; }
-.geo-map.clickable circle.ring:not(.static):hover { fill: hsl(43 96% 56% / 0.35); stroke-dasharray: none; }
+.geo-map.clickable circle.ring:not(.static):not(.hl):not(.ok):not(.done):not(.miss):not(.reveal):hover { fill: hsl(43 96% 56% / 0.35); stroke-dasharray: none; }
 .geo-map circle.ring.static { pointer-events: none; }
 .geo-map circle.ring.hl, .geo-map circle.ring.reveal { fill: hsl(43 96% 56% / 0.45); stroke: var(--sun); stroke-dasharray: none; }
 .geo-map circle.ring.reveal { animation: pulse 0.9s ease-in-out infinite alternate; }
-.geo-map circle.ring.ok, .geo-map circle.ring.done { fill: color-mix(in srgb, var(--good) 35%, transparent); stroke: var(--good); stroke-dasharray: none; }
+.geo-map circle.ring.ok, .geo-map circle.ring.done { fill: rgba(24, 106, 66, 0.35); stroke: #186a42; stroke-dasharray: none; }
 .geo-map circle.isle-dot { fill: var(--land); stroke: var(--ink-3); stroke-width: 0.6; vector-effect: non-scaling-stroke; pointer-events: none; }
 .geo-map circle.isle-dot.hl, .geo-map circle.isle-dot.reveal { fill: var(--sun); }
-.geo-map circle.isle-dot.ok, .geo-map circle.isle-dot.done { fill: var(--good); }
+.geo-map circle.isle-dot.ok, .geo-map circle.isle-dot.done { fill: #186a42; }
 .geo-map circle.isle-dot.miss { fill: var(--bad); }
 .geo-map circle.ring.miss { fill: color-mix(in srgb, var(--bad) 35%, transparent); stroke: var(--bad); stroke-dasharray: none; }
 .geo-map path.river { fill: none; stroke: hsl(205 80% 55% / 0.35); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
@@ -53,7 +56,17 @@
 .geo-map circle.micro.context { display: none; }
 .map-loading { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .map-loading[hidden] { display: none; }
-/* zoom controls: a compact pill in the bottom-right corner (over the sea, not the land) */
+.map-reset-pill {
+  position: absolute; left: 10px; top: 10px; z-index: 6; display: none; align-items: center; gap: 6px;
+  min-height: var(--tap); padding: 0 14px; border: 0; border-radius: 999px; cursor: pointer;
+  background: color-mix(in srgb, var(--surface) 94%, transparent); color: var(--ink);
+  font-weight: 800; font-size: 0.86rem; box-shadow: var(--shadow-m);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); touch-action: manipulation;
+}
+.map-reset-pill.visible { display: inline-flex; }
+.map-reset-pill:hover { background: var(--surface); }
+.map-reset-pill:active { transform: scale(0.96); }
+/* zoom controls: a compact pill in the top-right corner */
 .map-tools {
   position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 2px; padding: 3px;
   background: color-mix(in srgb, var(--surface) 88%, transparent); border-radius: 16px; box-shadow: var(--shadow-s);
